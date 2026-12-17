@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modul KI Tingkat Dasar Bidang Paten (Edisi 2020 + Update UU 65/2024 &amp; PP 30/2026) — Interaktif</title>
+<meta name="description" content="Materi interaktif lengkap dari Modul Kekayaan Intelektual Tingkat Dasar Bidang Paten (Edisi 2020) DJKI Kemenkumham RI yang diperbarui dengan UU Nomor 65 Tahun 2024 tentang Perubahan Ketiga UU Paten dan PP Nomor 30 Tahun 2026 tentang PNBP Kementerian Hukum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#f5f7fb;--card:#ffffff;--card2:#eef2f9;--nav:#eaeef7;--ink:#16203a;--ink2:#4d5877;--line:#d4dbea;
+  --acc:#2f5fe0;--acc2:#0b8a69;--acc-ink:#fff;--acc-soft:#e3eafc;--ok:#0b8a69;--ok-soft:#dcf3ec;--warn:#9a5d00;--warn-soft:#fff0d2;
+  --bad:#c0303f;--bad-soft:#fde5e8;--hi:#ffd84d;--code:#eef2f9;--code-ink:#1d2a4d;
+  --c1:#2f5fe0;--c2:#c0303f;--c3:#0b8a69;--c4:#9a5d00;--c5:#7b3fc4;--c6:#0a7fa8;
+  --shadow:0 1px 0 rgba(22,32,58,.06);--r:12px;--r-s:8px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0b1020;--card:#121a30;--card2:#18223d;--nav:#090d1a;--ink:#e6ebff;--ink2:#9aa6c9;--line:#26335a;
+    --acc:#5b8cff;--acc2:#23d3a3;--acc-ink:#071030;--acc-soft:#1a2a55;--ok:#23d3a3;--ok-soft:#0f3a30;--warn:#ffb547;--warn-soft:#40300f;
+    --bad:#ff7286;--bad-soft:#40121c;--code:#070b16;--code-ink:#cfe0ff;
+    --c1:#5b8cff;--c2:#ff7286;--c3:#23d3a3;--c4:#ffb547;--c5:#b69cff;--c6:#4fd0ff;--shadow:none;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0b1020;--card:#121a30;--card2:#18223d;--nav:#090d1a;--ink:#e6ebff;--ink2:#9aa6c9;--line:#26335a;
+  --acc:#5b8cff;--acc2:#23d3a3;--acc-ink:#071030;--acc-soft:#1a2a55;--ok:#23d3a3;--ok-soft:#0f3a30;--warn:#ffb547;--warn-soft:#40300f;
+  --bad:#ff7286;--bad-soft:#40121c;--code:#070b16;--code-ink:#cfe0ff;
+  --c1:#5b8cff;--c2:#ff7286;--c3:#23d3a3;--c4:#ffb547;--c5:#b69cff;--c6:#4fd0ff;--shadow:none;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
+.mono,code{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+p code,li code,td code{background:var(--code);color:var(--code-ink);padding:.05em .35em;border-radius:5px;font-size:.88em}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.25;margin:0}
+h2{font-size:28px;margin:6px 0 8px;letter-spacing:-.01em}
+h3{font-size:17px;margin:4px 0 8px}
+p{margin:.5em 0}
+p.lead{color:var(--ink2);font-size:16.5px;max-width:78ch;margin-top:0}
+.muted{color:var(--ink2)}.small{font-size:14px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px;border-radius:4px}
+button{font:inherit;cursor:pointer;color:inherit}
+
+/* ---------- navigasi ---------- */
+#progress{position:fixed;top:0;left:270px;right:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));transform-origin:left;transform:scaleX(0);z-index:11}
+nav#nav{position:fixed;left:0;top:0;bottom:0;width:270px;background:var(--nav);border-right:1px solid var(--line);overflow-y:auto;padding:18px 12px 30px;z-index:10}
+nav#nav .brand{font-size:14px;margin:0 0 4px;color:var(--acc2);letter-spacing:.08em;font-weight:700}
+nav#nav .sub{font-size:12px;color:var(--ink2);margin-bottom:10px}
+nav#nav a{display:flex;gap:8px;align-items:center;color:var(--ink2);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;margin:1px 0}
+nav#nav a .t{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:10.5px;opacity:.75}
+nav#nav a:hover{background:var(--card2);color:var(--ink)}
+nav#nav a.active{background:var(--acc);color:var(--acc-ink)}
+nav#nav .grp{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink2);opacity:.78;margin:14px 10px 4px;font-weight:700}
+nav#nav .tools{display:flex;gap:6px;margin:6px 0 4px}
+main{margin-left:270px;padding:30px 40px 120px;max-width:1240px}
+@media(max-width:1000px){
+  #progress{left:0}
+  nav#nav{position:sticky;top:0;bottom:auto;width:auto;height:auto;display:flex;gap:2px;overflow-x:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}
+  nav#nav .brand,nav#nav .sub,nav#nav .grp{display:none}
+  nav#nav .tools{margin:0}
+  nav#nav a{white-space:nowrap;flex:0 0 auto}
+  nav#nav a .t{display:none}
+  main{margin-left:0;padding:20px 16px 80px}
+}
+section{margin:0 0 72px;scroll-margin-top:24px}
+@media(max-width:1000px){section{scroll-margin-top:64px}}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;background:var(--card2);color:var(--ink2);border:1px solid var(--line)}
+.pill.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.pill.w{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.pill.b{background:var(--acc-soft);color:var(--acc);border-color:transparent}
+.pill.new{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+
+.hero{background:radial-gradient(900px 340px at 8% -10%,color-mix(in srgb,var(--acc) 22%,transparent) 0,transparent 60%),radial-gradient(700px 280px at 92% 10%,color-mix(in srgb,var(--acc2) 18%,transparent) 0,transparent 60%),var(--card);border:1px solid var(--line);border-radius:20px;padding:36px}
+.hero h1{font-size:36px;margin:8px 0;line-height:1.15;letter-spacing:-.015em}
+@media(max-width:700px){.hero{padding:22px}.hero h1{font-size:26px}h2{font-size:22px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin-top:14px}
+.callout{border-left:4px solid var(--acc);background:var(--acc-soft);padding:10px 14px;border-radius:0 var(--r-s) var(--r-s) 0;margin-top:14px}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+.callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+details.tn{margin-top:14px;border:1px dashed var(--line);border-radius:var(--r-s);background:var(--card);padding:0 14px}
+details.tn summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14px;color:var(--ink2)}
+details.tn[open]{padding-bottom:12px}
+details.tn ul{margin:0;padding-left:1.2em;font-size:14.5px}
+details.tn li{margin:3px 0}
+details.faq{border:1px solid var(--line);border-radius:var(--r-s);padding:0 14px;margin-top:8px;background:var(--card)}
+details.faq summary{cursor:pointer;padding:10px 0;font-weight:600}
+details.faq[open]{padding-bottom:12px}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:var(--r-s);padding:8px 14px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.small{font-size:13.5px;padding:5px 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;flex-wrap:wrap}
+.seg button{background:transparent;border:0;padding:6px 12px;font-size:14px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:5px 12px;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=text],input[type=number],input[type=date],select{width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--card);color:var(--ink)}
+label.ctl{display:block;font-size:13.5px;color:var(--ink2);margin:8px 0 2px}
+label.ctl b{color:var(--ink);font-family:"IBM Plex Mono",monospace;float:right}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.stat{background:var(--card2);border-radius:var(--r-s);padding:10px 12px}
+.stat b{display:block;font-size:21px;font-family:"IBM Plex Mono",monospace}
+.stat span{font-size:13px;color:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tablewrap{overflow-x:auto}
+.timeline{display:flex;border-radius:10px;overflow:hidden;height:48px;margin:10px 0}
+.timeline button{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;border:0;border-right:2px solid var(--card);padding:0 4px;text-align:center;line-height:1.15;min-width:0}
+.timeline button:hover,.timeline button.sel{filter:brightness(1.15) saturate(1.1)}
+.timeline button.sel{box-shadow:inset 0 -4px 0 rgba(0,0,0,.35)}
+.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch}
+.flow button{flex:1 1 120px;text-align:left;border:1px solid var(--line);background:var(--card2);border-radius:var(--r-s);padding:10px;font-size:13.5px}
+.flow button b{display:block;font-size:11.5px;color:var(--acc);font-family:"IBM Plex Mono",monospace}
+.flow button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft)}
+.arrow{align-self:center;color:var(--ink2)}
+.goal{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.goal i{font-style:normal;background:var(--acc-soft);color:var(--acc);font-weight:700;border-radius:6px;padding:0 7px;font-family:"IBM Plex Mono",monospace;font-size:13px;margin-top:2px}
+.q{margin-top:12px}.q p{font-weight:600}
+.q label{display:block;border:1px solid var(--line);border-radius:var(--r-s);padding:8px 12px;margin-top:6px;cursor:pointer;background:var(--card)}
+.q label.right{border-color:var(--ok);background:var(--ok-soft)}.q label.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-size:14px;margin-top:6px;min-height:1.4em}
+.chk-card{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r-s);padding:10px 12px;background:var(--card2);cursor:pointer;margin-top:8px}
+.chk-card.on{border-color:var(--ok);background:var(--ok-soft)}
+.chk-card input{margin-top:4px;accent-color:var(--ok);width:17px;height:17px}
+.bar-wrap{background:var(--card2);border-radius:6px;height:14px;overflow:hidden;margin-top:6px}
+.bar-fill{height:100%;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav" aria-label="Navigasi modul">
+  <div class="brand">MODUL PATEN · UPDATE</div>
+  <div class="sub">DJKI 2020 + UU 65/2024 + PP 30/2026</div>
+  <div class="tools"><button class="btn ghost small" id="themeBtn" aria-label="Ganti tema terang/gelap">🌓 Tema</button></div>
+
+  <div class="grp">Bab I · Pendahuluan</div>
+  <a href="#intro">🏁 Peta Modul &amp; Tujuan<span class="t">h.9</span></a>
+
+  <div class="grp">Bab II · Prinsip Dasar</div>
+  <a href="#prinsip">📘 Paten, Hak Eksklusif &amp; Inventor<span class="t">h.13</span></a>
+  <a href="#invensi">💡 Invensi vs Temuan (Discovery)<span class="t">h.17</span></a>
+  <a href="#pengecualian">⛔ Pasal 4 &amp; Pasal 9 (Diperbarui)<span class="t">UU65</span></a>
+  <a href="#lingkup">⚖️ Paten vs Paten Sederhana<span class="t">h.49</span></a>
+  <a href="#patentabilitas">✅ Syarat &amp; Grace Period 12 Bln<span class="t">UU65</span></a>
+  <a href="#kesatuan">🧩 Kesatuan Invensi &amp; Pemakai<span class="t">h.65</span></a>
+
+  <div class="grp">Bab III · Pendaftaran Paten</div>
+  <a href="#daftar-id">📝 Pendaftaran di Indonesia<span class="t">UU65</span></a>
+  <a href="#biaya">🧮 Biaya &amp; Kelebihan Klaim/Hal<span class="t">PP30</span></a>
+  <a href="#alur-proses">⏳ Formalitas, Publikasi &amp; Substantif<span class="t">h.91</span></a>
+  <a href="#perubahan">🔀 Perubahan, Pecahan &amp; Tarik<span class="t">h.101</span></a>
+  <a href="#luar-negeri">🌍 Konvensi Paris &amp; PCT<span class="t">h.108</span></a>
+
+  <div class="grp">Bab IV · Informasi &amp; Penelusuran</div>
+  <a href="#inid">🏷️ Informasi &amp; Kode INID<span class="t">h.163</span></a>
+  <a href="#penelusuran">🔎 Jenis &amp; Portal Penelusuran<span class="t">h.187</span></a>
+
+  <div class="grp">Bab V · Pengelolaan Paten</div>
+  <a href="#pengalihan">🤝 Pengalihan, Lisensi &amp; Pasal 20A<span class="t">UU65</span></a>
+  <a href="#anuitas">📅 Pemeliharaan / Anuitas<span class="t">PP30</span></a>
+  <a href="#sengketa">⚖️ Sengketa, Pemerintah &amp; Bolar<span class="t">h.210</span></a>
+
+  <div class="grp">Pembaruan Regulasi</div>
+  <a href="#uu65">🆕 UU Nomor 65 Tahun 2024<span class="t">NEW</span></a>
+  <a href="#pp30">🆕 PP Nomor 30 Tahun 2026<span class="t">NEW</span></a>
+
+  <div class="grp">Penutup</div>
+  <a href="#quiz">🎯 Kuis Cek Paham (18 Soal)<span class="t">eval</span></a>
+  <a href="#faq">💬 FAQ &amp; Sumber Resmi<span class="t">info</span></a>
+</nav>
+
+<main>
+<!-- ===================== BAB I: INTRO ===================== -->
+<section id="intro">
+  <div class="hero">
+    <div class="kicker">Modul KI Tingkat Dasar · Bidang Paten (Edisi 2020 · Diperbarui UU 65/2024 &amp; PP 30/2026)</div>
+    <h1>Dari <span style="color:var(--acc2)">Ide Teknis</span> hingga <span style="color:var(--acc)">Pelindungan &amp; Pengelolaan Paten</span></h1>
+    <p class="lead">Panduan interaktif berdasarkan buku resmi DJKI Kemenkumham RI (2020) yang telah diperbarui dengan ketentuan <b>UU Nomor 65 Tahun 2024</b> tentang Perubahan Ketiga atas UU Paten dan <b>PP Nomor 30 Tahun 2026</b> tentang Jenis dan Tarif PNBP Kementerian Hukum.</p>
+    <div class="row"><span class="pill b">Bab I–V + Update Regulasi</span><span class="pill ok">UU 65/2024</span><span class="pill new">PP 30/2026 (Berlaku 2026)</span></div>
+  </div>
+  <div class="card">
+    <h3>Peta Bab Modul &amp; Pembaruan Regulasi · klik setiap blok</h3>
+    <div class="timeline" id="babTimeline" role="group" aria-label="Peta Bab"></div>
+    <div id="babInfo" class="callout small"></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Indikator Hasil Pembelajaran (Bab I)</h3>
+      <div class="goal"><i>1</i><span>Mengidentifikasi invensi yang dapat dilindungi sistem paten.</span></div>
+      <div class="goal"><i>2</i><span>Memahami proses memperoleh pelindungan paten nasional &amp; internasional.</span></div>
+      <div class="goal"><i>3</i><span>Memahami pelindungan hukum, pengalihan, lisensi, dan pemeliharaan paten.</span></div>
+      <div class="goal"><i>4</i><span>Memanfaatkan informasi &amp; penelusuran paten untuk inovasi berkelanjutan.</span></div>
+      <div class="goal"><i>5</i><span>Memahami perubahan kunci dari <b>UU 65/2024</b> dan insentif tarif <b>PP 30/2026</b>.</span></div>
+    </div>
+    <div class="card">
+      <h3>Posisi Paten dalam Kekayaan Intelektual</h3>
+      <p class="small">Secara garis besar, Kekayaan Intelektual (KI) terbagi menjadi 2 bagian:</p>
+      <ul class="small">
+        <li><b>Hak Cipta (Copyright)</b></li>
+        <li><b>Hak Kekayaan Industri (Industrial Property Rights):</b>
+          <ul>
+            <li><b>Paten</b> (Patent)</li>
+            <li>Desain Industri (Industrial Design)</li>
+            <li>Merek (Trademark)</li>
+            <li>Indikasi Geografis (Geographical Indications)</li>
+            <li>DTLST (Layout Design of Integrated Circuit)</li>
+            <li>Rahasia Dagang (Trade Secret)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BAB II.1 PRINSIP ===================== -->
+<section id="prinsip">
+  <div class="kicker">Bab II · Prinsip Dasar dan Pelindungan Paten <span class="pill">h.13–16</span> <span class="pill ok">Diperbarui UU 65/2024</span></div>
+  <h2>📘 Pengertian Paten, Hak Eksklusif &amp; Inventor</h2>
+  <p class="lead">Menurut <b>Pasal 1 angka 1 UU No. 13 Tahun 2016 sebagaimana diubah UU No. 65 Tahun 2024</b>, Paten adalah hak eksklusif yang diberikan oleh negara kepada inventor atas invensinya di bidang teknologi untuk jangka waktu tertentu melaksanakan sendiri invensi tersebut atau memberikan persetujuan kepada pihak lain untuk melaksanakannya.</p>
+  <div class="grid3">
+    <div class="card small">
+      <h3>Hak Eksklusif (Pasal 19 UU 65/2024)</h3>
+      <p>Melaksanakan sendiri paten dan <b>melarang pihak lain</b> tanpa izin untuk:</p>
+      <ul>
+        <li><b>Paten-produk:</b> membuat, menggunakan, menjual, mengimpor, menyewakan, menyerahkan, atau menyediakan untuk dijual/disewakan.</li>
+        <li><b>Paten-proses:</b> menggunakan proses produksi yang diberi paten.</li>
+        <li><b>Paten-metode, sistem, dan penggunaan:</b> menggunakan metode, sistem, dan penggunaan yang diberi paten.</li>
+      </ul>
+    </div>
+    <div class="card small">
+      <h3>Definisi Invensi Baru (Pasal 1 angka 2)</h3>
+      <p>Ide inventor yang dituangkan ke dalam kegiatan pemecahan masalah spesifik di bidang teknologi berupa produk dan/atau proses, penyempurnaan, dan/atau pengembangan produk dan/atau proses, <b>serta sistem, metode, dan penggunaan</b>.</p>
+    </div>
+    <div class="card small">
+      <h3>Sistem Konstitutif &amp; Teritorial</h3>
+      <p>Pelindungan menganut sistem <b>first to file</b> (siapa cepat mendaftar, ia yang dilindungi) dan bersifat <b>teritorial</b> (hanya berlaku di negara tempat paten diberikan).</p>
+    </div>
+  </div>
+  <div class="callout warn small">
+    <b>Pelajaran dari Sejarah (Bab II.3):</b> Pada kasus Alexander Graham Bell vs Elisha Gray (1876), Bell mengajukan paten hanya <b>2 jam lebih dulu</b> dan tercatat sebagai pemegang paten resmi telepon. <i>Yang terpenting bukanlah siapa yang punya gagasan lebih dulu, tetapi siapa yang mengamankan haknya terlebih dahulu.</i>
+  </div>
+</section>
+
+<!-- ===================== BAB II.1.4 INVENSI VS DISCOVERY ===================== -->
+<section id="invensi">
+  <div class="kicker">Bab II · Prinsip Dasar <span class="pill">h.17–31</span></div>
+  <h2>💡 Invensi vs Temuan (Discovery)</h2>
+  <p class="lead">Invensi adalah solusi atas masalah spesifik di bidang teknologi yang memiliki <b>karakter teknis</b> (berhubungan dengan bidang teknis, menyelesaikan masalah teknis, dan didefinisikan dalam fitur teknis). Pilih tab untuk melihat klasifikasi dan contohnya.</p>
+  <div class="card">
+    <div class="seg" id="invTab" role="group" aria-label="Kategori invensi">
+      <button aria-pressed="true" data-t="fitur">Fitur Teknis vs Non-Teknis</button>
+      <button aria-pressed="false" data-t="fungsi">Fungsi vs Aplikasi</button>
+      <button aria-pressed="false" data-t="entitas">Entitas vs Aktivitas</button>
+      <button aria-pressed="false" data-t="disc">Invensi vs Discovery</button>
+      <button aria-pressed="false" data-t="di">Invensi vs Desain Industri</button>
+    </div>
+    <div id="invTabBody" style="margin-top:12px"></div>
+  </div>
+  <details class="tn"><summary>📌 Kasus Post-It (Spencer Silver &amp; Arthur Fry, 3M)</summary><ul>
+    <li>Tujuan awal Spencer Silver adalah membuat lem super kuat, tetapi gagal dan menghasilkan lem yang sangat lemah.</li>
+    <li>Alih-alih dibuang, lem tersebut dimanfaatkan untuk menempelkan kertas pada papan buletin agar mudah dipindahkan tanpa merusak kertas/papan.</li>
+    <li>Invensi tidak harus besar dan rumit dari nol; bahkan kegagalan riset atau penyempurnaan produk yang ada dapat dipatenkan (US 3691140 B1).</li>
+  </ul></details>
+</section>
+
+<!-- ===================== BAB II.1.6 & II.1.7 PENGECUALIAN ===================== -->
+<section id="pengecualian">
+  <div class="kicker">Bab II · Prinsip Dasar <span class="pill">h.31–40</span> <span class="pill ok">Diperbarui UU 65/2024</span></div>
+  <h2>⛔ Pasal 4 (Bukan Invensi) &amp; Pasal 9 (Tidak Dapat Diberi Paten)</h2>
+  <p class="lead">Undang-Undang Nomor 65 Tahun 2024 memperjelas pengecualian <b>program komputer</b>, menghapus ketentuan temuan penggunaan baru/bentuk baru senyawa (huruf f lama), serta memindahkan teori &amp; metode ilmu pengetahuan/matematika ke Pasal 4 huruf g.</p>
+  <div class="grid2">
+    <div class="card small">
+      <h3>Pasal 4 — Tidak Termasuk Invensi (UU 65/2024)</h3>
+      <ol>
+        <li><b>Kreasi estetika</b> (mis. variasi bentuk/warna velg roda yang murni untuk keindahan tanpa peningkatan kinerja).</li>
+        <li><b>Skema</b>.</li>
+        <li><b>Metode untuk melakukan kegiatan</b> yang melibatkan kegiatan mental, permainan, dan bisnis.</li>
+        <li><b>Program komputer, <i>kecuali</i> Invensi yang diimplementasikan komputer</b> (Computer-Implemented Invention / CII).</li>
+        <li><b>Presentasi mengenai suatu informasi</b> (mis. antarmuka pengguna / UI semata).</li>
+        <li><i>(Huruf f lama dihapus oleh UU 65/2024 — terkait temuan penggunaan baru/bentuk baru senyawa).</i></li>
+        <li><b>Teori dan metode di bidang ilmu pengetahuan dan matematika</b> (dipindahkan dari Pasal 9 huruf c).</li>
+      </ol>
+    </div>
+    <div class="card small">
+      <h3>Pasal 9 — Invensi, Tapi Tidak Dapat Diberi Paten (UU 65/2024)</h3>
+      <ol>
+        <li>Proses, produk, <b>metode, sistem, dan penggunaan</b> yang pengumuman, penggunaan, atau pelaksanaannya bertentangan dengan peraturan perundang-undangan, agama, ketertiban umum, atau kesusilaan.</li>
+        <li><b>Metode pemeriksaan, perawatan, pengobatan, dan/atau pembedahan</b> yang diterapkan terhadap manusia dan/atau hewan.</li>
+        <li><i>(Huruf c lama dihapus / dipindah ke Pasal 4 huruf g).</i></li>
+        <li><b>Makhluk hidup, kecuali jasad renik</b> (mikroorganisme hasil intervensi teknis/isolasi kultur murni dapat dipatenkan).</li>
+        <li><b>Proses biologis yang esensial</b> untuk memproduksi tanaman atau hewan, kecuali proses nonbiologis atau mikrobiologis.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BAB II.4.2 LINGKUP PATEN ===================== -->
+<section id="lingkup">
+  <div class="kicker">Bab II · Lingkup Pelindungan <span class="pill">h.49–52</span></div>
+  <h2>⚖️ Paten vs Paten Sederhana (Tabel &amp; Timeline)</h2>
+  <p class="lead">Keduanya memiliki masa pelindungan yang <b>tidak dapat diperpanjang</b>. Pilih fokus di bawah untuk membandingkan perbedaan teknis maupun prosedur.</p>
+  <div class="card">
+    <div class="row" style="margin-bottom:10px">
+      <b class="small">Fokus tampilan:</b>
+      <div class="seg" id="cmpMode" role="group" aria-label="Filter perbandingan">
+        <button aria-pressed="true" data-m="all">Semua</button>
+        <button aria-pressed="false" data-m="paten">Paten</button>
+        <button aria-pressed="false" data-m="sederhana">Paten Sederhana</button>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Aspek</th><th class="col-p">Paten (Biasa)</th><th class="col-s">Paten Sederhana</th></tr></thead>
+        <tbody>
+          <tr><td><b>Ciri Teknis</b></td><td class="col-p">Baru, mengandung <b>langkah inventif</b>, dan dapat diterapkan dalam industri.</td><td class="col-s">Baru, <b>pengembangan dari produk/proses yang telah ada</b>, dan dapat diterapkan dalam industri.</td></tr>
+          <tr><td><b>Cakupan Klaim</b></td><td class="col-p">Produk, proses/metode, sistem, penggunaan, atau gabungannya.</td><td class="col-s">Produk atau proses/metode.</td></tr>
+          <tr><td><b>Jumlah Klaim Mandiri</b></td><td class="col-p"><b>1 atau lebih</b> klaim mandiri dalam satu kesatuan invensi.</td><td class="col-s">Hanya <b>1 (satu)</b> klaim mandiri dalam satu kesatuan invensi.</td></tr>
+          <tr><td><b>Pelaksanaan Pengumuman</b></td><td class="col-p"><b>18 bulan</b> setelah tanggal penerimaan.</td><td class="col-s"><b>3 bulan</b> setelah tanggal penerimaan.</td></tr>
+          <tr><td><b>Jangka Waktu Pengumuman</b></td><td class="col-p">Selama <b>6 bulan</b>.</td><td class="col-s">Selama <b>2 bulan</b>.</td></tr>
+          <tr><td><b>Pemeriksaan Substantif</b></td><td class="col-p">Maks. <b>30 bulan</b> sejak pengajuan substantif / berakhirnya pengumuman.</td><td class="col-s">Maks. <b>7 bulan</b> sejak berakhirnya masa pengumuman.</td></tr>
+          <tr><td><b>Total Estimasi Prosedur</b></td><td class="col-p">± <b>54 bulan</b>.</td><td class="col-s">± <b>12 bulan</b>.</td></tr>
+          <tr><td><b>Jangka Waktu Pelindungan</b></td><td class="col-p"><b>20 tahun</b> sejak tanggal penerimaan (tidak dapat diperpanjang).</td><td class="col-s"><b>10 tahun</b> sejak tanggal penerimaan (tidak dapat diperpanjang).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div>
+        <div class="stat"><b style="color:var(--c1)">20 Tahun · ±54 bln proses</b><span>Paten (18 bln tunggu + 6 bln publikasi + maks 30 bln substantif)</span></div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:100%;background:var(--c1)"></div></div>
+      </div>
+      <div>
+        <div class="stat"><b style="color:var(--c3)">10 Tahun · ±12 bln proses</b><span>Paten Sederhana (3 bln tunggu + 2 bln publikasi + maks 7 bln substantif)</span></div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:50%;background:var(--c3)"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BAB II.4.3 PATENTABILITAS ===================== -->
+<section id="patentabilitas">
+  <div class="kicker">Bab II · Syarat Pelindungan <span class="pill">h.52–65</span> <span class="pill ok">Diperbarui UU 65/2024</span></div>
+  <h2>✅ Uji Patentabilitas &amp; Masa Tenggang (Grace Period) 12 Bulan</h2>
+  <p class="lead">Tiga syarat utama agar invensi dapat diberi paten: <b>Kebaruan (Novelty)</b>, <b>Langkah Inventif</b>, dan <b>Dapat Diterapkan dalam Industri</b>.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Simulasi Penilaian Kebaruan &amp; Langkah Inventif</h3>
+      <label class="chk-card" id="pLbl1"><input type="checkbox" id="pChk1"><div><b>1. Berbeda dari Prior Art terdekat?</b><div class="small muted">Seluruh fitur klaim tidak ditemukan dalam 1 dokumen prior art yang sama.</div></div></label>
+      <label class="chk-card" id="pLbl2"><input type="checkbox" id="pChk2"><div><b>2. Tidak terduga (Non-Obvious) bagi ahli di bidangnya?</b><div class="small muted">Bukan sekadar variasi desain atau penggabungan prior art yang jelas.</div></div></label>
+      <label class="chk-card" id="pLbl3"><input type="checkbox" id="pChk3"><div><b>3. Dapat diterapkan dalam industri?</b><div class="small muted">Dapat diproduksi atau dilaksanakan dalam industri sebagaimana diuraikan.</div></div></label>
+      <div class="callout warn small" id="pChkOut">Centang kondisi invensi Anda untuk melihat kesimpulan.</div>
+    </div>
+    <div class="card small">
+      <h3>Masa Tenggang Pengungkapan (Pasal 6 UU 65/2024)</h3>
+      <p>Pada UU No. 13/2016 lama, grace period pengungkapan oleh inventor adalah <b>6 bulan</b>. <b>UU No. 65 Tahun 2024 memperpanjangnya menjadi paling lama 12 bulan</b> sebelum Tanggal Penerimaan untuk:</p>
+      <ul>
+        <li>Pertunjukkan dalam pameran resmi (di Indonesia atau luar negeri).</li>
+        <li>Penggunaan oleh inventor dalam rangka percobaan penelitian dan pengembangan.</li>
+        <li>Pengumuman dalam sidang ilmiah (ujian skripsi, tesis, disertasi, karya ilmiah lain) atau forum ilmiah lembaga pendidikan/penelitian.</li>
+        <li>Pengumuman oleh pihak lain yang melanggar kewajiban menjaga kerahasiaan (<b>12 bulan</b>).</li>
+      </ul>
+      <div class="callout ok small"><b>Tips Prior Art:</b> Dokumen A+B+C vs klaim A+B+C+D tetap dianggap <b>baru</b> karena fitur D tidak ada di 1 dokumen pembanding yang sama.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BAB II.5 & II.6 KESATUAN & PEMAKAI ===================== -->
+<section id="kesatuan">
+  <div class="kicker">Bab II · Ketentuan Khusus <span class="pill">h.65–81</span></div>
+  <h2>🧩 Kesatuan Invensi &amp; Pemakai Terdahulu</h2>
+  <div class="grid2">
+    <div class="card small">
+      <h3>Kesatuan Invensi (Unity of Invention)</h3>
+      <p>Setiap permohonan paten diajukan untuk <b>satu invensi</b> atau beberapa invensi yang terhubung oleh <b>Single General Inventive Concept (SGIC)</b>, yakni memiliki <b>Special Technical Features (STF)</b> yang sama atau terkait (memecahkan masalah teknis yang sama dan non-obvious).</p>
+      <p><b>Solusi jika dinilai tidak satu kesatuan:</b></p>
+      <ul>
+        <li>Menyatukan klaim mandiri dengan kategori sama</li>
+        <li>Membuat argumen teknis keterkaitan</li>
+        <li>Membatalkan klaim yang tidak satu kesatuan</li>
+        <li>Mengajukan <b>permohonan divisional (paten pecahan)</b></li>
+      </ul>
+    </div>
+    <div class="card small">
+      <h3>Pemakai Terdahulu (Pasal 14 ayat 1)</h3>
+      <p>Pihak yang telah melaksanakan invensi dengan <b>itikad baik</b> pada saat invensi yang sama diajukan permohonan paten oleh pihak lain.</p>
+      <ul>
+        <li>Wajib mengajukan pengakuan kepada Menteri Hukum.</li>
+        <li>Tetap berhak melaksanakan invensinya meski paten diberikan kepada pemohon.</li>
+        <li>Hak <b>tidak dapat dialihkan</b> melalui lisensi atau pengalihan hak, tetapi dapat dialihkan melalui <b>pewarisan</b>.</li>
+        <li>Berakhir bersamaan dengan habisnya masa pelindungan paten.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BAB III.1.1 PENDAFTARAN ===================== -->
+<section id="daftar-id">
+  <div class="kicker">Bab III · Pendaftaran Paten <span class="pill">h.84–89</span> <span class="pill ok">Diperbarui UU 65/2024</span></div>
+  <h2>📝 Pengajuan Permohonan Paten di Indonesia</h2>
+  <p class="lead">Diajukan secara elektronik melalui <code>paten.dgip.go.id</code>. Berdasarkan <b>Pasal 25 UU No. 65 Tahun 2024</b>, terdapat penambahan syarat lampiran <b>Surat Pernyataan Asal Sumber Daya Genetik dan/atau Pengetahuan Tradisional</b> (huruf j) dan penghapusan kewajiban surat pernyataan kepemilikan invensi oleh inventor (huruf g lama).</p>
+  <div class="card">
+    <div class="row" style="margin-bottom:10px;justify-content:space-between">
+      <div class="seg" id="docFilter" role="group" aria-label="Filter dokumen">
+        <button aria-pressed="true" data-f="all">Semua (8)</button>
+        <button aria-pressed="false" data-f="min">Persyaratan Minimum (3)</button>
+        <button aria-pressed="false" data-f="lengkap">Kelengkapan Lainnya (5)</button>
+      </div>
+      <span class="small mono" id="docCount">Siap: 0 / 8</span>
+    </div>
+    <div id="docList"></div>
+    <div class="callout small"><b>Tips pengisian daring (paten.dgip.go.id):</b> File deskripsi diunggah di menu <i>File Management</i> terlebih dahulu. Abstrak maksimal <b>200 kata</b> dan tidak lebih dari 1 lembar. Format file spesifikasi (deskripsi, klaim, abstrak, gambar teknik) adalah <code>PDF</code>, sedangkan gambar yang ditampilkan pada pengumuman adalah <code>JPG</code>.</div>
+  </div>
+</section>
+
+<!-- ===================== BAB III.1.2 BIAYA ===================== -->
+<section id="biaya">
+  <div class="kicker">Bab III · Biaya Permohonan <span class="pill">h.90–91</span> <span class="pill new">PP 30/2026</span></div>
+  <h2>🧮 Biaya &amp; Kelebihan Klaim/Halaman Deskripsi</h2>
+  <p class="lead">Ketentuan tarif PNBP telah diperbarui dari PP 28/2019 (dan PP 45/2024) menjadi <b>PP Nomor 30 Tahun 2026</b> tentang Jenis dan Tarif atas Jenis PNBP yang Berlaku pada Kementerian Hukum (diundangkan 2 Juli 2026, berlaku 30 hari kemudian). Kelebihan klaim (&gt;10 klaim) juga dipertegas langsung dalam <b>Pasal 24 ayat (2a) UU No. 65 Tahun 2024</b>.</p>
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <label class="ctl" for="clmS">Jumlah Klaim <b id="clmV">12</b></label>
+        <input type="range" id="clmS" min="1" max="30" value="12">
+        <label class="ctl" for="pgS">Jumlah Halaman Deskripsi <b id="pgV">35</b></label>
+        <input type="range" id="pgS" min="1" max="100" value="35">
+      </div>
+      <div>
+        <div class="stat"><b id="clmEx">2 klaim</b><span>Kelebihan klaim (&gt; 10 klaim) — ditegaskan di Pasal 24(2a) UU 65/2024; dibayar maks. bersamaan pemeriksaan substantif</span></div>
+        <div class="stat" style="margin-top:8px"><b id="pgEx">5 halaman</b><span>Kelebihan deskripsi (&gt; 30 halaman) — dibayar paling lambat 30 hari setelah tanggal penerimaan</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BAB III.1.3-5 ALUR PROSES ===================== -->
+<section id="alur-proses">
+  <div class="kicker">Bab III · Tahapan Pemeriksaan <span class="pill">h.91–101</span></div>
+  <h2>⏳ Formalitas, Pengumuman (Publikasi A) &amp; Substantif</h2>
+  <p class="lead">Klik setiap tahap di bawah ini untuk melihat tenggat waktu kritis agar permohonan tidak <b>dianggap ditarik kembali</b>.</p>
+  <div class="card">
+    <div class="flow" id="procFlow"></div>
+    <div class="callout small" id="procInfo"></div>
+  </div>
+  <div class="callout bad small"><b>Peringatan penting:</b> Pemeriksaan substantif <b>TIDAK otomatis dilakukan</b>. Pemohon wajib mengajukan formulir dan membayar biaya pemeriksaan substantif paling lambat <b>36 bulan</b> (paten biasa) atau <b>6 bulan</b> (paten sederhana) sejak tanggal penerimaan.</div>
+</section>
+
+<!-- ===================== BAB III.1.6-10 PERUBAHAN ===================== -->
+<section id="perubahan">
+  <div class="kicker">Bab III · Ketentuan Lanjutan <span class="pill">h.101–107</span> <span class="pill new">PP 30/2026</span></div>
+  <h2>🔀 Perubahan, Paten Pecahan, Penarikan &amp; Jasad Renik</h2>
+  <div class="grid2">
+    <div class="card small">
+      <h3>Perubahan Permohonan (Data &amp; Jenis)</h3>
+      <ul>
+        <li><b>Perubahan Data:</b> inventor, pemohon, kuasa, data prioritas, atau spesifikasi (selama tidak memperluas lingkup invensi). Berdasarkan <b>Pasal 5 ayat (4) PP 30/2026</b>, perubahan data/nama/alamat yang bukan kesalahan pemohon dikenai tarif <b>Rp0,00</b>.</li>
+        <li><b>Perubahan Jenis:</b> Paten ↔ Paten Sederhana saat pemeriksaan administrasi atau substantif. Tanggal penerimaan tetap mengikuti tanggal semula; permohonan lama dianggap dihapus.</li>
+      </ul>
+    </div>
+    <div class="card small">
+      <h3>Divisional (Paten Pecahan)</h3>
+      <p>Jika permohonan induk memuat &gt;1 invensi yang tidak satu kesatuan, dapat dipecah menjadi beberapa permohonan baru dengan tanggal penerimaan mengikuti induknya.</p>
+      <p>Jika berdasarkan saran pemeriksa dan pemohon setuju, diajukan dalam waktu <b>3 bulan</b> sejak surat persetujuan.</p>
+    </div>
+    <div class="card small">
+      <h3>Melanjutkan Kembali Pemeriksaan Substantif</h3>
+      <ul>
+        <li><b>Penarikan Kembali:</b> dapat diajukan sebelum ada keputusan akhir. Biaya tidak kembali; jika setelah publikasi, invensi menjadi <i>prior art</i> dan masuk domain publik.</li>
+        <li><b>Tarif 50% (Pasal 5 ayat 5–6 PP 30/2026):</b> permohonan paten/paten sederhana yang dianggap ditarik kembali pada tahap pemeriksaan substantif dapat diajukan melanjutkan kembali dengan biaya <b>50% dari tarif</b> terkait.</li>
+      </ul>
+    </div>
+    <div class="card small">
+      <h3>Paten terkait Jasad Renik</h3>
+      <p>Prosedur sama dengan paten biasa, tetapi wajib melampirkan tambahan dokumen administratif berupa <b>surat bukti penyimpanan jasad renik</b> (sesuai Pasal 25 ayat 2 huruf i UU 65/2024).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BAB III.2 LUAR NEGERI ===================== -->
+<section id="luar-negeri">
+  <div class="kicker">Bab III · Pendaftaran Internasional <span class="pill">h.108–116</span></div>
+  <h2>🌍 Konvensi Paris (Hak Prioritas) vs PCT</h2>
+  <p class="lead">Karena paten bersifat teritorial, pendaftaran di luar negeri harus diajukan ke negara tujuan melalui <b>Konvensi Paris</b> atau jalur internasional <b>Patent Cooperation Treaty (PCT)</b>.</p>
+  <div class="card">
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Aspek</th><th>Konvensi Paris (Hak Prioritas)</th><th>Patent Cooperation Treaty (PCT)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Waktu Masuk Negara Tujuan</b></td><td>Maksimal <b>12 bulan</b> sejak tanggal prioritas.</td><td><b>30–31 bulan</b> sejak tanggal prioritas / penerimaan internasional.</td></tr>
+          <tr><td><b>Biaya Awal</b></td><td>Langsung biaya di tiap negara tujuan (translasi &amp; administrasi di bulan ke-12).</td><td>Biaya permohonan PCT (Transmittal, International Filing, Search Fee) + biaya fase nasional di negara yang dipilih saja.</td></tr>
+          <tr><td><b>Informasi Patentabilitas</b></td><td>Tidak ada sebelum pemeriksaan di masing-masing negara.</td><td>Ada laporan <b>ISR</b> &amp; opini tertulis (<b>WO</b>) dari ISA (dikirim bln ke-16, diumumkan bln ke-18), serta opsional <b>SISR / IPRP</b>.</td></tr>
+          <tr><td><b>Kantor / Lembaga</b></td><td>Kantor paten masing-masing negara tujuan.</td><td>RO (Penerima, mis. DJKI), IB (WIPO), ISA (EP, AU, KR, RU, JP, SG), IPEA, dan DO (Tujuan).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn small"><b>Hati-hati Percepatan Publikasi:</b> Jika berencana mendaftarkan paten ke luar negeri, jangan mengajukan percepatan pengumuman di Indonesia karena publikasi yang lebih cepat bisa mematikan permohonan Anda sendiri di negara lain.</div>
+  </div>
+</section>
+
+<!-- ===================== BAB IV.1 INID CODE ===================== -->
+<section id="inid">
+  <div class="kicker">Bab IV · Informasi &amp; Penelusuran Paten <span class="pill">h.163–170</span></div>
+  <h2>🏷️ Informasi Paten &amp; Pencarian Kode INID</h2>
+  <p class="lead">Paten berasal dari kata Latin <i>PATERE</i> (membuka diri). Selain fungsi pelindungan, dokumen paten memiliki <b>fungsi informasi</b> (teknis, legal, bisnis, dan kebijakan publik). Pilih kode INID di bawah untuk mengetahui artinya pada halaman depan (<i>front page</i>) paten.</p>
+  <div class="card">
+    <div class="chips" id="inidChips" role="group" aria-label="Kode INID"></div>
+    <div class="callout small" id="inidInfo"></div>
+    <div class="grid2 small" style="margin-top:12px">
+      <div class="stat"><b>Publikasi A</b><span>Pengumuman sebelum pemeriksaan substantif / sebelum diberi paten (A1/A2 = ada perubahan data).</span></div>
+      <div class="stat"><b>Publikasi B</b><span>Pengumuman setelah permohonan resmi diberi paten (<i>granted</i>).</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BAB IV.2 PENELUSURAN ===================== -->
+<section id="penelusuran">
+  <div class="kicker">Bab IV · Penelusuran Paten <span class="pill">h.187–196</span></div>
+  <h2>🔎 5 Jenis Penelusuran &amp; Portal Database</h2>
+  <div class="grid2">
+    <div class="card small">
+      <h3>Jenis-Jenis Penelusuran Paten</h3>
+      <ol>
+        <li><b>State of the Art (Dokumen Pembanding):</b> mencari teknologi terdahulu untuk latar belakang riset &amp; menghindari duplikasi riset.</li>
+        <li><b>Patentabilitas (Novelty Search):</b> menilai kebaruan &amp; langkah inventif sebelum mendaftar atau saat pemeriksaan substantif.</li>
+        <li><b>Validitas (Keabsahan):</b> memastikan paten yang diberikan sah secara prosedur (biasanya untuk oposisi/litigasi/lisensi).</li>
+        <li><b>Status Paten:</b> mengecek apakah paten masih aktif atau sudah hapus / <i>public domain</i>.</li>
+        <li><b>Pelanggaran (Freedom to Operate / FTO):</b> memastikan produk yang akan dibuat/dijual bebas dari pelanggaran paten pihak lain.</li>
+      </ol>
+    </div>
+    <div class="card small">
+      <h3>Portal Database Resmi &amp; Kriteria</h3>
+      <ul>
+        <li><b>Nasional:</b> PDKI (<code>pdki-indonesia.dgip.go.id</code>)</li>
+        <li><b>Internasional:</b> WIPO Patentscope, EPO Espacenet, Google Patents, USPTO, JPO-IPDL</li>
+        <li><b>Non-Paten:</b> Google, LIPI-PDII</li>
+      </ul>
+      <p><b>Kriteria penelusuran:</b> Kata kunci (keyword), Klasifikasi Paten (IPC), Nama Pemohon/Inventor/Pemilik, Nomor Identifikasi, dan Tanggal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BAB V.1 PENGALIHAN & LISENSI ===================== -->
+<section id="pengalihan">
+  <div class="kicker">Bab V · Sistem Pengelolaan Paten <span class="pill">h.197–206</span> <span class="pill ok">UU 65/2024</span></div>
+  <h2>🤝 Pengalihan Paten, Lisensi &amp; Pernyataan Pelaksanaan (Pasal 20A)</h2>
+  <p class="lead">Berdasarkan Pasal 74 ayat (1) UU Paten dan PP No. 46/2020, pengalihan hak paten wajib dicatatkan kepada Menteri Hukum (paling lama 14 hari pencatatan sejak lengkap; kekurangan dilengkapi maks. 60 hari; diumumkan maks. 30 hari).</p>
+  <div class="callout ok small"><b>Kewajiban Baru — Pasal 20A (UU No. 65 Tahun 2024):</b> Pemegang Paten wajib membuat <b>pernyataan pelaksanaan Paten di Indonesia</b> dan memberitahukannya kepada Menteri paling lambat <b>setiap akhir tahun</b>.</div>
+  <div class="card">
+    <h3>Dasar Pengalihan Paten · klik untuk melihat dokumen utama</h3>
+    <div class="chips" id="alhChips" role="group" aria-label="Jenis pengalihan"></div>
+    <div class="callout small" id="alhInfo"></div>
+  </div>
+  <div class="grid2">
+    <div class="card small">
+      <h3>Lisensi (Pasal 76–80)</h3>
+      <ul>
+        <li><b>Voluntary License:</b> Eksklusif (1 penerima &amp;/ wilayah tertentu) atau Non-Eksklusif (banyak penerima).</li>
+        <li><b>Non-Voluntary / Compulsory License (Lisensi Wajib):</b> diberikan oleh pejabat berwenang sesuai syarat undang-undang.</li>
+      </ul>
+    </div>
+    <div class="card small">
+      <h3>Syarat Umum Pencatatan Pengalihan (PP 46/2020)</h3>
+      <ul>
+        <li>Membayar biaya permohonan pencatatan pengalihan paten</li>
+        <li>Membayar biaya tahunan atas paten</li>
+        <li>Melengkapi dokumen permohonan</li>
+        <li>Surat pernyataan bahwa dokumen sesuai aslinya</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BAB V.2 ANUITAS ===================== -->
+<section id="anuitas">
+  <div class="kicker">Bab V · Pemeliharaan Paten <span class="pill">h.206–210</span> <span class="pill new">PP 30/2026</span></div>
+  <h2>📅 Kalkulator Jatuh Tempo Biaya Tahunan (Anuitas)</h2>
+  <p class="lead">Berdasarkan Pasal 126–129 UU Paten, pemegang paten wajib membayar biaya tahunan agar paten tidak dihapuskan. Tarif dapat dicek di <code>annuity.dgip.go.id</code>.</p>
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <label class="ctl" for="anFD">Tanggal Penerimaan (Filing Date)</label>
+        <input type="date" id="anFD" value="2020-01-05">
+        <label class="ctl" for="anGD">Tanggal Diberi Paten (Granted Date)</label>
+        <input type="date" id="anGD" value="2023-12-11">
+      </div>
+      <div>
+        <div class="stat"><b id="anFirst">–</b><span>Batas bayar pertama (maks. 6 bulan sejak Tanggal Diberi Paten; mencakup backfee thn 1 s.d. thn diberi + 1 thn berikutnya)</span></div>
+        <div class="stat" style="margin-top:8px"><b id="anNext">–</b><span>Pola jatuh tempo tahunan berikutnya (1 bulan sebelum Tanggal Penerimaan)</span></div>
+      </div>
+    </div>
+    <div class="callout ok small"><b>Keringanan &amp; Pembebasan Biaya Tahunan (Pasal 5 PP 30/2026):</b>
+      <ul style="margin:4px 0 0;padding-left:1.2em">
+        <li><b>Tarif 10%:</b> mulai tahun ke-6 bagi usaha mikro, usaha kecil, lembaga pendidikan, dan lembaga penelitian &amp; pengembangan pemerintah.</li>
+        <li><b>Tarif Rp0,00 (Nol Rupiah):</b> dalam keadaan tertentu (mis. paten belum komersial) bagi lembaga pendidikan dan litbang pemerintah mulai tahun ke-6.</li>
+        <li><b>Tarif Rp0,00 (Hibah/Wakaf):</b> paten yang dihibahkan atau diwakafkan untuk kepentingan sosial dan/atau umum.</li>
+      </ul>
+    </div>
+    <div class="callout warn small"><b>Masa Tenggang (Penundaan):</b> Jika belum dapat membayar tepat waktu, pemegang paten dapat mengajukan surat penundaan paling lama <b>7 hari sebelum jatuh tempo</b>. Masa tenggang berlaku maksimal <b>12 bulan</b> dengan denda biaya tambahan <b>100%</b>. Jika tetap tidak dibayar, paten dihapuskan.</div>
+  </div>
+</section>
+
+<!-- ===================== BAB V.3 & V.4 SENGKETA & PEMERINTAH ===================== -->
+<section id="sengketa">
+  <div class="kicker">Bab V · Penegakan &amp; Pengecualian <span class="pill">h.210–216</span></div>
+  <h2>⚖️ Pelanggaran, Pelaksanaan Pemerintah &amp; Provisi Bolar</h2>
+  <div class="grid2">
+    <div class="card small">
+      <h3>Pelanggaran &amp; Sengketa Paten</h3>
+      <ul>
+        <li>Tindak pidana pelanggaran paten (Pasal 161–164) adalah <b>delik aduan</b> (Pasal 165): wajib dilaporkan pemegang paten ke Polisi atau PPNS.</li>
+        <li>Gugatan penghapusan paten dapat diajukan melalui <b>Komisi Banding Paten</b> (maks. 9 bulan sejak diberi paten) atau <b>Pengadilan Niaga</b> (putusan maks. 180 hari sejak pendaftaran gugatan; hanya bisa kasasi).</li>
+        <li>Pada sengketa <b>paten-proses</b>, beban pembuktian ada pada tergugat.</li>
+      </ul>
+    </div>
+    <div class="card small">
+      <h3>Pelaksanaan Paten oleh Pemerintah</h3>
+      <p>Ditetapkan dengan <b>Peraturan Presiden</b> (terbatas, dalam negeri, non-komersial) untuk:</p>
+      <ul>
+        <li><b>Pertahanan &amp; Keamanan Negara:</b> pemegang paten dibebaskan dari biaya tahunan.</li>
+        <li><b>Kebutuhan Sangat Mendesak Masyarakat</b> (mis. obat antiviral/antiretroviral HIV/AIDS &amp; Hepatitis B sesuai Perpres 76/2012): pemegang paten <b>tetap wajib</b> membayar biaya tahunan.</li>
+      </ul>
+      <p>Pemegang paten mendapat <b>imbalan yang wajar</b> (gugatan atas besaran imbalan ke Pengadilan Niaga maks. 90 hari).</p>
+    </div>
+    <div class="card small">
+      <h3>Provisi Bolar (Pasal 167 huruf b)</h3>
+      <p>Pengecualian yang memungkinkan pihak ketiga menguji, menggunakan, dan membuat obat yang dipatenkan dalam rangka <b>persetujuan pemasaran ke BPOM</b> (bukan komersial) dalam waktu <b>5 tahun sebelum masa pelindungan berakhir</b>.</p>
+    </div>
+    <div class="card small">
+      <h3>Pengecualian Penelitian &amp; Pendidikan (Pasal 19 ayat 3)</h3>
+      <p>Untuk kepentingan pendidikan, penelitian, percobaan, atau analisis, larangan penggunaan paten dapat dikecualikan sepanjang tidak merugikan kepentingan yang wajar dari pemegang paten dan tidak bersifat komersial.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== UPDATE: UU 65 TAHUN 2024 ===================== -->
+<section id="uu65">
+  <div class="kicker">Pembaruan Regulasi · Perubahan Ketiga UU Paten <span class="pill new">UU 65/2024</span></div>
+  <h2>🆕 Ringkasan Perubahan Kunci UU Nomor 65 Tahun 2024</h2>
+  <p class="lead">Undang-Undang Nomor 65 Tahun 2024 adalah <b>Perubahan Ketiga atas UU Nomor 13 Tahun 2016 tentang Paten</b> (setelah UU Cipta Kerja 11/2020 dan UU 6/2023). Berikut perbandingan ketentuan utama antara Modul 2020 (UU 13/2016) dan UU 65/2024:</p>
+  <div class="card">
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Topik / Pasal</th><th>Modul 2020 (UU 13/2016)</th><th>Pembaruan UU Nomor 65 Tahun 2024</th></tr></thead>
+        <tbody>
+          <tr><td><b>Definisi Invensi (Pasal 1 angka 2)</b></td><td>Produk dan/atau proses, serta penyempurnaan/pengembangannya.</td><td>Ditambahkan secara eksplisit: <b>sistem, metode, dan penggunaan</b>.</td></tr>
+          <tr><td><b>SDG &amp; Pengetahuan Tradisional (Pasal 1 &amp; 25)</b></td><td>Belum ada definisi khusus angka 18–19.</td><td>Ditambahkan definisi <b>Pengetahuan Tradisional</b> (angka 18) dan <b>Sumber Daya Genetik</b> (angka 19), serta kewajiban <b>surat pernyataan asal</b> (Pasal 25 ayat 2 huruf j).</td></tr>
+          <tr><td><b>Program Komputer (Pasal 4 huruf d)</b></td><td>Aturan &amp; metode yang berisi program komputer dikecualikan.</td><td>Program komputer, <b>kecuali Invensi yang diimplementasikan komputer</b>.</td></tr>
+          <tr><td><b>Teori Ilmu &amp; Matematika (Pasal 4 huruf g)</b></td><td>Berada di Pasal 9 huruf c (invensi, tidak dapat diberi paten).</td><td>Dipindahkan ke <b>Pasal 4 huruf g</b> (bukan invensi). Huruf f lama (penggunaan baru/bentuk baru senyawa) <b>dihapus</b>.</td></tr>
+          <tr><td><b>Masa Tenggang / Grace Period (Pasal 6 ayat 1)</b></td><td><b>6 bulan</b> sebelum Tanggal Penerimaan.</td><td>Diperpanjang menjadi <b>12 bulan</b> sebelum Tanggal Penerimaan (pameran resmi, R&amp;D, sidang/forum ilmiah, atau pelanggaran kerahasiaan).</td></tr>
+          <tr><td><b>Hak Eksklusif (Pasal 19 ayat 1)</b></td><td>Paten-produk dan paten-proses.</td><td>Ditambahkan huruf c: <b>Paten-metode, sistem, dan penggunaan</b>.</td></tr>
+          <tr><td><b>Pernyataan Pelaksanaan (Pasal 20A)</b></td><td>Belum diatur sebagai kewajiban laporan tahunan.</td><td>Pemegang Paten wajib membuat <b>pernyataan pelaksanaan Paten di Indonesia</b> dan memberitahukannya kepada Menteri paling lambat <b>setiap akhir tahun</b>.</td></tr>
+          <tr><td><b>Kelebihan Klaim &amp; Syarat Lampiran (Pasal 24 &amp; 25)</b></td><td>Biaya lebih klaim di PP PNBP; wajib surat kepemilikan invensi.</td><td><b>Pasal 24(2a)</b> menegaskan biaya tambahan untuk &gt;10 klaim. <b>Pasal 25(2) huruf g</b> (surat kepemilikan invensi) <b>dihapus</b>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== UPDATE: PP 30 TAHUN 2026 ===================== -->
+<section id="pp30">
+  <div class="kicker">Pembaruan Regulasi · PNBP Kementerian Hukum <span class="pill new">PP 30/2026</span></div>
+  <h2>🆕 Ringkasan PP Nomor 30 Tahun 2026 (Tarif PNBP Paten)</h2>
+  <p class="lead">Ditetapkan dan diundangkan pada <b>2 Juli 2026</b> (LN 2026 No. 72, TLN No. 7187), mulai berlaku 30 hari setelah diundangkan. Menggantikan dan mencabut ketentuan PNBP pelayanan kekayaan intelektual dalam <b>PP Nomor 45 Tahun 2024</b> (serta menyesuaikan perubahan struktur organisasi Kementerian Hukum).</p>
+  <div class="grid2">
+    <div class="card small">
+      <h3>Jenis PNBP Kementerian Hukum (Pasal 1)</h3>
+      <ol>
+        <li>Pelayanan jasa hukum</li>
+        <li>Pelatihan fungsional perancang peraturan perundang-undangan</li>
+        <li><b>Pelayanan kekayaan intelektual</b> (termasuk Paten)</li>
+        <li>Penggunaan sarana dan prasarana sesuai tugas dan fungsi</li>
+        <li>Pelayanan peraturan perundang-undangan</li>
+      </ol>
+      <p class="muted">Seluruh PNBP wajib disetor ke Kas Negara (Pasal 7). Tarif dalam Lampiran merupakan <b>batas tarif tertinggi</b>.</p>
+    </div>
+    <div class="card small">
+      <h3>Insentif &amp; Keringanan Khusus Paten (Pasal 5 &amp; 6)</h3>
+      <ul>
+        <li><b>Ayat (1) — Tarif 10%:</b> Biaya tahunan paten/paten sederhana mulai tahun ke-6 bagi UMK, lembaga pendidikan, dan litbang pemerintah.</li>
+        <li><b>Ayat (2) — Tarif Rp0,00:</b> Dalam keadaan tertentu (mis. <i>belum komersial</i>), biaya tahunan mulai tahun ke-6 untuk lembaga pendidikan dan litbang pemerintah.</li>
+        <li><b>Ayat (3) — Tarif Rp0,00:</b> Biaya tahunan paten yang <b>dihibahkan atau diwakafkan</b> untuk kepentingan sosial dan/atau umum.</li>
+        <li><b>Ayat (4) — Tarif Rp0,00:</b> Perubahan data/nama/alamat yang bukan kesalahan pemohon.</li>
+        <li><b>Ayat (5) &amp; (6) — Tarif 50%:</b> Melanjutkan kembali pemeriksaan substantif bagi permohonan paten/paten sederhana yang dianggap ditarik kembali.</li>
+        <li><b>Pasal 6:</b> Dengan pertimbangan tertentu (kemanusiaan, kahar, masyarakat tidak mampu, UMK/lembaga pendidikan/litbang), tarif dapat ditetapkan sampai <b>Rp0,00 / 0%</b> dengan persetujuan Menteri Keuangan.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section id="quiz">
+  <div class="kicker">Penutup <span class="pill">18 Soal · Bab I–V + UU 65/2024 + PP 30/2026</span></div>
+  <h2>🎯 Kuis Cek Paham</h2>
+  <div class="row"><span class="small" id="qzScore">Skor: 0 / 0</span><button class="btn ghost small" id="qzReset">Ulangi</button></div>
+  <div id="quizBox"></div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq">
+  <div class="kicker">Penutup <span class="pill">Referensi</span></div>
+  <h2>💬 FAQ &amp; Sumber Resmi Modul</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Sumber Dokumen &amp; Regulasi</h3>
+      <ul class="small" style="padding-left:1.2em">
+        <li><b>Modul Kekayaan Intelektual Tingkat Dasar Bidang Paten (Edisi 2020)</b> — DJKI Kemenkumham RI.</li>
+        <li><b>UU Nomor 65 Tahun 2024</b> tentang Perubahan Ketiga atas UU Nomor 13 Tahun 2016 tentang Paten.</li>
+        <li><b>PP Nomor 30 Tahun 2026</b> tentang Jenis dan Tarif atas Jenis PNBP yang Berlaku pada Kementerian Hukum (diundangkan 2 Juli 2026, mencabut sebagian PP 45/2024).</li>
+        <li>Permenkumham No. 38 Tahun 2018 &amp; PP No. 46 Tahun 2020 (Pengalihan Paten).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>FAQ Singkat</h3>
+      <details class="faq"><summary>Apa perubahan terbesar UU 65/2024 bagi peneliti/akademisi?</summary><p class="small">Perpanjangan masa tenggang (<i>grace period</i>) pengungkapan ilmiah/pameran resmi dari <b>6 bulan menjadi 12 bulan</b> sebelum Tanggal Penerimaan (Pasal 6 ayat 1).</p></details>
+      <details class="faq"><summary>Apakah paten yang belum komersial dari kampus bisa dibebaskan biaya tahunan?</summary><p class="small">Ya. Berdasarkan <b>Pasal 5 ayat (2) PP 30/2026</b>, dalam keadaan tertentu (seperti paten belum komersial), lembaga pendidikan dan litbang pemerintah dapat dikenai tarif Rp0,00 untuk biaya tahunan mulai tahun ke-6.</p></details>
+      <details class="faq"><summary>Apakah pemeriksaan substantif otomatis berjalan setelah mendaftar?</summary><p class="small">Tidak. Pemohon wajib mengajukan formulir dan membayar biaya pemeriksaan substantif paling lambat 36 bulan (paten) atau 6 bulan (paten sederhana).</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+
+/* ---------- theme + nav + progress ---------- */
+$("#themeBtn").onclick=function(){
+  var r=document.documentElement;
+  var dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+  r.setAttribute("data-theme",dark?"light":"dark");
+};
+function onScroll(){
+  var h=document.documentElement;
+  var max=h.scrollHeight-h.clientHeight;
+  $("#progress").style.transform="scaleX("+(max>0?h.scrollTop/max:0)+")";
+  var cur="";
+  $$("section").forEach(function(s){if(s.getBoundingClientRect().top<150)cur=s.id});
+  $$("nav#nav a").forEach(function(a){
+    var on=a.getAttribute("href")==="#"+cur;
+    a.classList.toggle("active",on);
+    if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");
+  });
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* ---------- Bab Timeline ---------- */
+var BABS=[
+  ["Bab I",1,"#5f6c96","Pendahuluan","Latar belakang HKI, pembagian Hak Cipta & Kekayaan Industri, tujuan pembelajaran.","#intro"],
+  ["Bab II",2.5,"#2f5fe0","Prinsip Dasar","Pengertian paten, invensi vs discovery, Pasal 4 & 9, Paten vs Sederhana, grace period 12 bln.","#prinsip"],
+  ["Bab III",2.5,"#0b8a69","Pendaftaran","Alur online paten.dgip.go.id, biaya, formalitas, publikasi, substantif, Konvensi Paris & PCT.","#daftar-id"],
+  ["Bab IV",1.5,"#7b3fc4","Informasi","Fungsi informasi paten, kode INID, 5 jenis penelusuran paten, database PDKI/WIPO.","#inid"],
+  ["Bab V",2,"#c0303f","Pengelolaan","Pengalihan paten, lisensi, Pasal 20A, anuitas/PP 30/2026, sengketa & provisi bolar.","#pengalihan"],
+  ["Update",1.5,"#9a5d00","UU 65 & PP 30","Perbandingan lengkap perubahan UU 65/2024 dan insentif PNBP PP 30/2026.","#uu65"]
+];
+BABS.forEach(function(r,i){
+  var b=document.createElement("button");
+  b.style.flex=r[1];b.style.background=r[2];b.textContent=r[0];
+  b.onclick=function(){
+    $$("#babTimeline button").forEach(function(d,j){d.classList.toggle("sel",i===j)});
+    $("#babInfo").innerHTML="<b>"+r[0]+" · "+r[3]+"</b> — "+r[4]+' <a href="'+r[5]+'">→ loncat ke bagian ini</a>';
+  };
+  $("#babTimeline").appendChild(b);
+});
+$("#babTimeline button").click();
+
+/* ---------- Invensi Tabs ---------- */
+var INVTABS={
+  fitur:"<p class='small'>Suatu pengajuan dianggap memiliki karakter teknis (invensi) jika mengandung <b>fitur teknis</b>, baik hanya fitur teknis saja maupun kombinasi fitur teknis dan non-teknis. Jika hanya berisi fitur non-teknis tanpa fitur teknis, maka <b>bukan invensi</b>.</p>",
+  fungsi:"<p class='small'><b>Fungsi (objek per se):</b> fitur intrinsik alat/produk untuk kegunaan umum (mis. barel sebagai wadah penyimpan cairan).<br><b>Aplikasi/Penggunaan:</b> objek diadaptasi khusus dalam lingkungan/sistem tertentu (mis. barel untuk fermentasi wine atau dijadikan meja).</p>",
+  entitas:"<p class='small'><b>Entitas fisik:</b> produk (substansi/senyawa/komposisi) atau peralatan/aparatus (bagian saling terhubung, mis. oven).<br><b>Aktivitas:</b> proses/metode berisi urutan langkah (mis. proses pembuatan roti dari gandum) atau penggunaan substansi untuk tujuan tertentu.</p>",
+  disc:"<p class='small'><b>Discovery (Temuan):</b> murni ciptaan Tuhan yang sudah ada di alam tanpa campur tangan manusia (mis. unsur radioaktif Radium oleh Marie Curie, atau sekuens DNA alami).<br><b>Invensi:</b> proses/cara mengekstraksi Radium (Ulzer & Sommer), atau molekul DNA rekombinan/terisolasi dengan intervensi teknis.</p>",
+  di:"<p class='small'><b>Invensi (Paten):</b> menyelesaikan masalah teknis spesifik (mis. bolpoin dengan penghapus yang bisa menghapus tinta).<br><b>Desain Industri:</b> kreasi bentuk/garis/warna 2D atau 3D yang murni memberi kesan <b>estetika</b> tanpa harus menyelesaikan masalah teknis.</p>"
+};
+$$("#invTab button").forEach(function(b){
+  b.onclick=function(){
+    $$("#invTab button").forEach(function(c){c.setAttribute("aria-pressed",c===b)});
+    $("#invTabBody").innerHTML=INVTABS[b.dataset.t];
+  };
+});
+$("#invTabBody").innerHTML=INVTABS.fitur;
+
+/* ---------- Filter Perbandingan ---------- */
+$$("#cmpMode button").forEach(function(b){
+  b.onclick=function(){
+    $$("#cmpMode button").forEach(function(c){c.setAttribute("aria-pressed",c===b)});
+    var m=b.dataset.m;
+    $$(".col-p").forEach(function(el){el.style.display=(m==="sederhana")?"none":""});
+    $$(".col-s").forEach(function(el){el.style.display=(m==="paten")?"none":""});
+  };
+});
+
+/* ---------- Uji Patentabilitas ---------- */
+function evalPat(){
+  var c1=$("#pChk1").checked,c2=$("#pChk2").checked,c3=$("#pChk3").checked;
+  $("#pLbl1").classList.toggle("on",c1);$("#pLbl2").classList.toggle("on",c2);$("#pLbl3").classList.toggle("on",c3);
+  var out=$("#pChkOut");
+  if(c1&&c2&&c3){out.className="callout ok small";out.innerHTML="<b>Memenuhi Patentabilitas (Paten Biasa):</b> Baru, mengandung langkah inventif, dan dapat diterapkan dalam industri."}
+  else if(c1&&c3&&!c2){out.className="callout small";out.innerHTML="<b>Disarankan Paten Sederhana:</b> Baru dan dapat diterapkan dalam industri, namun langkah inventif rendah (pengembangan praktis produk/proses yang ada)."}
+  else if(!c1&&!c2&&!c3){out.className="callout warn small";out.innerHTML="Centang kondisi invensi Anda untuk melihat kesimpulan."}
+  else{out.className="callout bad small";out.innerHTML="<b>Belum memenuhi syarat:</b> Invensi tidak baru atau tidak dapat diterapkan dalam industri sehingga berisiko ditolak."}
+}
+["#pChk1","#pChk2","#pChk3"].forEach(function(id){$(id).onchange=evalPat});
+
+/* ---------- Checklist Dokumen Bab III (Updated UU 65/2024) ---------- */
+var DOCS=[
+  {t:"Formulir Permohonan Paten",k:"min",d:"Diisi secara elektronik di paten.dgip.go.id (5 tab: permohonan, inventor, prioritas, isi dokumen, lampiran & pembayaran)."},
+  {t:"Dokumen Spesifikasi Paten (Deskripsi, Klaim, Abstrak, Gambar)",k:"min",d:"Deskripsi, Klaim, Abstrak (maks. 200 kata), & Gambar Teknik dalam PDF; Gambar publikasi dalam JPG."},
+  {t:"Pembayaran Biaya Permohonan (Kode Voucher SIMPAKI)",k:"min",d:"Sesuai PP Nomor 30 Tahun 2026 (tarif Umum atau UMK/Lembaga Pendidikan/Litbang)."},
+  {t:"Surat Pernyataan Asal Sumber Daya Genetik / Pengetahuan Tradisional",k:"lengkap",d:"Wajib (Pasal 25 ayat 2 huruf j UU 65/2024) jika invensi berkaitan dengan SDG dan/atau Pengetahuan Tradisional."},
+  {t:"Surat Pengalihan Hak Kepemilikan Invensi",k:"lengkap",d:"Jika permohonan diajukan pihak lain yang bukan inventor / badan hukum."},
+  {t:"Surat Kuasa",k:"lengkap",d:"Jika permohonan diajukan melalui Konsultan KI terdaftar selaku kuasa."},
+  {t:"Surat Bukti Penyimpanan Jasad Renik",k:"lengkap",d:"Khusus untuk permohonan paten yang menyangkut jasad renik tertentu."},
+  {t:"Dokumen Prioritas",k:"lengkap",d:"Untuk permohonan dari luar negeri yang menggunakan hak prioritas."}
+];
+var dChk=DOCS.map(function(){return false}), dF="all";
+function drawDocs(){
+  var box=$("#docList");box.innerHTML="";
+  DOCS.forEach(function(it,i){
+    if(dF!=="all"&&it.k!==dF)return;
+    var lbl=document.createElement("label");lbl.className="chk-card"+(dChk[i]?" on":"");
+    var cb=document.createElement("input");cb.type="checkbox";cb.checked=dChk[i];
+    cb.onchange=function(){dChk[i]=cb.checked;drawDocs()};
+    var div=document.createElement("div");div.innerHTML="<b>"+it.t+"</b><div class='small muted'>"+it.d+"</div>";
+    lbl.appendChild(cb);lbl.appendChild(div);box.appendChild(lbl);
+  });
+  $("#docCount").textContent="Siap: "+dChk.filter(Boolean).length+" / "+DOCS.length;
+}
+$$("#docFilter button").forEach(function(b){
+  b.onclick=function(){$$("#docFilter button").forEach(function(c){c.setAttribute("aria-pressed",c===b)});dF=b.dataset.f;drawDocs()};
+});
+drawDocs();
+
+/* ---------- Kalkulator Biaya ---------- */
+function drawBiaya(){
+  var c=+$("#clmS").value, p=+$("#pgS").value;
+  $("#clmV").textContent=c;$("#pgV").textContent=p;
+  $("#clmEx").textContent=Math.max(0,c-10)+" klaim";
+  $("#pgEx").textContent=Math.max(0,p-30)+" halaman";
+}
+$("#clmS").oninput=drawBiaya;$("#pgS").oninput=drawBiaya;drawBiaya();
+
+/* ---------- Flow Pemeriksaan ---------- */
+var PROCS=[
+  ["1 · Formalitas","14 hari kerja","Pengecekan administrasi. Jika kurang: Paten biasa diberi waktu <b>3 bulan</b> (+2 bln perpanjangan +1 bln berbayar); Paten sederhana <b>1 bulan tanpa perpanjangan</b>. Perbaikan spesifikasi/terjemahan & bayar lebih deskripsi: <b>30 hari kerja</b>."],
+  ["2 · Pengumuman","Publikasi A","Paten biasa: <b>18 bulan</b> setelah tanggal penerimaan, diumumkan selama <b>6 bulan</b> (bisa percepatan di bln ke-6). Paten sederhana: <b>3 bulan</b> setelah penerimaan, diumumkan <b>2 bulan</b>. Sanggahan keberatan pihak ketiga: 30 hari kerja."],
+  ["3 · Substantif","Surat Awal/Lanjut","Wajib diajukan & dibayar maks. <b>36 bulan</b> (paten) atau <b>6 bulan</b> (sederhana). Tanggapan surat tahap awal/lanjut: <b>3 bulan</b> (+2 bln +1 bln berbayar)."],
+  ["4 · Keputusan","Diberi / Ditolak","Paten biasa: maks. <b>30 bulan</b> sejak pengajuan substantif/selesai publikasi. Paten sederhana: <b>12 bulan</b> sejak tanggal penerimaan."]
+];
+PROCS.forEach(function(p,i){
+  if(i){var a=document.createElement("span");a.className="arrow";a.textContent="→";$("#procFlow").appendChild(a)}
+  var b=document.createElement("button");b.setAttribute("aria-pressed",i===0);b.innerHTML="<b>"+p[0]+"</b>"+p[1];
+  b.onclick=function(){$$("#procFlow button").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");$("#procInfo").innerHTML="<b>"+p[0]+":</b> "+p[2]};
+  $("#procFlow").appendChild(b);
+});
+$("#procInfo").innerHTML="<b>"+PROCS[0][0]+":</b> "+PROCS[0][2];
+
+/* ---------- INID Codes ---------- */
+var INIDS=[
+  ["(11)","Nomor Paten"],
+  ["(19)","Organisasi / Negara yang melakukan publikasi (mis. ID = Indonesia)"],
+  ["(21)","Nomor Permohonan Paten"],
+  ["(22)","Tanggal Penerimaan (Filing Date)"],
+  ["(30)","Data Prioritas: (31) Nomor, (32) Tanggal, (33) Kode negara asal prioritas"],
+  ["(43)","Tanggal Pengumuman Publikasi A (sebelum diperiksa substantif)"],
+  ["(45)","Tanggal Publikasi B (setelah resmi diberi paten)"],
+  ["(51)","Klasifikasi Paten Internasional (IPC)"],
+  ["(54)","Judul Invensi"],
+  ["(56)","Daftar Dokumen Pembanding (Prior Art)"],
+  ["(57)","Abstrak"],
+  ["(71)","Nama & Alamat Pemohon"],
+  ["(72)","Nama Inventor"],
+  ["(73)","Nama Pemilik Paten (jika terjadi pengalihan hak)"],
+  ["(74)","Nama & Alamat Konsultan Paten / Kuasa"],
+  ["(75)/(76)","Inventor sekaligus Pemohon (75), atau sekaligus Pemilik Paten (76)"]
+];
+INIDS.forEach(function(it,i){
+  var b=document.createElement("button");b.className="chip mono";b.textContent=it[0];b.setAttribute("aria-pressed",i===0);
+  b.onclick=function(){$$("#inidChips .chip").forEach(function(c){c.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");$("#inidInfo").innerHTML="<b>INID "+it[0]+":</b> "+it[1]};
+  $("#inidChips").appendChild(b);
+});
+$("#inidInfo").innerHTML="<b>INID "+INIDS[0][0]+":</b> "+INIDS[0][1];
+
+/* ---------- Pengalihan Paten ---------- */
+var ALH=[
+  ["Pewarisan","Melampirkan petikan/salinan paten, surat kematian pemegang paten, penetapan/akta waris, surat penunjukan (jika >1 ahli waris), bukti bayar pencatatan & biaya tahunan terakhir."],
+  ["Hibah","Melampirkan petikan/salinan paten, salinan akta hibah, bukti bayar pencatatan & biaya tahunan. (Jika untuk kepentingan sosial/umum, biaya tahunan Rp0,00 sesuai PP 30/2026)."],
+  ["Wasiat","Melampirkan petikan/salinan paten, surat kematian pemegang paten, salinan akta wasiat, bukti bayar pencatatan & biaya tahunan."],
+  ["Wakaf","Melampirkan petikan/salinan paten, akta ikrar wakaf, serta surat pernyataan tidak dalam lisensi eksklusif, tidak fidusia, dan bukan dilaksanakan pemerintah untuk Hankam. (Tarif biaya tahunan Rp0,00 sesuai PP 30/2026)."],
+  ["Perjanjian Tertulis","Melampirkan petikan/salinan paten, salinan akta perjanjian, bukti bayar pencatatan & biaya tahunan."],
+  ["Sebab Lain","Salinan putusan pengadilan berkekuatan hukum tetap (inkracht) atau bukti sah lain sesuai peraturan perundang-undangan."]
+];
+ALH.forEach(function(it,i){
+  var b=document.createElement("button");b.className="chip";b.textContent=it[0];b.setAttribute("aria-pressed",i===0);
+  b.onclick=function(){$$("#alhChips .chip").forEach(function(c){c.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");$("#alhInfo").innerHTML="<b>"+it[0]+":</b> "+it[1]};
+  $("#alhChips").appendChild(b);
+});
+$("#alhInfo").innerHTML="<b>"+ALH[0][0]+":</b> "+ALH[0][1];
+
+/* ---------- Kalkulator Anuitas ---------- */
+function fmtD(d){return d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}
+function drawAn(){
+  var fd=new Date($("#anFD").value), gd=new Date($("#anGD").value);
+  if(isNaN(fd)||isNaN(gd))return;
+  var first=new Date(gd); first.setMonth(first.getMonth()+6);
+  var next=new Date(fd); next.setMonth(next.getMonth()-1);
+  $("#anFirst").textContent=fmtD(first);
+  $("#anNext").textContent="Tiap "+next.getDate()+" "+next.toLocaleDateString("id-ID",{month:"long"});
+}
+$("#anFD").oninput=drawAn;$("#anGD").oninput=drawAn;drawAn();
+
+/* ---------- Kuis 18 Soal (Updated) ---------- */
+var QZ=[
+  {q:"Undang-Undang yang merupakan Perubahan Ketiga atas UU Nomor 13 Tahun 2016 tentang Paten?",o:["UU No. 14 Tahun 2001","UU No. 65 Tahun 2024","UU No. 9 Tahun 2018"],a:1,e:"UU Nomor 65 Tahun 2024 adalah Perubahan Ketiga atas UU No. 13 Tahun 2016 tentang Paten."},
+  {q:"Sistem pemberian paten yang dianut Indonesia?",o:["First to invent","First to file","Otomatis tanpa daftar"],a:1,e:"Indonesia menganut sistem konstitutif first to file: siapa yang lebih dulu mendaftar."},
+  {q:"Manakah yang termasuk Discovery (temuan), bukan invensi?",o:["Proses ekstraksi Radium dari pitchblende","Unsur radioaktif Radium yang sudah ada di alam","Alat pengukur radiasi Radium"],a:1,e:"Radium sudah ada di alam tanpa modifikasi manusia."},
+  {q:"Menurut Pasal 4 huruf d UU No. 65 Tahun 2024, program komputer TIDAK termasuk invensi, KECUALI…",o:["Aplikasi kasir biasa","Invensi yang diimplementasikan komputer","Skema akuntansi"],a:1,e:"Pasal 4 huruf d UU 65/2024 mengecualikan Invensi yang diimplementasikan komputer (CII)."},
+  {q:"Menurut Pasal 9 UU Paten, makhluk hidup apa yang DAPAT diberi paten?",o:["Tanaman hasil stek","Hewan ternak unggul","Jasad renik (mikroorganisme)"],a:2,e:"Pasal 9 huruf d mengecualikan jasad renik jika melalui intervensi teknis manusia."},
+  {q:"Masa pelindungan Paten Sederhana adalah…",o:["10 tahun sejak tanggal penerimaan","20 tahun sejak tanggal penerimaan","10 tahun bisa diperpanjang"],a:0,e:"10 tahun sejak tanggal penerimaan dan tidak dapat diperpanjang."},
+  {q:"Berapa lama masa tenggang (grace period) pengungkapan ilmiah/pameran resmi menurut UU No. 65 Tahun 2024?",o:["6 bulan","12 bulan","24 bulan"],a:1,e:"UU 65/2024 memperpanjang masa tenggang Pasal 6 ayat (1) dari 6 bulan menjadi paling lama 12 bulan."},
+  {q:"Kewajiban baru pemegang paten setiap akhir tahun berdasarkan Pasal 20A UU No. 65 Tahun 2024?",o:["Membuat pernyataan pelaksanaan Paten di Indonesia dan melapor ke Menteri","Menerbitkan iklan di surat kabar","Mengajukan perpanjangan klaim"],a:0,e:"Pasal 20A mewajibkan pernyataan pelaksanaan Paten di Indonesia paling lambat setiap akhir tahun."},
+  {q:"Lampiran baru yang wajib disertakan menurut Pasal 25 ayat (2) huruf j UU 65/2024 jika invensi terkait SDG/PT?",o:["Surat pernyataan kepemilikan invensi","Surat pernyataan asal Sumber Daya Genetik dan/atau Pengetahuan Tradisional","Akta hibah"],a:1,e:"Huruf g lama dihapus, dan huruf j ditambahkan untuk pengungkapan asal SDG/Pengetahuan Tradisional."},
+  {q:"Portal pendaftaran paten online DJKI?",o:["paten.dgip.go.id","merek.dgip.go.id","annuity.dgip.go.id"],a:0,e:"Pendaftaran online dilakukan di paten.dgip.go.id."},
+  {q:"Batas kata maksimum pada dokumen Abstrak permohonan paten?",o:["100 kata","200 kata","500 kata"],a:1,e:"Abstrak maksimal 200 kata dan tidak lebih dari 1 lembar."},
+  {q:"Kelebihan jumlah klaim dikenakan biaya tambahan mulai klaim ke…",o:["6","11","31"],a:1,e:"Ditegaskan kembali dalam Pasal 24 ayat (2a) UU 65/2024: lebih dari 10 klaim dikenai biaya."},
+  {q:"Batas akhir pengajuan pemeriksaan substantif untuk Paten (biasa)?",o:["6 bulan","18 bulan","36 bulan"],a:2,e:"36 bulan untuk paten biasa, dan 6 bulan untuk paten sederhana sejak tanggal penerimaan."},
+  {q:"Jangka waktu pengajuan luar negeri dengan Hak Prioritas (Konvensi Paris) vs PCT?",o:["12 bulan vs 30–31 bulan","6 bulan vs 12 bulan","18 bulan vs 24 bulan"],a:0,e:"Konvensi Paris: 12 bulan; PCT: 30–31 bulan sejak tanggal prioritas."},
+  {q:"Pada halaman depan dokumen paten, kode INID (22) menunjukkan…",o:["Nomor Paten","Tanggal Penerimaan (Filing Date)","Nama Inventor"],a:1,e:"(22) = Tanggal Penerimaan; (11) = Nomor Paten; (72) = Nama Inventor."},
+  {q:"Peraturan Pemerintah yang mengatur Jenis & Tarif PNBP Kementerian Hukum dan diundangkan 2 Juli 2026?",o:["PP No. 28 Tahun 2019","PP No. 45 Tahun 2024","PP No. 30 Tahun 2026"],a:2,e:"PP No. 30 Tahun 2026 mencabut ketentuan layanan KI dalam PP No. 45 Tahun 2024."},
+  {q:"Berapa tarif biaya tahunan paten mulai tahun ke-6 bagi UMK, lembaga pendidikan, dan litbang pemerintah menurut Pasal 5 ayat (1) PP 30/2026?",o:["10% dari tarif","50% dari tarif","100% dari tarif"],a:0,e:"Pasal 5 ayat (1) menetapkan 10%, dan ayat (2) memungkinkan Rp0,00 dalam keadaan tertentu (mis. belum komersial) bagi lembaga pendidikan/litbang."},
+  {q:"Berapa biaya melanjutkan kembali pemeriksaan substantif yang dianggap ditarik kembali menurut Pasal 5 ayat (5) PP 30/2026?",o:["10% dari tarif","50% dari tarif","Rp0,00"],a:1,e:"Dikenai biaya sebesar 50% dari tarif terkait sesuai Lampiran PP 30/2026."}
+];
+var qzState={};
+function qzScore(){var n=0,c=0;for(var k in qzState){n++;if(qzState[k])c++}$("#qzScore").textContent="Skor: "+c+" / "+n+" (dari "+QZ.length+" soal)"}
+function qzBuild(){
+  var qb=$("#quizBox");qb.innerHTML="";qzState={};
+  QZ.forEach(function(z,qi){
+    var d=document.createElement("div");d.className="card q";
+    var p=document.createElement("p");p.textContent=(qi+1)+". "+z.q;d.appendChild(p);
+    var fb=document.createElement("div");fb.className="fb";
+    z.o.forEach(function(t,oi){
+      var l=document.createElement("label");
+      var r=document.createElement("input");r.type="radio";r.name="q"+qi;r.style.marginRight="8px";
+      l.appendChild(r);l.appendChild(document.createTextNode(t));
+      r.onchange=function(){
+        if(!(qi in qzState))qzState[qi]=oi===z.a;
+        $$("#quizBox .card")[qi].querySelectorAll("label").forEach(function(x){x.className=""});
+        l.className=oi===z.a?"right":"wrong";
+        fb.textContent=(oi===z.a?"Benar. ":"Belum tepat. ")+z.e;
+        qzScore();
+      };
+      d.appendChild(l);
+    });
+    d.appendChild(fb);qb.appendChild(d);
+  });
+  qzScore();
+}
+$("#qzReset").onclick=qzBuild;qzBuild();
+})();
+</script>
+</body>
+</html>
