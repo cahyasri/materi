@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portal Materi Interaktif</title>
-<meta name="description" content="Kumpulan materi pembelajaran interaktif tentang Kekayaan Intelektual, Paten, dan topik lainnya.">
+<meta name="description" content="Kumpulan materi pembelajaran interaktif tentang Kekayaan Intelektual, KI-Lat, Paten, dan topik lainnya.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -87,12 +87,12 @@ footer .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
     <div class="hero">
       <div class="kicker">Kumpulan Modul Pembelajaran Interaktif</div>
       <h1>Pilih Topik <span style="color:var(--acc)">Materi</span></h1>
-      <p class="lead">Semua materi disusun dalam satu halaman HTML interaktif lengkap dengan ringkasan, simulasi, tabel perbandingan, dan kuis evaluasi. Tambahkan folder topik baru di samping <code>paten/</code> lalu daftarkan pada daftar topik di file ini.</p>
+      <p class="lead">Mulai dari <b>Modul KI-Lat untuk Pemula</b> sebagai pengantar umum Kekayaan Intelektual, lalu lanjutkan ke <b>Paten &amp; Paten Sederhana</b>. Tambahkan folder topik baru di samping <code>ki-lat/</code> dan <code>paten/</code> lalu daftarkan pada array <code>TOPICS</code> di file ini.</p>
     </div>
 
     <div class="controls">
       <div class="search">
-        <input type="search" id="q" placeholder="Cari topik materi (mis. paten, merek, ...)" aria-label="Cari topik materi">
+        <input type="search" id="q" placeholder="Cari topik materi (mis. ki-lat, paten, merek, ...)" aria-label="Cari topik materi">
       </div>
       <div class="chips" id="catChips" role="group" aria-label="Filter kategori"></div>
     </div>
@@ -113,23 +113,25 @@ footer .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
 "use strict";
 var $=function(s){return document.querySelector(s)};
 
-/* ---------- tema ---------- */
 $("#themeBtn").onclick=function(){
   var r=document.documentElement;
   var dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
   r.setAttribute("data-theme",dark?"light":"dark");
 };
 
-/* ============================================================
-   DAFTAR TOPIK MATERI
-   Untuk menambah topik baru:
-   1. Buat folder baru di dalam Materi/ (misal: merek/)
-   2. Letakkan file HTML materi sebagai merek/index.html
-   3. Tambahkan 1 objek baru di array TOPICS di bawah ini
-   ============================================================ */
 var TOPICS=[
   {
-    title:"Paten & Paten Sederhana",
+    title:"01 · KI-Lat untuk Pemula",
+    slug:"ki-lat/",
+    icon:"⚡",
+    category:"Kekayaan Intelektual",
+    status:"ready",
+    statusLabel:"Materi Awal",
+    meta:"Bab 1–5 · Pengantar + Kuis 10 Soal",
+    desc:"Kenali Kekayaan Intelektual dengan singkat & tepat: Hak Cipta, Merek, Desain Industri, Paten (ringkas), serta Komersialisasi KI (Lisensi & Waralaba)."
+  },
+  {
+    title:"02 · Paten & Paten Sederhana",
     slug:"paten/",
     icon:"⚖️",
     category:"Kekayaan Intelektual",
@@ -139,24 +141,24 @@ var TOPICS=[
     desc:"Modul KI Tingkat Dasar Bidang Paten (Edisi 2020) yang diperbarui dengan UU Nomor 65 Tahun 2024 dan PP Nomor 30 Tahun 2026: prinsip dasar, pendaftaran, kode INID, penelusuran, anuitas, dan kuis 18 soal."
   },
   {
-    title:"Merek (Trademark)",
+    title:"03 · Merek (Trademark)",
     slug:"merek/",
     icon:"🏷️",
     category:"Kekayaan Intelektual",
     status:"soon",
     statusLabel:"Segera hadir",
     meta:"Placeholder topik berikutnya",
-    desc:"Slot untuk materi interaktif Merek: pengertian, kelas merek, syarat pendaftaran, penolakan absolut/relatif, dan masa pelindungan."
+    desc:"Slot untuk materi interaktif Merek lanjutan: kelas merek, pemeriksaan substantif, penolakan absolut/relatif, dan perpanjangan."
   },
   {
-    title:"Hak Cipta (Copyright)",
+    title:"04 · Hak Cipta (Copyright)",
     slug:"hak-cipta/",
     icon:"©️",
     category:"Kekayaan Intelektual",
     status:"soon",
     statusLabel:"Segera hadir",
     meta:"Placeholder topik berikutnya",
-    desc:"Slot untuk materi interaktif Hak Cipta: hak moral, hak ekonomi, pencatatan ciptaan, dan pengecualian."
+    desc:"Slot untuk materi interaktif Hak Cipta lanjutan: hak terkait, pencatatan ciptaan, lisensi, dan penyelesaian sengketa."
   }
 ];
 
