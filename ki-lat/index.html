@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Modul KI-Lat untuk Pemula — Materi Interaktif</title>
-<meta name="description" content="Materi interaktif pengenalan Kekayaan Intelektual berdasarkan Modul KI-Lat untuk Pemula (DJKI 2020): Hak Cipta, Merek, Desain Industri, Paten, dan Komersialisasi KI.">
+<title>Modul KI-Lat untuk Pemula — Materi Interaktif Bergambar</title>
+<meta name="description" content="Materi interaktif pengenalan Kekayaan Intelektual berdasarkan Modul KI-Lat untuk Pemula (DJKI 2020) lengkap dengan ilustrasi SVG interaktif: Hak Cipta, Merek, Desain Industri, Paten, dan Komersialisasi KI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -117,6 +117,29 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
 .q label{display:block;border:1px solid var(--line);border-radius:var(--r-s);padding:8px 12px;margin-top:6px;cursor:pointer;background:var(--card)}
 .q label.right{border-color:var(--ok);background:var(--ok-soft)}.q label.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .fb{font-size:14px;margin-top:6px;min-height:1.4em}
+
+/* ---------- Grafik & SVG Interaktif ---------- */
+.svg-wrap{background:var(--card2);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;justify-content:center;align-items:center;overflow-x:auto}
+.svg-wrap svg{max-width:100%;height:auto;display:block}
+.hotspot{cursor:pointer;transition:transform .15s ease,opacity .15s ease;transform-origin:center}
+.hotspot:hover .hs-ring{stroke-width:4;opacity:1}
+.hotspot.active .hs-ring{stroke-width:4;opacity:1;fill-opacity:.28}
+.hs-ring{transition:all .2s ease}
+.bar-row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.bar-lbl{width:170px;font-size:13.5px;font-weight:600;flex-shrink:0}
+.bar-track{flex:1;background:var(--card2);border-radius:999px;height:26px;overflow:hidden;border:1px solid var(--line);position:relative}
+.bar-fill{height:100%;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-size:12px;font-weight:700;font-family:"IBM Plex Mono",monospace;transition:width .5s ease}
+@media(max-width:600px){.bar-lbl{width:120px;font-size:12.5px}}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.icon-card{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-s);padding:12px 10px;text-align:center;font-size:13px;font-weight:600;transition:border-color .15s ease,transform .15s ease}
+.icon-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.icon-card svg{width:38px;height:38px;margin:0 auto 6px;display:block}
+.icon-card.hl{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.brand-mock{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.mock-box{flex:1 1 160px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r-s);padding:14px;text-align:center}
+.mock-box .badge{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:700;margin-bottom:6px}
+.mock-box .big{font-size:20px;font-weight:800;letter-spacing:.02em}
+.flow-svg text{font-family:"IBM Plex Sans",system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -160,10 +183,10 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
   <div class="hero">
     <div class="kicker">Modul KI-Lat untuk Pemula · DJKI Kemenkumham RI (2020)</div>
     <h1>Kenali <span style="color:var(--acc)">Kekayaan Intelektual</span> dengan Singkat &amp; Tepat</h1>
-    <p class="lead">Materi awal sebelum masuk ke pembahasan mendalam Paten. Membahas 4 pilar utama dalam produk sehari-hari—<b>Hak Cipta, Merek, Desain Industri, dan Paten</b>—serta bagaimana mengkomersialisasikannya melalui Lisensi dan Waralaba.</p>
+    <p class="lead">Materi awal sebelum masuk ke pembahasan mendalam Paten. Dilengkapi <b>ilustrasi dan grafik interaktif</b> untuk membedah 4 pilar utama dalam produk sehari-hari—<b>Hak Cipta, Merek, Desain Industri, dan Paten</b>—serta bagaimana mengkomersialisasikannya melalui Lisensi dan Waralaba.</p>
     <div class="row">
       <span class="pill b">5 Bab Ringkas</span>
-      <span class="pill ok">Ramah Pemula</span>
+      <span class="pill ok">Ilustrasi Interaktif</span>
       <span class="pill w">Pra-materi Paten</span>
     </div>
   </div>
@@ -174,27 +197,58 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
     <div id="babInfo" class="callout small"></div>
   </div>
 
+  <!-- INTERACTIVE SVG ANATOMY: HANDPHONE & SEPATU -->
   <div class="card">
-    <h3>Kekayaan Intelektual pada Produk Sehari-hari</h3>
-    <p class="small">Satu produk yang kamu pakai setiap hari sering kali mengandung beberapa jenis KI sekaligus. Pilih produk:</p>
-    <div class="seg" id="prodSeg" role="group" aria-label="Contoh produk">
+    <h3>Anatomi KI pada Produk Sehari-hari · klik titik bernomor pada gambar</h3>
+    <p class="small muted">Satu produk yang kamu pakai setiap hari sering kali mengandung beberapa jenis KI sekaligus. Pilih produk, lalu klik lingkaran berwarna pada ilustrasi untuk melihat jenis KI-nya:</p>
+    <div class="seg" id="prodSeg" role="group" aria-label="Contoh produk" style="margin-bottom:12px">
       <button aria-pressed="true" data-p="hp">📱 Handphone</button>
       <button aria-pressed="false" data-p="sepatu">👟 Sepatu</button>
     </div>
-    <div id="prodBody" class="callout ok small" style="margin-top:12px"></div>
+    <div class="grid2" style="align-items:center">
+      <div class="svg-wrap" id="prodSvgBox"></div>
+      <div>
+        <div id="prodDetail" class="callout ok small" style="margin-top:0"></div>
+        <div class="chips" id="prodChips" style="margin-top:10px"></div>
+      </div>
+    </div>
   </div>
 
   <div class="card small">
     <h3>8 Ragam Kekayaan Intelektual di Indonesia</h3>
-    <div class="chips">
-      <span class="chip" aria-pressed="true">Hak Cipta</span>
-      <span class="chip" aria-pressed="true">Merek</span>
-      <span class="chip" aria-pressed="true">Desain Industri</span>
-      <span class="chip" aria-pressed="true">Paten</span>
-      <span class="chip">DTLST (Sirkuit Terpadu)</span>
-      <span class="chip">Rahasia Dagang</span>
-      <span class="chip">Indikasi Geografis</span>
-      <span class="chip">K.I. Komunal</span>
+    <div class="icon-grid">
+      <div class="icon-card hl">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="20" cy="20" r="14"/><path d="M24.5 15.5a6.5 6.5 0 1 0 0 9"/></svg>
+        Hak Cipta
+      </div>
+      <div class="icon-card hl">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 8h16l6 10-14 14L6 18 12 8z"/><circle cx="20" cy="14" r="2.2" fill="currentColor"/></svg>
+        Merek
+      </div>
+      <div class="icon-card hl">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="10" y="10" width="20" height="20" rx="5"/><path d="M10 18h20M18 10v20"/></svg>
+        Desain Industri
+      </div>
+      <div class="icon-card hl">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="20" cy="20" r="3.5" fill="currentColor"/><ellipse cx="20" cy="20" rx="14" ry="5.5"/><ellipse cx="20" cy="20" rx="14" ry="5.5" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="14" ry="5.5" transform="rotate(120 20 20)"/></svg>
+        Paten
+      </div>
+      <div class="icon-card">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="12" y="12" width="16" height="16" rx="2"/><path d="M16 7v5M24 7v5M16 28v5M24 28v5M7 16h5M7 24h5M28 16h5M28 24h5"/></svg>
+        DTLST
+      </div>
+      <div class="icon-card">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="10" y="18" width="20" height="14" rx="3"/><path d="M14 18v-4a6 6 0 0 1 12 0v4"/><circle cx="20" cy="25" r="2" fill="currentColor"/></svg>
+        Rahasia Dagang
+      </div>
+      <div class="icon-card">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 34s10-9.5 10-17a10 10 0 1 0-20 0c0 7.5 10 17 10 17z"/><circle cx="20" cy="17" r="3.5"/></svg>
+        Indikasi Geografis
+      </div>
+      <div class="icon-card">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="20" cy="13" r="4.5"/><path d="M11 31c0-5 4-9 9-9s9 4 9 9"/><path d="M8 18l5 2M32 18l-5 2"/></svg>
+        K.I. Komunal
+      </div>
     </div>
     <p class="muted" style="margin-top:10px">Empat kategori yang disorot biru merupakan fokus pembahasan utama pada modul ini.</p>
   </div>
@@ -223,18 +277,42 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
       </ul>
     </div>
   </div>
-  <div class="card small">
-    <h3>Contoh Karya yang Dilindungi</h3>
-    <div class="chips">
-      <span class="chip">Buku &amp; Karya Tulis</span>
-      <span class="chip">Musik &amp; Lagu</span>
-      <span class="chip">Karya Seni Rupa</span>
-      <span class="chip">Fotografi</span>
-      <span class="chip">Audio Visual</span>
-      <span class="chip">Drama &amp; Koreografi</span>
-      <span class="chip">Program Komputer</span>
+
+  <!-- DIAGRAM ALUR HAK EKONOMI ADAPTASI -->
+  <div class="card">
+    <h3>Ilustrasi Hak Ekonomi: Transformasi &amp; Adaptasi Karya</h3>
+    <div class="svg-wrap">
+      <svg class="flow-svg" viewBox="0 0 680 120" width="680" height="120" role="img" aria-label="Alur adaptasi cerpen ke novel ke film">
+        <rect x="10" y="20" width="150" height="80" rx="12" fill="var(--card)" stroke="var(--c1)" stroke-width="2.5"/>
+        <text x="85" y="54" text-anchor="middle" font-size="24">📝</text>
+        <text x="85" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Naskah Cerpen</text>
+        <text x="85" y="92" text-anchor="middle" font-size="11" fill="var(--ink2)">Karya Asli</text>
+
+        <path d="M168 60 H208" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#arr)"/>
+        <rect x="216" y="20" width="150" height="80" rx="12" fill="var(--card)" stroke="var(--c3)" stroke-width="2.5"/>
+        <text x="291" y="54" text-anchor="middle" font-size="24">📘</text>
+        <text x="291" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Novel Cetak</text>
+        <text x="291" y="92" text-anchor="middle" font-size="11" fill="var(--ink2)">Royalti Penjualan</text>
+
+        <path d="M374 60 H414" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#arr)"/>
+        <rect x="422" y="20" width="150" height="80" rx="12" fill="var(--card)" stroke="var(--c5)" stroke-width="2.5"/>
+        <text x="497" y="54" text-anchor="middle" font-size="24">🎬</text>
+        <text x="497" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Film / DVD</text>
+        <text x="497" y="92" text-anchor="middle" font-size="11" fill="var(--ink2)">Lisensi Adaptasi</text>
+
+        <rect x="590" y="34" width="80" height="52" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/>
+        <text x="630" y="57" text-anchor="middle" font-size="18">💰</text>
+        <text x="630" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">Royalti</text>
+
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--acc)"/>
+          </marker>
+        </defs>
+      </svg>
     </div>
   </div>
+
   <details class="tn"><summary>📌 Studi Kasus: Band Sidji &amp; Desainer Kinar</summary><ul>
     <li><b>Band Sidji:</b> Jika sang vokalis keluar, lagu ciptaannya yang tetap dibawakan band saat manggung tetap menghasilkan hak ekonomi/royalti bagi penciptanya.</li>
     <li><b>Kinar (EO):</b> Mengambil foto dari hasil "Googling" untuk poster event tanpa izin fotografer dapat berujung tuntutan ganti rugi.</li>
@@ -243,11 +321,21 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
 
 <section id="hc-masa">
   <div class="kicker">Bab 1 · Hak Cipta <span class="pill">Pelindungan &amp; Royalti</span></div>
-  <h2>⏳ Masa Pelindungan, Pencatatan &amp; Royalti</h2>
-  <div class="grid3">
-    <div class="stat"><b>Seumur Hidup + 70 Thn</b><span>Buku, lagu/musik, lukisan, tari, drama, peta, seni motif, dan karya sejenisnya.</span></div>
-    <div class="stat"><b>50 Thn sejak Publikasi</b><span>Fotografi, sinematografi, program komputer, terjemahan/adaptasi/modifikasi.</span></div>
-    <div class="stat"><b>25 Thn sejak Publikasi</b><span>Karya seni terapan.</span></div>
+  <h2>⏳ Grafik Masa Pelindungan Hak Cipta &amp; Royalti</h2>
+  <div class="card">
+    <h3>Perbandingan Lama Pelindungan</h3>
+    <div class="bar-row">
+      <div class="bar-lbl">Buku, Lagu, Lukisan, Tari</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c1)">Hidup + 70 Thn</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl">Foto, Film, Software</div>
+      <div class="bar-track"><div class="bar-fill" style="width:65%;background:var(--c3)">50 Thn Publikasi</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl">Karya Seni Terapan</div>
+      <div class="bar-track"><div class="bar-fill" style="width:35%;background:var(--c4)">25 Thn Publikasi</div></div>
+    </div>
   </div>
   <div class="grid2">
     <div class="card small">
@@ -324,16 +412,48 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
   <div class="kicker">Bab 3 · Desain Industri <span class="pill">UU No. 31 Tahun 2000</span></div>
   <h2>🎨 Desain Industri</h2>
   <p class="lead"><b>Desain Industri</b> adalah kreasi bentuk, konfigurasi, atau komposisi garis dan warna (2D atau 3D) yang memberikan kesan <b>estetis</b> pada suatu produk, komoditas industri, atau kerajinan tangan. <b>Wajib didaftarkan</b> di <code>desainindustri.dgip.go.id</code> untuk pelindungan <b>10 tahun</b> sejak tanggal penerimaan (<b>tidak dapat diperpanjang</b>).</p>
+
+  <div class="card">
+    <h3>Ilustrasi 3 Elemen Desain Industri</h3>
+    <div class="grid3">
+      <div class="mock-box">
+        <svg viewBox="0 0 100 80" width="90" height="72" style="margin:0 auto 6px">
+          <rect x="20" y="16" width="60" height="48" rx="8" fill="none" stroke="var(--c1)" stroke-width="3"/>
+          <circle cx="40" cy="40" r="10" fill="none" stroke="var(--c1)" stroke-width="2.5"/>
+          <circle cx="64" cy="30" r="5" fill="var(--c1)"/>
+          <circle cx="64" cy="48" r="5" fill="var(--c1)"/>
+        </svg>
+        <div class="badge">Bentuk (3D)</div>
+        <div class="small muted">Wujud produk keseluruhan (mis. Radio Magno, bodi mobil)</div>
+      </div>
+      <div class="mock-box">
+        <svg viewBox="0 0 100 80" width="90" height="72" style="margin:0 auto 6px">
+          <ellipse cx="50" cy="40" rx="28" ry="28" fill="none" stroke="var(--c3)" stroke-width="3"/>
+          <path d="M35 20l15 10 15-10M30 40l20 12 20-12M35 60l15-10 15 10" fill="none" stroke="var(--c3)" stroke-width="2.5"/>
+        </svg>
+        <div class="badge">Konfigurasi (3D)</div>
+        <div class="small muted">Susunan komponen/ornamen (mis. pola groove ban)</div>
+      </div>
+      <div class="mock-box">
+        <svg viewBox="0 0 100 80" width="90" height="72" style="margin:0 auto 6px">
+          <rect x="25" y="14" width="50" height="52" rx="6" fill="var(--c5)" fill-opacity=".18" stroke="var(--c5)" stroke-width="3"/>
+          <path d="M25 32h50M25 48h50" stroke="var(--c5)" stroke-width="4"/>
+          <path d="M42 14v52M58 14v52" stroke="var(--c4)" stroke-width="3"/>
+        </svg>
+        <div class="badge">Garis &amp; Warna (2D)</div>
+        <div class="small muted">Kombinasi garis/warna pada permukaan produk</div>
+      </div>
+    </div>
+  </div>
+
   <div class="grid2">
     <div class="card small">
-      <h3>Elemen Desain Industri</h3>
+      <h3>Ruang Lingkup &amp; Grace Period</h3>
       <ul>
-        <li><b>Bentuk (3D):</b> wujud produk keseluruhan (mis. bodi mobil, Radio Magno).</li>
-        <li><b>Konfigurasi (3D):</b> susunan komponen/ornamen (mis. pola ukiran/groove ban).</li>
-        <li><b>Komposisi Garis &amp; Warna (2D):</b> kombinasi garis atau warna di permukaan produk.</li>
         <li>Dapat berupa 1 produk, 1 set (alat makan), atau <b>bagian dari produk</b> (mis. ukiran pada botol).</li>
+        <li><b>Penting:</b> Jangan publikasikan desain sebelum didaftarkan!</li>
+        <li>Pengecualian (<i>grace period</i>) maksimal <b>6 bulan</b> untuk pameran resmi atau tujuan pendidikan/penelitian oleh pendesain.</li>
       </ul>
-      <div class="callout warn small"><b>Penting:</b> Jangan publikasikan desain sebelum didaftarkan! Pengecualian (<i>grace period</i>) maksimal <b>6 bulan</b> untuk pameran resmi atau tujuan pendidikan/penelitian oleh pendesain.</div>
     </div>
     <div class="card small">
       <h3>Desain Industri yang Ditolak</h3>
@@ -353,11 +473,32 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
   <div class="kicker">Bab 4 · Paten (Ringkasan Pemula) <span class="pill">UU No. 13 Tahun 2016</span></div>
   <h2>⚖️ Pengenalan Paten</h2>
   <p class="lead"><b>Paten</b> adalah hak eksklusif yang diberikan kepada penemu (<i>inventor</i>) atas hasil invensinya di bidang <b>teknologi</b>. Contoh sederhana: sedotan fleksibel, sepeda lipat, <i>sticky note</i>, tutup botol, <i>paper clip</i>, hingga tongkat kartu tol.</p>
-  <div class="grid3">
-    <div class="stat"><b>3 Syarat Utama</b><span>Baru (kebaruan), mengandung langkah inventif (bukan <i>discovery</i>), dan dapat diterapkan dalam industri.</span></div>
-    <div class="stat"><b>20 Tahun</b><span>Masa pelindungan <b>Paten</b> sejak tanggal penerimaan (mis. Cakar Ayam, Sosrobahu, Mesin Cetak Braille ITS).</span></div>
-    <div class="stat"><b>10 Tahun</b><span>Masa pelindungan <b>Paten Sederhana</b> sejak tanggal penerimaan (teknologi sederhana &amp; praktis).</span></div>
+
+  <div class="card">
+    <h3>Perbandingan Visual Masa Pelindungan 4 Pilar KI</h3>
+    <div class="bar-row">
+      <div class="bar-lbl">Hak Cipta (Buku/Lagu)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c1)">Hidup + 70 Thn</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl">Paten (Biasa)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--c2)">20 Thn (Tetap)</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl">Paten Sederhana</div>
+      <div class="bar-track"><div class="bar-fill" style="width:24%;background:var(--c4)">10 Thn (Tetap)</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl">Desain Industri</div>
+      <div class="bar-track"><div class="bar-fill" style="width:24%;background:var(--c5)">10 Thn (Tetap)</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl">Merek Terdaftar</div>
+      <div class="bar-track"><div class="bar-fill" style="width:24%;background:var(--c3)">10 Thn ↻</div></div>
+    </div>
+    <p class="small muted" style="margin-top:8px">Keterangan: tanda <b>↻</b> artinya <b>dapat diperpanjang</b> terus selama digunakan. Paten, Paten Sederhana, dan Desain Industri tidak dapat diperpanjang.</p>
   </div>
+
   <div class="callout ok small"><b>Pendaftaran &amp; Pembaruan:</b> Daftarkan di <code>paten.dgip.go.id</code> sebelum dipublikasikan. <i>(Catatan: Dalam Modul KI-Lat 2020 disebutkan pengecualian publikasi/grace period 6 bulan; pada regulasi terbaru UU No. 65 Tahun 2024 diperpanjang menjadi 12 bulan—dibahas lengkap di Modul Paten.)</i></div>
 </section>
 
@@ -370,12 +511,32 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
     <div class="card small">
       <h3>1. Lisensi</h3>
       <p>Izin tertulis dari pemilik KI kepada pihak lain untuk menggunakan/melaksanakan hak KI dalam jangka waktu dan syarat tertentu. <b>Wajib dicatatkan di DJKI</b> agar terlindungi saat terjadi sengketa.</p>
-      <p class="muted">Contoh: <i>Gundala Putra Petir</i> (Hasmi, 1969) → film 1981 → diserahkan hak ekonominya ke Bumilangit → diproduksi ulang tahun 2019.</p>
+      <div class="svg-wrap" style="padding:10px;margin:8px 0">
+        <svg class="flow-svg" viewBox="0 0 360 72" width="360" height="72">
+          <rect x="4" y="14" width="90" height="44" rx="8" fill="var(--card)" stroke="var(--c1)" stroke-width="2"/>
+          <text x="49" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">1969</text>
+          <text x="49" y="49" text-anchor="middle" font-size="10" fill="var(--ink2)">Komik Hasmi</text>
+          <path d="M98 36 H128" stroke="var(--acc)" stroke-width="2" marker-end="url(#arr2)"/>
+          <rect x="132" y="14" width="96" height="44" rx="8" fill="var(--card)" stroke="var(--c3)" stroke-width="2"/>
+          <text x="180" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">1981</text>
+          <text x="180" y="49" text-anchor="middle" font-size="10" fill="var(--ink2)">Film Layar Lebar</text>
+          <path d="M232 36 H262" stroke="var(--acc)" stroke-width="2" marker-end="url(#arr2)"/>
+          <rect x="266" y="14" width="90" height="44" rx="8" fill="var(--card)" stroke="var(--c5)" stroke-width="2"/>
+          <text x="311" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">2019</text>
+          <text x="311" y="49" text-anchor="middle" font-size="10" fill="var(--ink2)">Remake Modern</text>
+          <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--acc)"/></marker></defs>
+        </svg>
+      </div>
+      <p class="muted">Contoh: <i>Gundala Putra Petir</i> — hak ekonomi diserahkan kepada Bumilangit.</p>
     </div>
     <div class="card small">
       <h3>2. Waralaba (Franchise)</h3>
       <p>Hak khusus terhadap sistem bisnis dengan ciri khas usaha dalam memasarkan barang/jasa yang telah terbukti berhasil, yang dapat dimanfaatkan pihak lain berdasarkan perjanjian waralaba.</p>
-      <p class="muted">Contoh: Jaringan minimarket <i>Indomaret</i> (PT Indomarco Prismatama).</p>
+      <div class="mock-box" style="margin-top:10px">
+        <div class="badge">Contoh Waralaba</div>
+        <div class="big" style="color:var(--acc)">🏪 Indomaret</div>
+        <div class="small muted">PT Indomarco Prismatama — sistem bisnis minimarket &amp; merek yang sama</div>
+      </div>
     </div>
   </div>
 </section>
@@ -447,24 +608,91 @@ BABS.forEach(function(r,i){
 });
 $("#babTimeline button").click();
 
-/* ---------- Contoh Produk ---------- */
-var PRODS={
-  hp:"<b>Handphone</b> menggabungkan 4 KI sekaligus: <b>Merek</b> (nama/logo, mis. SAMSUNG), <b>Desain Industri</b> (bentuk fisik handphone), <b>Hak Cipta</b> (aplikasi & ringtone), dan <b>Paten</b> (teknologi kamera).",
-  sepatu:"<b>Sepatu</b> minimal mengandung: <b>Merek</b> (nama/logo pada kotak dan sepatu, mis. KOMPOZ) dan <b>Desain Industri</b> (motif dan tampilan sepatu)."
+/* ---------- Interactive SVG Product Anatomy ---------- */
+var PRODDATA={
+  hp:{
+    svg: '<svg viewBox="0 0 220 300" width="220" height="300" role="img" aria-label="Ilustrasi Handphone">'
+       + '<rect x="45" y="14" width="130" height="272" rx="22" fill="var(--card)" stroke="var(--ink)" stroke-width="3.5"/>'
+       + '<rect x="55" y="34" width="110" height="218" rx="8" fill="var(--acc-soft)" stroke="var(--line)" stroke-width="1.5"/>'
+       + '<circle cx="110" cy="24" r="4" fill="var(--ink2)"/>'
+       + '<rect x="92" y="21" width="36" height="5" rx="2.5" fill="var(--ink2)"/>'
+       + '<text x="110" y="269" text-anchor="middle" font-size="10" font-weight="800" fill="var(--ink2)" letter-spacing="1.5">SAMSUNG</text>'
+       + '<rect x="70" y="68" width="80" height="56" rx="8" fill="var(--card)" stroke="var(--c1)" stroke-width="2"/>'
+       + '<text x="110" y="102" text-anchor="middle" font-size="22">🎵</text>'
+       + '<g class="hotspot" data-i="0"><circle class="hs-ring" cx="95" cy="24" r="14" fill="var(--c2)" fill-opacity=".18" stroke="var(--c2)" stroke-width="2.5"/><text x="95" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--c2)">1</text></g>'
+       + '<g class="hotspot" data-i="1"><circle class="hs-ring" cx="145" cy="96" r="14" fill="var(--c1)" fill-opacity=".18" stroke="var(--c1)" stroke-width="2.5"/><text x="145" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="var(--c1)">2</text></g>'
+       + '<g class="hotspot" data-i="2"><circle class="hs-ring" cx="172" cy="180" r="14" fill="var(--c5)" fill-opacity=".18" stroke="var(--c5)" stroke-width="2.5"/><text x="172" y="184" text-anchor="middle" font-size="12" font-weight="800" fill="var(--c5)">3</text></g>'
+       + '<g class="hotspot" data-i="3"><circle class="hs-ring" cx="110" cy="265" r="14" fill="var(--c3)" fill-opacity=".18" stroke="var(--c3)" stroke-width="2.5"/><text x="110" y="269" text-anchor="middle" font-size="12" font-weight="800" fill="var(--c3)">4</text></g>'
+       + '</svg>',
+    items:[
+      {label:"1 · Paten",color:"var(--c2)",text:"<b>Paten — Teknologi Kamera:</b> Solusi teknis pada modul lensa, autofokus, atau pemrosesan gambar di dalam kamera."},
+      {label:"2 · Hak Cipta",color:"var(--c1)",text:"<b>Hak Cipta — Aplikasi &amp; Ringtone:</b> Kode program aplikasi, antarmuka suara/ringtone, dan konten hiburan."},
+      {label:"3 · Desain Industri",color:"var(--c5)",text:"<b>Desain Industri — Bentuk Handphone:</b> Tampilan fisik luar, lekukan sudut, dan kesan estetis bodi perangkat."},
+      {label:"4 · Merek",color:"var(--c3)",text:"<b>Merek — Nama/Logo:</b> Tanda pembeda produk seperti tulisan <i>SAMSUNG</i> agar mudah dikenali konsumen."}
+    ]
+  },
+  sepatu:{
+    svg: '<svg viewBox="0 0 280 220" width="280" height="220" role="img" aria-label="Ilustrasi Sepatu">'
+       + '<rect x="30" y="128" width="220" height="72" rx="8" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>'
+       + '<rect x="92" y="150" width="96" height="30" rx="4" fill="var(--ink)"/>'
+       + '<text x="140" y="170" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" letter-spacing="1.5">KOMPOZ</text>'
+       + '<path d="M55 128 C55 82, 85 52, 118 68 C145 80, 165 100, 215 108 C230 110, 232 122, 228 128 Z" fill="var(--warn-soft)" stroke="var(--ink)" stroke-width="3"/>'
+       + '<path d="M55 122 H228" stroke="var(--ink)" stroke-width="2.5"/>'
+       + '<path d="M110 72 L126 98 M126 78 L142 103 M142 86 L156 108" stroke="var(--ink)" stroke-width="2"/>'
+       + '<g class="hotspot" data-i="0"><circle class="hs-ring" cx="180" cy="100" r="14" fill="var(--c5)" fill-opacity=".18" stroke="var(--c5)" stroke-width="2.5"/><text x="180" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="var(--c5)">1</text></g>'
+       + '<g class="hotspot" data-i="1"><circle class="hs-ring" cx="92" cy="165" r="14" fill="var(--c3)" fill-opacity=".18" stroke="var(--c3)" stroke-width="2.5"/><text x="92" y="169" text-anchor="middle" font-size="12" font-weight="800" fill="var(--c3)">2</text></g>'
+       + '</svg>',
+    items:[
+      {label:"1 · Desain Industri",color:"var(--c5)",text:"<b>Desain Industri — Motif Sepatu:</b> Bentuk potongan, konfigurasi garis jahitan, dan komposisi warna yang memberi kesan estetis."},
+      {label:"2 · Merek",color:"var(--c3)",text:"<b>Merek — KOMPOZ:</b> Nama dan logo pada kotak maupun sepatu sebagai tanda pembeda dan identitas produsen."}
+    ]
+  }
 };
+var curProd="hp", curIdx=0;
+function renderProd(){
+  var data=PRODDATA[curProd];
+  $("#prodSvgBox").innerHTML=data.svg;
+  var hs=$$("#prodSvgBox .hotspot");
+  hs.forEach(function(g){
+    var idx=+g.dataset.i;
+    if(idx===curIdx)g.classList.add("active");
+    g.onclick=function(){curIdx=idx;renderProd()};
+  });
+  var ch=$("#prodChips");ch.innerHTML="";
+  data.items.forEach(function(it,i){
+    var b=document.createElement("button");
+    b.className="chip";b.textContent=it.label;
+    b.setAttribute("aria-pressed",i===curIdx);
+    b.onclick=function(){curIdx=i;renderProd()};
+    ch.appendChild(b);
+  });
+  $("#prodDetail").innerHTML=data.items[curIdx].text;
+}
 $$("#prodSeg button").forEach(function(b){
   b.onclick=function(){
     $$("#prodSeg button").forEach(function(c){c.setAttribute("aria-pressed",c===b)});
-    $("#prodBody").innerHTML=PRODS[b.dataset.p];
+    curProd=b.dataset.p;curIdx=0;renderProd();
   };
 });
-$("#prodBody").innerHTML=PRODS.hp;
+renderProd();
 
-/* ---------- Tab Merek ---------- */
+/* ---------- Tab Merek (dengan mockup visual) ---------- */
 var MRKTABS={
-  trad:"<p class='small'><b>Merek Tradisional</b> adalah merek yang paling sering ditemui: <b>Kata</b> (Indofood, Canon, Coca-Cola), <b>Gambar/Logo</b> (Apple, Adidas, Pertamina), atau <b>Kombinasi</b> kata &amp; gambar (Pizza Hut, Telkom Indonesia).</p>",
-  nontrad:"<p class='small'><b>Merek Non-Tradisional</b> mencakup: <b>Merek 3 Dimensi</b> (bentuk coklat Toblerone), <b>Merek Hologram</b> (hologram PT Pegadaian), dan <b>Merek Suara</b> (partitur nada jingle Mamypoko).</p>",
-  trivia:"<ul class='small'><li><b>STABILO</b> sebenarnya merek <i>highlighter</i> asal Jerman (bukan nama jenis alat tulis).</li><li><b>AQUA</b> adalah merek air mineral dalam kemasan (sejak 1973).</li><li><b>TOA</b> adalah merek pengeras suara/<i>megaphone</i> asal Jepang (sejak 1949).</li></ul>"
+  trad:'<div class="brand-mock">'
+     + '<div class="mock-box"><div class="badge">Merek Kata</div><div class="big" style="color:var(--c1)">Indofood</div><div class="small muted">Canon · Coca-Cola</div></div>'
+     + '<div class="mock-box"><div class="badge">Merek Gambar</div><div class="big">🍎 ◀▲</div><div class="small muted">Apple · Adidas · Pertamina</div></div>'
+     + '<div class="mock-box"><div class="badge">Merek Kombinasi</div><div class="big" style="color:var(--c2)">🍕 Pizza Hut</div><div class="small muted">Telkom Indonesia</div></div>'
+     + '</div>',
+  nontrad:'<div class="brand-mock">'
+     + '<div class="mock-box"><div class="badge">3 Dimensi</div><svg viewBox="0 0 120 50" width="100" height="42" style="margin:4px auto"><polygon points="10,42 35,10 60,42" fill="var(--c4)" fill-opacity=".3" stroke="var(--c4)" stroke-width="2"/><polygon points="35,42 60,10 85,42" fill="var(--c4)" fill-opacity=".3" stroke="var(--c4)" stroke-width="2"/><polygon points="60,42 85,10 110,42" fill="var(--c4)" fill-opacity=".3" stroke="var(--c4)" stroke-width="2"/></svg><div class="small muted">Bentuk 3D Toblerone</div></div>'
+     + '<div class="mock-box"><div class="badge">Hologram</div><div class="big" style="background:linear-gradient(90deg,var(--c1),var(--c3),var(--c5));-webkit-background-clip:text;color:transparent">✦ HOLO</div><div class="small muted">Hologram PT Pegadaian</div></div>'
+     + '<div class="mock-box"><div class="badge">Merek Suara</div><svg viewBox="0 0 140 50" width="120" height="42" style="margin:4px auto"><path d="M5 12h130M5 20h130M5 28h130M5 36h130" stroke="var(--line)" stroke-width="1.2"/><circle cx="30" cy="24" r="4" fill="var(--c1)"/><circle cx="58" cy="24" r="4" fill="var(--c1)"/><circle cx="86" cy="24" r="4" fill="var(--c1)"/><circle cx="114" cy="24" r="4" fill="var(--c1)"/><text x="30" y="47" text-anchor="middle" font-size="9" fill="var(--ink2)">Ma</text><text x="58" y="47" text-anchor="middle" font-size="9" fill="var(--ink2)">my</text><text x="86" y="47" text-anchor="middle" font-size="9" fill="var(--ink2)">po</text><text x="114" y="47" text-anchor="middle" font-size="9" fill="var(--ink2)">ko</text></svg><div class="small muted">Partitur Nada Mamypoko</div></div>'
+     + '</div>',
+  trivia:'<div class="brand-mock">'
+     + '<div class="mock-box"><div class="badge">STABILO</div><div class="big" style="color:var(--c4)">= Highlighter</div><div class="small muted">Merek asal Jerman (Schwan-STABILO)</div></div>'
+     + '<div class="mock-box"><div class="badge">AQUA</div><div class="big" style="color:var(--c6)">= Air Mineral</div><div class="small muted">Pelopor AMDK sejak 1973</div></div>'
+     + '<div class="mock-box"><div class="badge">TOA</div><div class="big" style="color:var(--c5)">= Megaphone</div><div class="small muted">Merek asal Jepang sejak 1949</div></div>'
+     + '</div>'
 };
 $$("#mrkTab button").forEach(function(b){
   b.onclick=function(){
