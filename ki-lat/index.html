@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modul KI-Lat untuk Pemula — Materi Interaktif</title>
+<meta name="description" content="Materi interaktif pengenalan Kekayaan Intelektual berdasarkan Modul KI-Lat untuk Pemula (DJKI 2020): Hak Cipta, Merek, Desain Industri, Paten, dan Komersialisasi KI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#f5f7fb;--card:#ffffff;--card2:#eef2f9;--nav:#eaeef7;--ink:#16203a;--ink2:#4d5877;--line:#d4dbea;
+  --acc:#2f5fe0;--acc2:#0b8a69;--acc-ink:#fff;--acc-soft:#e3eafc;--ok:#0b8a69;--ok-soft:#dcf3ec;--warn:#9a5d00;--warn-soft:#fff0d2;
+  --bad:#c0303f;--bad-soft:#fde5e8;--hi:#ffd84d;--code:#eef2f9;--code-ink:#1d2a4d;
+  --c1:#2f5fe0;--c2:#c0303f;--c3:#0b8a69;--c4:#9a5d00;--c5:#7b3fc4;--c6:#0a7fa8;
+  --shadow:0 1px 0 rgba(22,32,58,.06);--r:12px;--r-s:8px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0b1020;--card:#121a30;--card2:#18223d;--nav:#090d1a;--ink:#e6ebff;--ink2:#9aa6c9;--line:#26335a;
+    --acc:#5b8cff;--acc2:#23d3a3;--acc-ink:#071030;--acc-soft:#1a2a55;--ok:#23d3a3;--ok-soft:#0f3a30;--warn:#ffb547;--warn-soft:#40300f;
+    --bad:#ff7286;--bad-soft:#40121c;--code:#070b16;--code-ink:#cfe0ff;
+    --c1:#5b8cff;--c2:#ff7286;--c3:#23d3a3;--c4:#ffb547;--c5:#b69cff;--c6:#4fd0ff;--shadow:none;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0b1020;--card:#121a30;--card2:#18223d;--nav:#090d1a;--ink:#e6ebff;--ink2:#9aa6c9;--line:#26335a;
+  --acc:#5b8cff;--acc2:#23d3a3;--acc-ink:#071030;--acc-soft:#1a2a55;--ok:#23d3a3;--ok-soft:#0f3a30;--warn:#ffb547;--warn-soft:#40300f;
+  --bad:#ff7286;--bad-soft:#40121c;--code:#070b16;--code-ink:#cfe0ff;
+  --c1:#5b8cff;--c2:#ff7286;--c3:#23d3a3;--c4:#ffb547;--c5:#b69cff;--c6:#4fd0ff;--shadow:none;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
+.mono,code{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+p code,li code,td code{background:var(--code);color:var(--code-ink);padding:.05em .35em;border-radius:5px;font-size:.88em}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.25;margin:0}
+h2{font-size:28px;margin:6px 0 8px;letter-spacing:-.01em}
+h3{font-size:17px;margin:4px 0 8px}
+p{margin:.5em 0}
+p.lead{color:var(--ink2);font-size:16.5px;max-width:78ch;margin-top:0}
+.muted{color:var(--ink2)}.small{font-size:14px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px;border-radius:4px}
+button{font:inherit;cursor:pointer;color:inherit}
+
+/* ---------- navigasi ---------- */
+#progress{position:fixed;top:0;left:270px;right:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));transform-origin:left;transform:scaleX(0);z-index:11}
+nav#nav{position:fixed;left:0;top:0;bottom:0;width:270px;background:var(--nav);border-right:1px solid var(--line);overflow-y:auto;padding:18px 12px 30px;z-index:10}
+nav#nav .brand{font-size:14px;margin:0 0 4px;color:var(--acc2);letter-spacing:.08em;font-weight:700}
+nav#nav .sub{font-size:12px;color:var(--ink2);margin-bottom:10px}
+nav#nav a{display:flex;gap:8px;align-items:center;color:var(--ink2);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;margin:1px 0}
+nav#nav a .t{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:10.5px;opacity:.75}
+nav#nav a:hover{background:var(--card2);color:var(--ink)}
+nav#nav a.active{background:var(--acc);color:var(--acc-ink)}
+nav#nav .grp{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--ink2);opacity:.78;margin:14px 10px 4px;font-weight:700}
+nav#nav .tools{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}
+main{margin-left:270px;padding:30px 40px 120px;max-width:1240px}
+@media(max-width:1000px){
+  #progress{left:0}
+  nav#nav{position:sticky;top:0;bottom:auto;width:auto;height:auto;display:flex;gap:2px;overflow-x:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}
+  nav#nav .brand,nav#nav .sub,nav#nav .grp{display:none}
+  nav#nav .tools{margin:0}
+  nav#nav a{white-space:nowrap;flex:0 0 auto}
+  nav#nav a .t{display:none}
+  main{margin-left:0;padding:20px 16px 80px}
+}
+section{margin:0 0 72px;scroll-margin-top:24px}
+@media(max-width:1000px){section{scroll-margin-top:64px}}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;background:var(--card2);color:var(--ink2);border:1px solid var(--line)}
+.pill.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.pill.w{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.pill.b{background:var(--acc-soft);color:var(--acc);border-color:transparent}
+
+.hero{background:radial-gradient(900px 340px at 8% -10%,color-mix(in srgb,var(--acc) 22%,transparent) 0,transparent 60%),radial-gradient(700px 280px at 92% 10%,color-mix(in srgb,var(--acc2) 18%,transparent) 0,transparent 60%),var(--card);border:1px solid var(--line);border-radius:20px;padding:36px}
+.hero h1{font-size:36px;margin:8px 0;line-height:1.15;letter-spacing:-.015em}
+@media(max-width:700px){.hero{padding:22px}.hero h1{font-size:26px}h2{font-size:22px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin-top:14px}
+.callout{border-left:4px solid var(--acc);background:var(--acc-soft);padding:10px 14px;border-radius:0 var(--r-s) var(--r-s) 0;margin-top:14px}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+.callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+details.tn{margin-top:14px;border:1px dashed var(--line);border-radius:var(--r-s);background:var(--card);padding:0 14px}
+details.tn summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14px;color:var(--ink2)}
+details.tn[open]{padding-bottom:12px}
+details.tn ul{margin:0;padding-left:1.2em;font-size:14.5px}
+details.tn li{margin:3px 0}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:var(--r-s);padding:8px 14px;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.small{font-size:13px;padding:5px 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;flex-wrap:wrap}
+.seg button{background:transparent;border:0;padding:6px 12px;font-size:14px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:5px 12px;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.stat{background:var(--card2);border-radius:var(--r-s);padding:10px 12px}
+.stat b{display:block;font-size:21px;font-family:"IBM Plex Mono",monospace}
+.stat span{font-size:13px;color:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tablewrap{overflow-x:auto}
+.timeline{display:flex;border-radius:10px;overflow:hidden;height:48px;margin:10px 0}
+.timeline button{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;border:0;border-right:2px solid var(--card);padding:0 4px;text-align:center;line-height:1.15;min-width:0}
+.timeline button:hover,.timeline button.sel{filter:brightness(1.15) saturate(1.1)}
+.timeline button.sel{box-shadow:inset 0 -4px 0 rgba(0,0,0,.35)}
+.q{margin-top:12px}.q p{font-weight:600}
+.q label{display:block;border:1px solid var(--line);border-radius:var(--r-s);padding:8px 12px;margin-top:6px;cursor:pointer;background:var(--card)}
+.q label.right{border-color:var(--ok);background:var(--ok-soft)}.q label.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-size:14px;margin-top:6px;min-height:1.4em}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav" aria-label="Navigasi modul">
+  <div class="brand">MODUL KI-LAT</div>
+  <div class="sub">Pengenalan KI · DJKI 2020</div>
+  <div class="tools">
+    <a class="btn ghost small" href="../">← Portal</a>
+    <button class="btn ghost small" id="themeBtn" aria-label="Ganti tema terang/gelap">🌓 Tema</button>
+  </div>
+
+  <div class="grp">Prolog</div>
+  <a href="#intro">🏁 Kenali KI &amp; Ragamnya<span class="t">awal</span></a>
+
+  <div class="grp">Bab 1 · Hak Cipta</div>
+  <a href="#hak-cipta">©️ Pengertian &amp; Hak Eksklusif<span class="t">h.5</span></a>
+  <a href="#hc-masa">⏳ Masa Pelindungan &amp; Royalti<span class="t">h.8</span></a>
+
+  <div class="grp">Bab 2 · Merek</div>
+  <a href="#merek">🏷️ Merek Tradisional &amp; Non<span class="t">h.18</span></a>
+  <a href="#merek-tolak">⛔ Alasan Ditolak &amp; Fonetik<span class="t">h.26</span></a>
+
+  <div class="grp">Bab 3 · Desain Industri</div>
+  <a href="#desain-industri">🎨 Bentuk, Konfigurasi &amp; Syarat<span class="t">h.40</span></a>
+
+  <div class="grp">Bab 4 · Paten (Ringkas)</div>
+  <a href="#paten">⚖️ Pengenalan Paten<span class="t">h.53</span></a>
+
+  <div class="grp">Bab 5 · Komersialisasi</div>
+  <a href="#komersialisasi">💼 Lisensi &amp; Waralaba<span class="t">h.69</span></a>
+
+  <div class="grp">Evaluasi</div>
+  <a href="#quiz">🎯 Kuis Cek Paham (10 Soal)<span class="t">eval</span></a>
+  <a href="#lanjut">➡️ Lanjut ke Modul Paten<span class="t">next</span></a>
+</nav>
+
+<main>
+<!-- ===================== PROLOG / INTRO ===================== -->
+<section id="intro">
+  <div class="hero">
+    <div class="kicker">Modul KI-Lat untuk Pemula · DJKI Kemenkumham RI (2020)</div>
+    <h1>Kenali <span style="color:var(--acc)">Kekayaan Intelektual</span> dengan Singkat &amp; Tepat</h1>
+    <p class="lead">Materi awal sebelum masuk ke pembahasan mendalam Paten. Membahas 4 pilar utama dalam produk sehari-hari—<b>Hak Cipta, Merek, Desain Industri, dan Paten</b>—serta bagaimana mengkomersialisasikannya melalui Lisensi dan Waralaba.</p>
+    <div class="row">
+      <span class="pill b">5 Bab Ringkas</span>
+      <span class="pill ok">Ramah Pemula</span>
+      <span class="pill w">Pra-materi Paten</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Peta 5 Bab Modul KI-Lat · klik setiap blok</h3>
+    <div class="timeline" id="babTimeline" role="group" aria-label="Peta Bab KI-Lat"></div>
+    <div id="babInfo" class="callout small"></div>
+  </div>
+
+  <div class="card">
+    <h3>Kekayaan Intelektual pada Produk Sehari-hari</h3>
+    <p class="small">Satu produk yang kamu pakai setiap hari sering kali mengandung beberapa jenis KI sekaligus. Pilih produk:</p>
+    <div class="seg" id="prodSeg" role="group" aria-label="Contoh produk">
+      <button aria-pressed="true" data-p="hp">📱 Handphone</button>
+      <button aria-pressed="false" data-p="sepatu">👟 Sepatu</button>
+    </div>
+    <div id="prodBody" class="callout ok small" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card small">
+    <h3>8 Ragam Kekayaan Intelektual di Indonesia</h3>
+    <div class="chips">
+      <span class="chip" aria-pressed="true">Hak Cipta</span>
+      <span class="chip" aria-pressed="true">Merek</span>
+      <span class="chip" aria-pressed="true">Desain Industri</span>
+      <span class="chip" aria-pressed="true">Paten</span>
+      <span class="chip">DTLST (Sirkuit Terpadu)</span>
+      <span class="chip">Rahasia Dagang</span>
+      <span class="chip">Indikasi Geografis</span>
+      <span class="chip">K.I. Komunal</span>
+    </div>
+    <p class="muted" style="margin-top:10px">Empat kategori yang disorot biru merupakan fokus pembahasan utama pada modul ini.</p>
+  </div>
+</section>
+
+<!-- ===================== BAB 1: HAK CIPTA ===================== -->
+<section id="hak-cipta">
+  <div class="kicker">Bab 1 · Hak Cipta <span class="pill">UU No. 28 Tahun 2014</span></div>
+  <h2>©️ Apa itu Hak Cipta?</h2>
+  <p class="lead"><b>Hak Cipta</b> adalah hak eksklusif pencipta yang timbul secara <b>otomatis</b> setelah suatu karya diwujudkan dalam bentuk nyata dan dipublikasikan. Meliputi bidang ilmu pengetahuan, seni, dan sastra.</p>
+  <div class="grid2">
+    <div class="card small">
+      <h3>Hak Moral</h3>
+      <p>Hak yang selamanya melekat pada pencipta karya:</p>
+      <ul>
+        <li>Dicantumkan namanya saat karya digunakan pihak lain (contoh: <i>credit scene</i> film).</li>
+        <li>Melarang orang lain mengubah karyanya (mis. mengubah lirik atau aransemen lagu).</li>
+      </ul>
+    </div>
+    <div class="card small">
+      <h3>Hak Ekonomi</h3>
+      <p>Hak untuk mendapatkan manfaat ekonomi dari penggunaan karya cipta:</p>
+      <ul>
+        <li>Penggandaan, pertunjukan, atau adaptasi ke versi lain (contoh: cerpen → novel → film).</li>
+        <li>Royalti dari pemutaran lagu atau penggunaan komersial.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card small">
+    <h3>Contoh Karya yang Dilindungi</h3>
+    <div class="chips">
+      <span class="chip">Buku &amp; Karya Tulis</span>
+      <span class="chip">Musik &amp; Lagu</span>
+      <span class="chip">Karya Seni Rupa</span>
+      <span class="chip">Fotografi</span>
+      <span class="chip">Audio Visual</span>
+      <span class="chip">Drama &amp; Koreografi</span>
+      <span class="chip">Program Komputer</span>
+    </div>
+  </div>
+  <details class="tn"><summary>📌 Studi Kasus: Band Sidji &amp; Desainer Kinar</summary><ul>
+    <li><b>Band Sidji:</b> Jika sang vokalis keluar, lagu ciptaannya yang tetap dibawakan band saat manggung tetap menghasilkan hak ekonomi/royalti bagi penciptanya.</li>
+    <li><b>Kinar (EO):</b> Mengambil foto dari hasil "Googling" untuk poster event tanpa izin fotografer dapat berujung tuntutan ganti rugi.</li>
+  </ul></details>
+</section>
+
+<section id="hc-masa">
+  <div class="kicker">Bab 1 · Hak Cipta <span class="pill">Pelindungan &amp; Royalti</span></div>
+  <h2>⏳ Masa Pelindungan, Pencatatan &amp; Royalti</h2>
+  <div class="grid3">
+    <div class="stat"><b>Seumur Hidup + 70 Thn</b><span>Buku, lagu/musik, lukisan, tari, drama, peta, seni motif, dan karya sejenisnya.</span></div>
+    <div class="stat"><b>50 Thn sejak Publikasi</b><span>Fotografi, sinematografi, program komputer, terjemahan/adaptasi/modifikasi.</span></div>
+    <div class="stat"><b>25 Thn sejak Publikasi</b><span>Karya seni terapan.</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card small">
+      <h3>Menggunakan Karya Orang Lain &amp; Pencatatan</h3>
+      <ol>
+        <li>Minta izin kepada pencipta atau pihak yang diberi wewenang.</li>
+        <li>Buat perjanjian tertulis yang mengatur hak &amp; kewajiban.</li>
+        <li>Dokumentasikan karyamu (media sosial/portofolio) dan catatkan secara online di <code>hakcipta.dgip.go.id</code>.</li>
+      </ol>
+    </div>
+    <div class="card small">
+      <h3>Royalti Musik &amp; Pelanggaran</h3>
+      <p><b>Royalti</b> dari pemutaran lagu di ruang publik (hotel, restoran, karaoke, TV) dapat diperoleh dengan mendaftar sebagai anggota <b>Lembaga Manajemen Kolektif (LMK)</b>.</p>
+      <p>Pelanggaran: tegur pihak terkait, atau lapor ke Kepolisian / PPNS DJKI di <code>pengaduan.dgip.go.id</code>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BAB 2: MEREK ===================== -->
+<section id="merek">
+  <div class="kicker">Bab 2 · Merek <span class="pill">UU No. 20 Tahun 2016</span></div>
+  <h2>🏷️ Apa itu Merek?</h2>
+  <p class="lead"><b>Merek</b> adalah tanda untuk membedakan suatu produk barang atau jasa. Tidak sekadar kata atau logo, merek juga merupakan identitas dan jaminan mutu. Merek <b>wajib didaftarkan</b> di <code>merek.dgip.go.id</code> untuk mendapat pelindungan hukum selama <b>10 tahun</b> sejak tanggal penerimaan (dan <b>dapat diperpanjang</b>).</p>
+  <div class="card">
+    <div class="seg" id="mrkTab" role="group" aria-label="Jenis Merek">
+      <button aria-pressed="true" data-t="trad">Merek Tradisional</button>
+      <button aria-pressed="false" data-t="nontrad">Merek Non-Tradisional</button>
+      <button aria-pressed="false" data-t="trivia">Trivia Merek Populer</button>
+    </div>
+    <div id="mrkBody" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section id="merek-tolak">
+  <div class="kicker">Bab 2 · Merek <span class="pill">Pemeriksaan</span></div>
+  <h2>⛔ Merek yang Ditolak &amp; Cek Persamaan Fonetik</h2>
+  <div class="grid2">
+    <div class="card small">
+      <h3>8 Alasan Utama Merek Ditolak</h3>
+      <ol>
+        <li>Bertentangan dengan ideologi negara, UU, moralitas, agama, kesusilaan, atau ketertiban umum (mis. <i>Kopi Tytyd</i>).</li>
+        <li>Memiliki persamaan pada pokoknya/keseluruhan dengan merek terdaftar sejenis, atau merek terkenal (mis. <i>adibas</i> vs <i>adidas</i>, <i>Wak Donald</i> vs <i>McDonald's</i>).</li>
+        <li>Hanya menyebutkan jenis barang/jasa (mis. <i>JUS</i> untuk minuman jus).</li>
+        <li>Berkaitan dengan sifat barang/jasa (mis. <i>MANIS</i> untuk gula).</li>
+        <li>Merupakan nama/lambang umum (mis. simbol daur ulang <i>Recycle</i>).</li>
+        <li>Memuat keterangan tidak sesuai kualitas/manfaat (mis. <i>KALEM</i> untuk obat kuat).</li>
+        <li>Menyesatkan asal/kualitas/ukuran (mis. <i>NUSANTARA</i> untuk produk buatan luar negeri).</li>
+        <li>Sama dengan Indikasi Geografis terdaftar (mis. <i>Kopi Gayo</i>).</li>
+      </ol>
+    </div>
+    <div class="card small">
+      <h3>Contoh Persamaan Fonetik yang Dihindari</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Aturan Bunyi</th><th>Terdaftar</th><th>Dimohonkan (Hindari)</th></tr></thead>
+          <tbody>
+            <tr><td><code>AY = AI</code></td><td>SAYBA</td><td>Saiba</td></tr>
+            <tr><td><code>OO = U</code></td><td>IMBOOST</td><td>IMBUS</td></tr>
+            <tr><td><code>C = CH / K</code></td><td>Cantika</td><td>Cantica</td></tr>
+            <tr><td><code>V = F</code></td><td>NOVALLOY</td><td>ANOFALLOY</td></tr>
+            <tr><td><code>4 = A</code></td><td>Sayang</td><td>S4Y4NG</td></tr>
+            <tr><td><code>3 = E</code></td><td>My Love</td><td>MY LOV3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout ok small"><b>Tips Agar Diterima:</b> Gunakan kata ciptaan yang tidak ada di kamus (mis. <i>Baygon</i>) atau kata umum yang tidak berkaitan dengan produk (mis. <i>Bango</i> untuk kecap). Selalu cek dulu di <code>pdki-indonesia.dgip.go.id</code>.</div>
+    </div>
+  </div>
+  <div class="callout warn small"><b>Pelanggaran &amp; Barang KW:</b> Pemilik merek terdaftar (contoh: sepatu <i>Kompoz</i>) dapat menegur atau melapor ke Polisi / PPNS via <code>pengaduan.dgip.go.id</code>. Konsumen yang dirugikan barang KW dapat melapor ke pemilik merek atau YLKI.</div>
+</section>
+
+<!-- ===================== BAB 3: DESAIN INDUSTRI ===================== -->
+<section id="desain-industri">
+  <div class="kicker">Bab 3 · Desain Industri <span class="pill">UU No. 31 Tahun 2000</span></div>
+  <h2>🎨 Desain Industri</h2>
+  <p class="lead"><b>Desain Industri</b> adalah kreasi bentuk, konfigurasi, atau komposisi garis dan warna (2D atau 3D) yang memberikan kesan <b>estetis</b> pada suatu produk, komoditas industri, atau kerajinan tangan. <b>Wajib didaftarkan</b> di <code>desainindustri.dgip.go.id</code> untuk pelindungan <b>10 tahun</b> sejak tanggal penerimaan (<b>tidak dapat diperpanjang</b>).</p>
+  <div class="grid2">
+    <div class="card small">
+      <h3>Elemen Desain Industri</h3>
+      <ul>
+        <li><b>Bentuk (3D):</b> wujud produk keseluruhan (mis. bodi mobil, Radio Magno).</li>
+        <li><b>Konfigurasi (3D):</b> susunan komponen/ornamen (mis. pola ukiran/groove ban).</li>
+        <li><b>Komposisi Garis &amp; Warna (2D):</b> kombinasi garis atau warna di permukaan produk.</li>
+        <li>Dapat berupa 1 produk, 1 set (alat makan), atau <b>bagian dari produk</b> (mis. ukiran pada botol).</li>
+      </ul>
+      <div class="callout warn small"><b>Penting:</b> Jangan publikasikan desain sebelum didaftarkan! Pengecualian (<i>grace period</i>) maksimal <b>6 bulan</b> untuk pameran resmi atau tujuan pendidikan/penelitian oleh pendesain.</div>
+    </div>
+    <div class="card small">
+      <h3>Desain Industri yang Ditolak</h3>
+      <ol>
+        <li>Bertentangan dengan ideologi negara, moralitas, agama, UU, kesusilaan, atau ketertiban umum.</li>
+        <li>Tidak memiliki kebaruan / sudah pernah dipublikasikan (cek di <code>pdki-indonesia.dgip.go.id</code>).</li>
+        <li>Sifatnya <b>fungsional</b> semata (mis. roda gigi / <i>gear</i>).</li>
+        <li>Bentuknya bisa berubah-ubah (cairan, pasta, bubuk, mis. <i>slime</i>).</li>
+        <li>Karya seni yang tidak diproduksi berulang / tanpa fungsi praktis (mis. lukisan cat air).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BAB 4: PATEN (RINGKAS) ===================== -->
+<section id="paten">
+  <div class="kicker">Bab 4 · Paten (Ringkasan Pemula) <span class="pill">UU No. 13 Tahun 2016</span></div>
+  <h2>⚖️ Pengenalan Paten</h2>
+  <p class="lead"><b>Paten</b> adalah hak eksklusif yang diberikan kepada penemu (<i>inventor</i>) atas hasil invensinya di bidang <b>teknologi</b>. Contoh sederhana: sedotan fleksibel, sepeda lipat, <i>sticky note</i>, tutup botol, <i>paper clip</i>, hingga tongkat kartu tol.</p>
+  <div class="grid3">
+    <div class="stat"><b>3 Syarat Utama</b><span>Baru (kebaruan), mengandung langkah inventif (bukan <i>discovery</i>), dan dapat diterapkan dalam industri.</span></div>
+    <div class="stat"><b>20 Tahun</b><span>Masa pelindungan <b>Paten</b> sejak tanggal penerimaan (mis. Cakar Ayam, Sosrobahu, Mesin Cetak Braille ITS).</span></div>
+    <div class="stat"><b>10 Tahun</b><span>Masa pelindungan <b>Paten Sederhana</b> sejak tanggal penerimaan (teknologi sederhana &amp; praktis).</span></div>
+  </div>
+  <div class="callout ok small"><b>Pendaftaran &amp; Pembaruan:</b> Daftarkan di <code>paten.dgip.go.id</code> sebelum dipublikasikan. <i>(Catatan: Dalam Modul KI-Lat 2020 disebutkan pengecualian publikasi/grace period 6 bulan; pada regulasi terbaru UU No. 65 Tahun 2024 diperpanjang menjadi 12 bulan—dibahas lengkap di Modul Paten.)</i></div>
+</section>
+
+<!-- ===================== BAB 5: KOMERSIALISASI ===================== -->
+<section id="komersialisasi">
+  <div class="kicker">Bab 5 · Komersialisasi K.I. <span class="pill">Bisnis</span></div>
+  <h2>💼 Mengubah K.I. Menjadi Nilai Ekonomi</h2>
+  <p class="lead"><b>Komersialisasi</b> adalah proses mengubah produk dan/atau jasa berbasis Kekayaan Intelektual menjadi nilai yang layak diperdagangkan (contoh: komik Marvel dikembangkan menjadi film, mainan, dan <i>merchandise</i>).</p>
+  <div class="grid2">
+    <div class="card small">
+      <h3>1. Lisensi</h3>
+      <p>Izin tertulis dari pemilik KI kepada pihak lain untuk menggunakan/melaksanakan hak KI dalam jangka waktu dan syarat tertentu. <b>Wajib dicatatkan di DJKI</b> agar terlindungi saat terjadi sengketa.</p>
+      <p class="muted">Contoh: <i>Gundala Putra Petir</i> (Hasmi, 1969) → film 1981 → diserahkan hak ekonominya ke Bumilangit → diproduksi ulang tahun 2019.</p>
+    </div>
+    <div class="card small">
+      <h3>2. Waralaba (Franchise)</h3>
+      <p>Hak khusus terhadap sistem bisnis dengan ciri khas usaha dalam memasarkan barang/jasa yang telah terbukti berhasil, yang dapat dimanfaatkan pihak lain berdasarkan perjanjian waralaba.</p>
+      <p class="muted">Contoh: Jaringan minimarket <i>Indomaret</i> (PT Indomarco Prismatama).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KUIS ===================== -->
+<section id="quiz">
+  <div class="kicker">Evaluasi <span class="pill">10 Soal</span></div>
+  <h2>🎯 Kuis Cek Paham KI-Lat</h2>
+  <div class="row"><span class="small" id="qzScore">Skor: 0 / 0</span><button class="btn ghost small" id="qzReset">Ulangi</button></div>
+  <div id="quizBox"></div>
+</section>
+
+<!-- ===================== LANJUT KE PATEN ===================== -->
+<section id="lanjut">
+  <div class="hero" style="text-align:center">
+    <div class="kicker" style="justify-content:center">Langkah Berikutnya</div>
+    <h1 style="font-size:30px">Siap Mendalami <span style="color:var(--acc)">Paten</span>?</h1>
+    <p class="lead" style="margin:0 auto 18px">Setelah memahami dasar Hak Cipta, Merek, Desain Industri, Paten, dan Komersialisasi KI, lanjutkan ke Modul Paten lengkap yang sudah diperbarui dengan UU No. 65 Tahun 2024 &amp; PP No. 30 Tahun 2026.</p>
+    <div class="row" style="justify-content:center">
+      <a class="btn" href="../paten/">Lanjut ke Modul Paten →</a>
+      <a class="btn ghost" href="../">Kembali ke Portal Materi</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+
+/* ---------- theme + nav + progress ---------- */
+$("#themeBtn").onclick=function(){
+  var r=document.documentElement;
+  var dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+  r.setAttribute("data-theme",dark?"light":"dark");
+};
+function onScroll(){
+  var h=document.documentElement;
+  var max=h.scrollHeight-h.clientHeight;
+  $("#progress").style.transform="scaleX("+(max>0?h.scrollTop/max:0)+")";
+  var cur="";
+  $$("section").forEach(function(s){if(s.getBoundingClientRect().top<150)cur=s.id});
+  $$("nav#nav a").forEach(function(a){
+    var on=a.getAttribute("href")==="#"+cur;
+    a.classList.toggle("active",on);
+    if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");
+  });
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* ---------- Bab Timeline ---------- */
+var BABS=[
+  ["Bab 1",2,"#2f5fe0","Hak Cipta","Otomatis setelah dipublikasikan: hak moral, hak ekonomi, royalti LMK, dan masa pelindungan.","#hak-cipta"],
+  ["Bab 2",2,"#0b8a69","Merek","Tanda pembeda barang/jasa (tradisional & non-tradisional), alasan penolakan, dan fonetik.","#merek"],
+  ["Bab 3",1.5,"#7b3fc4","Desain Industri","Kreasi estetis 2D/3D (bentuk, konfigurasi, garis, warna), pelindungan 10 tahun.","#desain-industri"],
+  ["Bab 4",1.5,"#c0303f","Paten","Solusi teknologi baru, inventif, dapat diterapkan industri (Paten 20 thn, Sederhana 10 thn).","#paten"],
+  ["Bab 5",1.5,"#9a5d00","Komersialisasi","Mengubah KI jadi nilai ekonomi lewat Lisensi dan Waralaba (Franchise).","#komersialisasi"]
+];
+BABS.forEach(function(r,i){
+  var b=document.createElement("button");
+  b.style.flex=r[1];b.style.background=r[2];b.textContent=r[0];
+  b.onclick=function(){
+    $$("#babTimeline button").forEach(function(d,j){d.classList.toggle("sel",i===j)});
+    $("#babInfo").innerHTML="<b>"+r[0]+" · "+r[3]+"</b> — "+r[4]+' <a href="'+r[5]+'">→ loncat</a>';
+  };
+  $("#babTimeline").appendChild(b);
+});
+$("#babTimeline button").click();
+
+/* ---------- Contoh Produk ---------- */
+var PRODS={
+  hp:"<b>Handphone</b> menggabungkan 4 KI sekaligus: <b>Merek</b> (nama/logo, mis. SAMSUNG), <b>Desain Industri</b> (bentuk fisik handphone), <b>Hak Cipta</b> (aplikasi & ringtone), dan <b>Paten</b> (teknologi kamera).",
+  sepatu:"<b>Sepatu</b> minimal mengandung: <b>Merek</b> (nama/logo pada kotak dan sepatu, mis. KOMPOZ) dan <b>Desain Industri</b> (motif dan tampilan sepatu)."
+};
+$$("#prodSeg button").forEach(function(b){
+  b.onclick=function(){
+    $$("#prodSeg button").forEach(function(c){c.setAttribute("aria-pressed",c===b)});
+    $("#prodBody").innerHTML=PRODS[b.dataset.p];
+  };
+});
+$("#prodBody").innerHTML=PRODS.hp;
+
+/* ---------- Tab Merek ---------- */
+var MRKTABS={
+  trad:"<p class='small'><b>Merek Tradisional</b> adalah merek yang paling sering ditemui: <b>Kata</b> (Indofood, Canon, Coca-Cola), <b>Gambar/Logo</b> (Apple, Adidas, Pertamina), atau <b>Kombinasi</b> kata &amp; gambar (Pizza Hut, Telkom Indonesia).</p>",
+  nontrad:"<p class='small'><b>Merek Non-Tradisional</b> mencakup: <b>Merek 3 Dimensi</b> (bentuk coklat Toblerone), <b>Merek Hologram</b> (hologram PT Pegadaian), dan <b>Merek Suara</b> (partitur nada jingle Mamypoko).</p>",
+  trivia:"<ul class='small'><li><b>STABILO</b> sebenarnya merek <i>highlighter</i> asal Jerman (bukan nama jenis alat tulis).</li><li><b>AQUA</b> adalah merek air mineral dalam kemasan (sejak 1973).</li><li><b>TOA</b> adalah merek pengeras suara/<i>megaphone</i> asal Jepang (sejak 1949).</li></ul>"
+};
+$$("#mrkTab button").forEach(function(b){
+  b.onclick=function(){
+    $$("#mrkTab button").forEach(function(c){c.setAttribute("aria-pressed",c===b)});
+    $("#mrkBody").innerHTML=MRKTABS[b.dataset.t];
+  };
+});
+$("#mrkBody").innerHTML=MRKTABS.trad;
+
+/* ---------- Kuis 10 Soal ---------- */
+var QZ=[
+  {q:"Manakah jenis Kekayaan Intelektual yang timbul secara OTOMATIS setelah diwujudkan nyata dan dipublikasikan?",o:["Merek","Hak Cipta","Paten"],a:1,e:"Hak Cipta timbul otomatis tanpa harus didaftarkan, meski pencatatan sangat disarankan sebagai bukti."},
+  {q:"Hak pencipta untuk tetap dicantumkan namanya pada karya disebut…",o:["Hak Ekonomi","Hak Moral","Hak Prioritas"],a:1,e:"Hak moral melekat selamanya pada pencipta."},
+  {q:"Berapa lama masa pelindungan Hak Cipta untuk karya fotografi, sinematografi, dan program komputer?",o:["25 tahun sejak publikasi","50 tahun sejak publikasi","Seumur hidup + 70 tahun"],a:1,e:"50 tahun sejak pertama kali dipublikasikan (karya seni terapan 25 tahun; buku/lagu seumur hidup + 70 tahun)."},
+  {q:"Lembaga yang bertugas menarik dan mendistribusikan royalti pemutaran lagu di ruang publik?",o:["YLKI","LMK (Lembaga Manajemen Kolektif)","PPNS"],a:1,e:"Pencipta musik mendaftar sebagai anggota LMK untuk mendapatkan royalti."},
+  {q:"Masa pelindungan Merek terdaftar adalah 10 tahun dan sifatnya…",o:["Tidak dapat diperpanjang","Dapat diperpanjang","Hanya berlaku 1 kali"],a:1,e:"Merek dapat diperpanjang terus selama digunakan."},
+  {q:"Contoh merek 'MANIS' untuk produk gula cenderung ditolak karena…",o:["Sama dengan merek terkenal","Berkaitan dengan sifat barang/jasa","Menggunakan huruf vokal ganda"],a:1,e:"Nama merek yang mendeskripsikan sifat atau jenis barang/jasa akan ditolak."},
+  {q:"Mana yang merupakan contoh Merek Non-Tradisional?",o:["Merek Kata Coca-Cola","Merek Suara & Bentuk 3 Dimensi Toblerone","Merek Kombinasi Pizza Hut"],a:1,e:"Merek non-tradisional mencakup bentuk 3D, hologram, dan suara."},
+  {q:"Desain Industri melindungi aspek…",o:["Cara kerja teknis/mesin","Kesan estetis (bentuk, konfigurasi, garis, warna)","Nama dagang produk"],a:1,e:"Desain industri tidak menyertakan aspek fungsional atau prinsip konstruksi."},
+  {q:"Paten dan Paten Sederhana masing-masing dilindungi selama…",o:["20 tahun dan 10 tahun sejak tanggal penerimaan","10 tahun dan 5 tahun","50 tahun dan 25 tahun"],a:0,e:"Keduanya tidak dapat diperpanjang."},
+  {q:"Perbedaan utama Lisensi dan Waralaba dalam komersialisasi KI?",o:["Lisensi hanya untuk lagu","Lisensi memberi izin pakai hak KI tertentu; Waralaba mencakup sistem bisnis & ciri khas usaha yang sudah terbukti berhasil","Waralaba tidak butuh perjanjian"],a:1,e:"Perjanjian lisensi juga wajib dicatatkan di DJKI."}
+];
+var qzState={};
+function qzScore(){var n=0,c=0;for(var k in qzState){n++;if(qzState[k])c++}$("#qzScore").textContent="Skor: "+c+" / "+n+" (dari "+QZ.length+" soal)"}
+function qzBuild(){
+  var qb=$("#quizBox");qb.innerHTML="";qzState={};
+  QZ.forEach(function(z,qi){
+    var d=document.createElement("div");d.className="card q";
+    var p=document.createElement("p");p.textContent=(qi+1)+". "+z.q;d.appendChild(p);
+    var fb=document.createElement("div");fb.className="fb";
+    z.o.forEach(function(t,oi){
+      var l=document.createElement("label");
+      var r=document.createElement("input");r.type="radio";r.name="q"+qi;r.style.marginRight="8px";
+      l.appendChild(r);l.appendChild(document.createTextNode(t));
+      r.onchange=function(){
+        if(!(qi in qzState))qzState[qi]=oi===z.a;
+        $$("#quizBox .card")[qi].querySelectorAll("label").forEach(function(x){x.className=""});
+        l.className=oi===z.a?"right":"wrong";
+        fb.textContent=(oi===z.a?"Benar. ":"Belum tepat. ")+z.e;
+        qzScore();
+      };
+      d.appendChild(l);
+    });
+    d.appendChild(fb);qb.appendChild(d);
+  });
+  qzScore();
+}
+$("#qzReset").onclick=qzBuild;qzBuild();
+})();
+</script>
+</body>
+</html>
