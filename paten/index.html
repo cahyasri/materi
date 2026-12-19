@@ -197,7 +197,7 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
 
   <div class="grp">Penutup</div>
   <a href="#quiz">🎯 Kuis Cek Paham (20 Soal)<span class="t">eval</span></a>
-  <a href="#faq">💬 Sumber Resmi<span class="t">info</span></a>
+  <a href="#faq">💬 FAQ &amp; Sumber Resmi<span class="t">info</span></a>
 </nav>
 
 <main>
@@ -484,21 +484,32 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
 <!-- ===================== BAB III.1.2 BIAYA ===================== -->
 <section id="biaya">
   <div class="kicker">Bab III · Biaya Permohonan <span class="pill">h.90–91</span> <span class="pill new">PP 30/2026</span></div>
-  <h2>🧮 Biaya &amp; Kelebihan Klaim/Halaman Deskripsi</h2>
-  <p class="lead">Tarif PNBP mengacu pada <b>PP Nomor 30 Tahun 2026</b>. Batas halaman deskripsi <b>paling banyak 30 halaman</b> (Pasal 7 Permenkum 6/2026) dan klaim <b>10 klaim</b> (Pasal 24 ayat 2a UU 65/2024).</p>
+  <h2>🧮 Simulasi Tarif PNBP &amp; Kelebihan Klaim/Halaman</h2>
+  <p class="lead">Tarif PNBP mengacu pada <b>PP Nomor 30 Tahun 2026</b> (Lampiran dapat berubah mengikuti ketentuan resmi terbaru). Batas standar adalah <b>10 klaim</b> (Pasal 24 ayat 2a UU 65/2024) dan <b>30 halaman deskripsi</b> (Pasal 7 Permenkum 6/2026). Geser slider untuk melihat estimasi biaya kelebihan secara langsung.</p>
   <div class="card">
+    <div class="row" style="margin-bottom:12px">
+      <b class="small">Kategori Pemohon:</b>
+      <div class="seg" id="katBiaya" role="group" aria-label="Kategori pemohon">
+        <button aria-pressed="true" data-k="umum">Umum</button>
+        <button aria-pressed="false" data-k="umk">UMK / Kampus / Litbang</button>
+      </div>
+    </div>
     <div class="grid2">
       <div>
         <label class="ctl" for="clmS">Jumlah Klaim <b id="clmV">12</b></label>
         <input type="range" id="clmS" min="1" max="30" value="12">
+        <p class="small muted" style="margin:2px 0 10px">Kelebihan: <b id="clmEx">2 klaim</b> × <span id="clmRate">Rp50.000</span> (batas standar 10 klaim)</p>
         <label class="ctl" for="pgS">Jumlah Halaman Deskripsi <b id="pgV">35</b></label>
         <input type="range" id="pgS" min="1" max="100" value="35">
+        <p class="small muted" style="margin:2px 0 10px">Kelebihan: <b id="pgEx">5 halaman</b> × <span id="pgRate">Rp15.000</span> (batas standar 30 halaman)</p>
       </div>
       <div>
-        <div class="stat"><b id="clmEx">2 klaim</b><span>Kelebihan klaim (&gt; 10 klaim) — dibayar maks. bersamaan pemeriksaan substantif</span></div>
-        <div class="stat" style="margin-top:8px"><b id="pgEx">5 halaman</b><span>Kelebihan deskripsi (&gt; 30 halaman) — dikenai tambahan biaya PNBP</span></div>
+        <div class="stat"><b id="clmCost" style="color:var(--c1)">Rp100.000</b><span>Biaya kelebihan klaim (&gt; 10 klaim) — dibayar maks. bersamaan pemeriksaan substantif</span></div>
+        <div class="stat" style="margin-top:8px"><b id="pgCost" style="color:var(--c3)">Rp75.000</b><span>Biaya kelebihan deskripsi (&gt; 30 halaman) — dibayar maks. 30 hari setelah tanggal penerimaan</span></div>
+        <div class="stat" style="margin-top:8px;border:2px solid var(--acc)"><b id="totExCost" style="color:var(--acc)">Rp175.000</b><span>Total estimasi biaya tambahan (di luar biaya pendaftaran dasar)</span></div>
       </div>
     </div>
+    <div class="callout warn small" style="margin-top:12px"><b>Catatan tarif:</b> Angka per klaim &amp; per halaman di atas dapat disesuaikan dengan Lampiran resmi <b>PP Nomor 30 Tahun 2026</b> (serta perbedaan jalur elektronik/online dan non-elektronik/manual). Klik tombol kategori untuk melihat simulasi tarif Umum vs UMK/Kampus/Litbang.</div>
   </div>
 </section>
 
@@ -742,7 +753,7 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
 <!-- ===================== FAQ ===================== -->
 <section id="faq">
   <div class="kicker">Penutup <span class="pill">Referensi</span></div>
-  <h2>💬 Sumber Resmi</h2>
+  <h2>💬 FAQ &amp; Sumber Resmi</h2>
   <div class="card small">
     <ul style="padding-left:1.2em;margin:0">
       <li><b>Modul Kekayaan Intelektual Tingkat Dasar Bidang Paten (Edisi 2020)</b> — DJKI Kemenkumham RI.</li>
@@ -892,12 +903,33 @@ $$("#docFilter button").forEach(function(b){
 drawDocs();
 
 /* ---------- Kalkulator Biaya ---------- */
+var katPemohon="umum";
+var TARIF={
+  umum:{klaim:50000,hal:15000},
+  umk:{klaim:50000,hal:15000}
+};
+function fmtRp(n){return "Rp"+n.toLocaleString("id-ID")}
 function drawBiaya(){
   var c=+$("#clmS").value, p=+$("#pgS").value;
+  var exC=Math.max(0,c-10), exP=Math.max(0,p-30);
+  var t=TARIF[katPemohon];
+  var costC=exC*t.klaim, costP=exP*t.hal;
   $("#clmV").textContent=c;$("#pgV").textContent=p;
-  $("#clmEx").textContent=Math.max(0,c-10)+" klaim";
-  $("#pgEx").textContent=Math.max(0,p-30)+" halaman";
+  $("#clmEx").textContent=exC+" klaim";
+  $("#pgEx").textContent=exP+" halaman";
+  $("#clmRate").textContent=fmtRp(t.klaim);
+  $("#pgRate").textContent=fmtRp(t.hal);
+  $("#clmCost").textContent=fmtRp(costC);
+  $("#pgCost").textContent=fmtRp(costP);
+  $("#totExCost").textContent=fmtRp(costC+costP);
 }
+$$("#katBiaya button").forEach(function(b){
+  b.onclick=function(){
+    $$("#katBiaya button").forEach(function(c){c.setAttribute("aria-pressed",c===b)});
+    katPemohon=b.dataset.k;
+    drawBiaya();
+  };
+});
 $("#clmS").oninput=drawBiaya;$("#pgS").oninput=drawBiaya;drawBiaya();
 
 /* ---------- Flow Pemeriksaan ---------- */
