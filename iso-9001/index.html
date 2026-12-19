@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Modul ISO 9001:2015 vs ISO 9001:2026 — Interaktif Bergambar</title>
-<meta name="description" content="Materi interaktif lengkap tentang Sistem Manajemen Mutu ISO 9001:2015 (Edisi ke-5) dan ISO 9001:2026 (Edisi ke-6), perbandingan klausul, grafik interaktif, checklist transisi, dan kuis 12 soal.">
+<title>Modul ISO 9001:2015 vs ISO 9001:2026 — Panduan Klausul, SOP, IK & Form</title>
+<meta name="description" content="Materi interaktif lengkap Sistem Manajemen Mutu ISO 9001:2015 (Edisi ke-5) dan ISO 9001:2026 (Edisi ke-6), lengkap dengan penjelasan tiap klausul 4–10, pemetaan SOP, IK, Form, dan rekaman wajib, grafik interaktif, serta kuis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -74,6 +74,7 @@ section{margin:0 0 72px;scroll-margin-top:24px}
 .pill.w{background:var(--warn-soft);color:var(--warn);border-color:transparent}
 .pill.b{background:var(--acc-soft);color:var(--acc);border-color:transparent}
 .pill.r{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.pill.p{background:color-mix(in srgb,var(--c5) 16%,transparent);color:var(--c5);border-color:transparent}
 
 .hero{background:radial-gradient(900px 340px at 8% -10%,color-mix(in srgb,var(--acc) 22%,transparent) 0,transparent 60%),radial-gradient(700px 280px at 92% 10%,color-mix(in srgb,var(--acc2) 18%,transparent) 0,transparent 60%),var(--card);border:1px solid var(--line);border-radius:20px;padding:36px}
 .hero h1{font-size:36px;margin:8px 0;line-height:1.15;letter-spacing:-.015em}
@@ -128,13 +129,30 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
 .mock-box{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-s);padding:14px;text-align:center}
 .mock-box .badge{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:700;margin-bottom:6px}
 .mock-box .big{font-size:18px;font-weight:800}
+
+/* ---------- Accordion Detail Klausul + Dokumen ---------- */
+details.clause-acc{border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin-top:12px;overflow:hidden;box-shadow:var(--shadow)}
+details.clause-acc summary{cursor:pointer;padding:14px 18px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);list-style:none}
+details.clause-acc summary::-webkit-details-marker{display:none}
+details.clause-acc[open] summary{border-bottom:1px solid var(--line);background:var(--card2)}
+details.clause-acc .c-body{padding:16px 18px}
+.doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:860px){.doc-grid{grid-template-columns:1fr}}
+.doc-col{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-s);padding:12px}
+.doc-col h4{margin:0 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+.doc-col.ik h4{color:var(--c3)}
+.doc-col.fm h4{color:var(--c4)}
+.doc-col ul{margin:0;padding-left:1.15em;font-size:13.5px}
+.doc-col li{margin:4px 0}
+.clause-diff{margin-top:10px;padding:8px 12px;border-left:3px solid var(--acc2);background:var(--ok-soft);border-radius:0 var(--r-s) var(--r-s) 0;font-size:13.5px}
+.hier-box{border-radius:10px;padding:10px 14px;text-align:center;color:#fff;font-weight:700;margin:6px auto}
 </style>
 </head>
 <body>
 <div id="progress"></div>
 <nav id="nav" aria-label="Navigasi modul">
   <div class="brand">MODUL ISO 9001</div>
-  <div class="sub">Edisi 2015 vs Edisi 2026</div>
+  <div class="sub">Edisi 2015 vs 2026 · + SOP/IK/Form</div>
   <div class="tools">
     <a class="btn ghost small" href="../">← Portal</a>
     <button class="btn ghost small" id="themeBtn" aria-label="Ganti tema terang/gelap">🌓 Tema</button>
@@ -143,16 +161,18 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
   <div class="grp">Pengantar</div>
   <a href="#intro">🏁 Peta Modul &amp; Transisi<span class="t">01</span></a>
   <a href="#prinsip">🔄 Prinsip &amp; Siklus PDCA<span class="t">02</span></a>
+  <a href="#hirarki">🗂️ Hierarki Dokumen (SOP/IK/Form)<span class="t">03</span></a>
 
-  <div class="grp">Memahami Dua Versi</div>
-  <a href="#v2015">📘 Fondasi ISO 9001:2015<span class="t">03</span></a>
-  <a href="#v2026">📗 Pembaruan ISO 9001:2026<span class="t">04</span></a>
-  <a href="#istilah">📚 20 Istilah Inti (Klausul 3)<span class="t">05</span></a>
+  <div class="grp">Panduan Lengkap per Klausul</div>
+  <a href="#klausul-detail">📖 Detail Klausul 4–10 + Dokumen<span class="t">04</span></a>
 
-  <div class="grp">Perbandingan &amp; Visual</div>
-  <a href="#diff">🔍 Diff Klausul 2015 vs 2026<span class="t">06</span></a>
-  <a href="#fokus">📊 Grafik Pergeseran Fokus<span class="t">07</span></a>
-  <a href="#gap">✅ Checklist Gap Analysis<span class="t">08</span></a>
+  <div class="grp">Perbandingan 2015 vs 2026</div>
+  <a href="#v2015">📘 Fondasi ISO 9001:2015<span class="t">05</span></a>
+  <a href="#v2026">📗 Pembaruan ISO 9001:2026<span class="t">06</span></a>
+  <a href="#istilah">📚 20 Istilah Inti (Klausul 3)<span class="t">07</span></a>
+  <a href="#diff">🔍 Diff Klausul 2015 vs 2026<span class="t">08</span></a>
+  <a href="#fokus">📊 Grafik Pergeseran Fokus<span class="t">09</span></a>
+  <a href="#gap">✅ Checklist Gap Analysis<span class="t">10</span></a>
 
   <div class="grp">Penutup</div>
   <a href="#quiz">🎯 Kuis Cek Paham (12 Soal)<span class="t">eval</span></a>
@@ -164,11 +184,11 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
 <section id="intro">
   <div class="hero">
     <div class="kicker">Materi Interaktif · Sistem Manajemen Mutu (SMM)</div>
-    <h1>Dari <span style="color:var(--c1)">ISO 9001:2015</span> menuju <span style="color:var(--acc2)">ISO 9001:2026</span></h1>
-    <p class="lead">Panduan belajar lengkap yang memisahkan <b>fondasi edisi ke-5 (2015)</b>, <b>pembaruan edisi ke-6 (2026)</b>, dan <b>perbedaan per klausul</b> secara berdampingan. Disusun dari dokumen standar dwibahasa terunggah serta rujukan industri terbaru agar mudah dipelajari untuk persiapan audit maupun transisi organisasi.</p>
+    <h1>ISO 9001:2015 vs 2026 — Lengkap <span style="color:var(--acc)">SOP, IK &amp; Form</span></h1>
+    <p class="lead">Panduan belajar komprehensif yang tidak hanya membandingkan <b>ISO 9001:2015 (Edisi ke-5)</b> dan <b>ISO 9001:2026 (Edisi ke-6)</b>, tetapi juga memetakan <b>penjelasan praktis tiap klausul (4–10)</b> beserta contoh nyata <b>Kebijakan, SOP, Instruksi Kerja (IK), Form/Checklist, dan Rekaman (Bukti)</b> yang dibutuhkan untuk operasional dan audit.</p>
     <div class="row">
       <span class="pill b">Edisi ke-5 (2015) → Edisi ke-6 (2026)</span>
-      <span class="pill ok">Termasuk Amd 1:2024 (Iklim)</span>
+      <span class="pill ok">Pemetaan SOP · IK · Form Tiap Klausul</span>
       <span class="pill w">Batas Transisi: 30 Sep 2029</span>
     </div>
   </div>
@@ -177,36 +197,6 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
     <h3>Peta Perjalanan &amp; Transisi Standar · klik setiap tahap</h3>
     <div class="timeline" id="babTimeline" role="group" aria-label="Peta Transisi ISO 9001"></div>
     <div id="babInfo" class="callout small"></div>
-  </div>
-
-  <div class="card">
-    <h3>3 Langkah Utama Transisi Organisasi (2015 → 2026)</h3>
-    <div class="svg-wrap">
-      <svg class="flow-svg" viewBox="0 0 680 120" width="680" height="120" role="img" aria-label="Tahapan transisi ISO 9001">
-        <rect x="20" y="20" width="190" height="80" rx="14" fill="var(--card)" stroke="var(--c1)" stroke-width="2.5"/>
-        <text x="115" y="50" text-anchor="middle" font-size="22">🔎</text>
-        <text x="115" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">1. Gap Analysis</text>
-        <text x="115" y="88" text-anchor="middle" font-size="11" fill="var(--ink2)">Bandingkan SMM dengan edisi 2026</text>
-
-        <path d="M218 60 H246" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#arr)"/>
-        <rect x="254" y="20" width="190" height="80" rx="14" fill="var(--card)" stroke="var(--c3)" stroke-width="2.5"/>
-        <text x="349" y="50" text-anchor="middle" font-size="22">🛠️</text>
-        <text x="349" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">2. Penyesuaian Sistem</text>
-        <text x="349" y="88" text-anchor="middle" font-size="11" fill="var(--ink2)">Iklim, etika, risiko/peluang, 6.3</text>
-
-        <path d="M452 60 H480" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#arr)"/>
-        <rect x="488" y="20" width="172" height="80" rx="14" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2.5"/>
-        <text x="574" y="50" text-anchor="middle" font-size="22">🎓</text>
-        <text x="574" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ok)">3. Audit Transisi</text>
-        <text x="574" y="88" text-anchor="middle" font-size="11" fill="var(--ink2)">Sebelum 30 Sep 2029</text>
-
-        <defs>
-          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="var(--acc)"/>
-          </marker>
-        </defs>
-      </svg>
-    </div>
   </div>
 </section>
 
@@ -237,18 +227,55 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
   </div>
 </section>
 
+<!-- ===================== HIRARKI DOKUMEN ===================== -->
+<section id="hirarki">
+  <div class="kicker">Informasi Terdokumentasi <span class="pill">Klausul 7.5</span></div>
+  <h2>🗂️ Memahami Hierarki Dokumen (Level 1–4)</h2>
+  <p class="lead">ISO 9001 tidak lagi mewajibkan format dokumen kaku seperti <i>Manual Mutu</i> tebal, melainkan menggunakan istilah <b>Informasi Terdokumentasi</b> (<i>documented information</i>). Di dalam praktik perusahaan dan audit, dokumen umumnya dibagi menjadi 4 level agar mudah dikendalikan:</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="hier-box" style="width:62%;background:#1e3a8a">Level 1 · Kebijakan &amp; Manual SMM</div>
+      <div class="hier-box" style="width:74%;background:#2f5fe0">Level 2 · SOP / Prosedur Kerja</div>
+      <div class="hier-box" style="width:87%;background:#0b8a69">Level 3 · Instruksi Kerja (IK / WI)</div>
+      <div class="hier-box" style="width:100%;background:#9a5d00">Level 4 · Form, Checklist &amp; Rekaman (Bukti)</div>
+    </div>
+    <div class="card small">
+      <h3>Arti Praktis &amp; Perbedaan Tiap Level</h3>
+      <ul>
+        <li><b>Level 1 — Kebijakan &amp; Manual SMM:</b> Menjawab <i>"Mengapa &amp; apa arah mutu kita?"</i> (Ruang lingkup, Kebijakan Mutu, Sasaran Mutu, Peta Interaksi Proses).</li>
+        <li><b>Level 2 — SOP (Prosedur):</b> Menjawab <i>"Siapa melakukan apa dan kapan antar-bagian?"</i> (alur kerja lintas departemen).</li>
+        <li><b>Level 3 — IK (Instruksi Kerja / <i>Work Instruction</i>):</b> Menjawab <i>"Bagaimana langkah teknis mengerjakannya?"</i> (step-by-step operasional satu posisi/alat).</li>
+        <li><b>Level 4 — Form &amp; Rekaman (<i>Record</i>):</b> Form adalah <b>template kosong</b> (yang dipelihara); ketika sudah diisi dan disetujui menjadi <b>rekaman / bukti objektif</b> (yang disimpan/retensi) bahwa proses benar dijalankan.</li>
+      </ul>
+      <div class="callout warn small"><b>Tips Audit:</b> Dalam ISO 9001:2026 Lampiran A.2(e), frasa <i>"available as documented information"</i> merujuk ke informasi yang dipelihara/digunakan, sedangkan <i>"available as evidence of"</i> merujuk ke bukti objektif (rekaman) yang wajib dilindungi dari perubahan tak sah.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DETAIL KLAUSUL 4-10 + DOKUMEN ===================== -->
+<section id="klausul-detail">
+  <div class="kicker">Panduan Operasional Lengkap <span class="pill ok">Klausul 4 – 10</span></div>
+  <h2>📖 Penjelasan Tiap Klausul + Contoh SOP, IK, Form &amp; Rekaman</h2>
+  <p class="lead">Klik setiap klausul di bawah ini untuk melihat penjelasan inti yang mudah dipahami, perbedaan antara versi 2015 dan 2026, serta pemetaan dokumen <b>SOP/Kebijakan</b>, <b>IK</b>, dan <b>Form/Rekaman</b> yang lazim digunakan saat implementasi dan audit.</p>
+  <div class="row" style="margin:10px 0 6px">
+    <input type="text" id="clauseSearch" placeholder="Cari klausul, SOP, IK, atau form (mis. kalibrasi, vendor, audit, 6.3, keluhan)..." aria-label="Cari klausul dan dokumen" style="max-width:440px">
+    <button class="btn ghost small" id="expandAllBtn">Buka Semua</button>
+    <button class="btn ghost small" id="collapseAllBtn">Tutup Semua</button>
+  </div>
+  <div id="clauseList"></div>
+</section>
+
 <!-- ===================== VERSI 2015 ===================== -->
 <section id="v2015">
   <div class="kicker">Edisi Kelima <span class="pill">ISO 9001:2015</span></div>
   <h2>📘 Fondasi ISO 9001:2015</h2>
-  <p class="lead">ISO 9001:2015 merupakan tonggak modernisasi SMM yang menggantikan versi 2008. Memahami edisi ini penting agar perubahan di edisi 2026 terlihat jelas dan tidak terasa membingungkan.</p>
   <div class="grid2">
     <div class="card small">
       <h3>Karakteristik Utama Edisi 2015</h3>
       <ul>
         <li><b>High-Level Structure (HLS):</b> Struktur seragam Klausul 1–10 agar mudah diintegrasikan dengan ISO 14001, ISO 45001, atau ISO/IEC 27001.</li>
         <li><b>Penghapusan Istilah Lama:</b> Tidak lagi mewajibkan <i>Manual Mutu</i> atau <i>Wakil Manajemen (MR)</i> tunggal; dokumen disatukan menjadi <b>Informasi Terdokumentasi</b>.</li>
-        <li><b>Risk-Based Thinking:</b> Tindakan pencegahan tidak lagi jadi klausul terpisah, melainkan melekat pada perencanaan (Klausul 6.1).</li>
+        <li><b>Risk-Based Thinking:</b> Tindakan pencegahan melekat pada perencanaan (Klausul 6.1).</li>
         <li><b>Produk &amp; Layanan:</b> Memperluas cakupan dari sekadar "produk" (2008) menjadi "produk dan layanan".</li>
       </ul>
     </div>
@@ -259,7 +286,7 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
         <li><b>Klausul 6.1:</b> Risiko dan peluang digabung bersama dalam 6.1.1 dan 6.1.2.</li>
         <li><b>Klausul 6.3:</b> Perencanaan perubahan berisi 4 pertimbangan utama (a–d).</li>
         <li><b>Klausul 10:</b> Terbagi menjadi 10.1 (Umum), 10.2 (Ketidaksesuaian &amp; tindakan perbaikan), dan 10.3 (Peningkatan terus-menerus).</li>
-        <li><b>Lampiran A &amp; B:</b> Lampiran A mengklarifikasi perubahan 2008→2015; Lampiran B memuat daftar standar ISO/TC 176 &amp; Tabel B.1.</li>
+        <li><b>Lampiran A &amp; B:</b> Lampiran A mengklarifikasi perubahan 2008→2015; Lampiran B memuat daftar standar ISO/TC 176.</li>
       </ul>
     </div>
   </div>
@@ -269,42 +296,14 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
 <section id="v2026">
   <div class="kicker">Edisi Keenam <span class="pill ok">ISO 9001:2026 (2026-09)</span></div>
   <h2>📗 6 Pembaruan Utama ISO 9001:2026</h2>
-  <p class="lead">Edisi keenam ini membatalkan dan menggantikan ISO 9001:2015 serta mengintegrasikan <b>Amendemen ISO 9001:2015/Amd 1:2024</b>. Kerangka dasar pendekatan proses tetap dipertahankan sehingga organisasi tidak perlu menyusun ulang SMM dari nol.</p>
+  <p class="lead">Edisi keenam ini membatalkan dan menggantikan ISO 9001:2015 serta mengintegrasikan <b>Amendemen ISO 9001:2015/Amd 1:2024</b>.</p>
   <div class="grid3 small">
-    <div class="mock-box">
-      <div class="badge">Perubahan 1 · Klausul 3</div>
-      <div class="big" style="color:var(--c1)">20 Istilah Inti</div>
-      <p class="muted">Daftar definisi inti sistem manajemen (3.1–3.20) kini tercantum langsung di dalam dokumen. ISO 9000 tetap menjadi acuan normatif utama.</p>
-    </div>
-    <div class="mock-box">
-      <div class="badge">Perubahan 2 · 5.1.1, 7.1.4, 7.3</div>
-      <div class="big" style="color:var(--c3)">Budaya Mutu &amp; Etika</div>
-      <p class="muted">Kepemimpinan wajib mendorong budaya mutu dan perilaku etis, termasuk pada lingkungan kerja dan kesadaran personel (rujukan: ISO 10010).</p>
-    </div>
-    <div class="mock-box">
-      <div class="badge">Perubahan 3 · Klausul 6.1</div>
-      <div class="big" style="color:var(--c5)">Risiko ≠ Peluang</div>
-      <p class="muted">Dipisahkan tegas menjadi <b>6.1.2</b> (tindakan atas risiko) dan <b>6.1.3</b> (tindakan atas peluang), serta dievaluasi terpisah di 9.1.3 dan 9.3.2.</p>
-    </div>
-    <div class="mock-box">
-      <div class="badge">Perubahan 4 · Klausul 6.3</div>
-      <div class="big" style="color:var(--c4)">7 Poin Perubahan</div>
-      <p class="muted">Perencanaan perubahan diperkuat dari 4 poin (a–d) menjadi 7 poin (a–g): tambah ketersediaan informasi, komunikasi, pemantauan efektivitas, dan tinjauan hasil.</p>
-    </div>
-    <div class="mock-box">
-      <div class="badge">Perubahan 5 · 4.1 &amp; 4.2</div>
-      <div class="big" style="color:var(--c6)">Perubahan Iklim</div>
-      <p class="muted">Mengintegrasikan Amd 1:2024: organisasi wajib menetapkan apakah perubahan iklim relevan dan memantau harapan pihak berkepentingan terkait hal tersebut.</p>
-    </div>
-    <div class="mock-box">
-      <div class="badge">Perubahan 6 · Lampiran A &amp; B</div>
-      <div class="big" style="color:var(--c2)">A Diperluas, B Dihapus</div>
-      <p class="muted">Lampiran A (A.1–A.10.2) memberi klarifikasi informatif tanpa menambah syarat wajib. Lampiran B dihapus dan referensinya dipindah ke Lampiran A / situs ISO/TC 176.</p>
-    </div>
-  </div>
-
-  <div class="callout ok small">
-    <b>Perspektif Praktis Industri (ICICERT &amp; ZQUALCERT):</b> Revisi 2026 juga menyoroti arah <b>digital-first</b> (dashboard pemantauan real-time &amp; audit paperless), perhatian lebih nyata pada <b>keberlanjutan/ESG</b>, perluasan pemangku kepentingan, serta kesiapan kerja <b>hibrida/jarak jauh</b> (catatan Klausul 7.1.3).
+    <div class="mock-box"><div class="badge">Perubahan 1 · Klausul 3</div><div class="big" style="color:var(--c1)">20 Istilah Inti</div><p class="muted">Daftar definisi inti sistem manajemen (3.1–3.20) kini tercantum langsung di dalam dokumen.</p></div>
+    <div class="mock-box"><div class="badge">Perubahan 2 · 5.1.1, 7.1.4, 7.3</div><div class="big" style="color:var(--c3)">Budaya Mutu &amp; Etika</div><p class="muted">Kepemimpinan wajib mendorong budaya mutu dan perilaku etis, termasuk pada lingkungan kerja &amp; kesadaran personel.</p></div>
+    <div class="mock-box"><div class="badge">Perubahan 3 · Klausul 6.1</div><div class="big" style="color:var(--c5)">Risiko ≠ Peluang</div><p class="muted">Dipisahkan tegas menjadi <b>6.1.2</b> (risiko) dan <b>6.1.3</b> (peluang), serta dievaluasi terpisah di 9.1.3 &amp; 9.3.2.</p></div>
+    <div class="mock-box"><div class="badge">Perubahan 4 · Klausul 6.3</div><div class="big" style="color:var(--c4)">7 Poin Perubahan</div><p class="muted">Diperluas dari 4 poin (a–d) menjadi 7 poin (a–g): tambah informasi, komunikasi, pemantauan efektivitas, dan tinjauan hasil.</p></div>
+    <div class="mock-box"><div class="badge">Perubahan 5 · 4.1 &amp; 4.2</div><div class="big" style="color:var(--c6)">Perubahan Iklim</div><p class="muted">Mengintegrasikan Amd 1:2024: wajib menetapkan relevansi perubahan iklim dan memantau harapan pihak berkepentingan.</p></div>
+    <div class="mock-box"><div class="badge">Perubahan 6 · Lampiran A &amp; B</div><div class="big" style="color:var(--c2)">A Diperluas, B Dihapus</div><p class="muted">Lampiran A (A.1–A.10.2) informatif tanpa syarat wajib baru. Lampiran B dihapus &amp; dirujuk ke Lampiran A / situs ISO/TC 176.</p></div>
   </div>
 </section>
 
@@ -312,7 +311,6 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
 <section id="istilah">
   <div class="kicker">Baru di ISO 9001:2026 <span class="pill">Klausul 3.1 – 3.20</span></div>
   <h2>📚 20 Istilah &amp; Definisi Inti dalam Dokumen</h2>
-  <p class="lead">Di versi 2015, pembaca harus selalu membuka buku terpisah (ISO 9000). Di versi 2026, 20 istilah inti dicantumkan langsung di Klausul 3 agar standar lebih mudah dipelajari dan diterapkan.</p>
   <div class="card">
     <div class="row" style="margin-bottom:10px">
       <input type="text" id="termSearch" placeholder="Cari istilah (mis. risiko, audit, kompetensi, efektivitas)..." aria-label="Cari istilah Klausul 3" style="max-width:380px">
@@ -330,7 +328,6 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
 <section id="diff">
   <div class="kicker">Perbandingan Lengkap <span class="pill">Klausul demi Klausul</span></div>
   <h2>🔍 Tabel Diff: ISO 9001:2015 vs ISO 9001:2026</h2>
-  <p class="lead">Gunakan filter kategori atau kolom pencarian untuk langsung menemukan perubahan yang paling relevan bagi organisasi Anda.</p>
   <div class="card">
     <div class="row" style="margin-bottom:12px">
       <div class="seg" id="diffSeg" role="group" aria-label="Filter perubahan">
@@ -345,14 +342,7 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
     </div>
     <div class="tablewrap">
       <table>
-        <thead>
-          <tr>
-            <th style="width:120px">Klausul</th>
-            <th style="width:120px">Status</th>
-            <th>ISO 9001:2015 (Edisi ke-5)</th>
-            <th>ISO 9001:2026 (Edisi ke-6)</th>
-          </tr>
-        </thead>
+        <thead><tr><th style="width:120px">Klausul</th><th style="width:120px">Status</th><th>ISO 9001:2015 (Edisi ke-5)</th><th>ISO 9001:2026 (Edisi ke-6)</th></tr></thead>
         <tbody id="diffBody"></tbody>
       </table>
     </div>
@@ -363,7 +353,6 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
 <section id="fokus">
   <div class="kicker">Visualisasi Perbandingan <span class="pill">Grafik Interaktif</span></div>
   <h2>📊 Grafik Pergeseran Penekanan (2015 vs 2026)</h2>
-  <p class="lead">Perbandingan ilustratif tingkat penekanan/kejelasan pengaturan di dalam teks standar (skala relatif 0–100 untuk mempermudah pembelajaran visual).</p>
   <div class="card">
     <div class="row small" style="margin-bottom:12px">
       <span><span class="pill" style="background:#64748b;color:#fff;border:0">■</span> ISO 9001:2015</span>
@@ -377,7 +366,6 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
 <section id="gap">
   <div class="kicker">Kesiapan Transisi <span class="pill">Target: 30 Sep 2029</span></div>
   <h2>✅ Checklist Gap Analysis Transisi 2026</h2>
-  <p class="lead">Centang langkah-langkah yang sudah dilakukan di organisasi Anda untuk memantau kesiapan menghadapi audit transisi ISO 9001:2026.</p>
   <div class="card">
     <div class="row" style="justify-content:space-between;margin-bottom:8px">
       <h3>Daftar Periksa Kesiapan Organisasi</h3>
@@ -401,8 +389,8 @@ th{color:var(--ink2);font-weight:600;font-size:12px;text-transform:uppercase;let
   <h2>💬 Sumber Resmi &amp; Artikel Rujukan</h2>
   <div class="card small">
     <ul style="padding-left:1.2em;margin:0">
-      <li><b>ISO 9001:2026 (Edisi Keenam, 2026-09).</li>
-      <li><b>ISO 9001:2015 (Edisi Kelima).</li>
+      <li><b>ISO 9001:2026 (Edisi Keenam, 2026-09):</b> Dokumen terunggah <i>ISO 9001 2026 Standard_2Bahasa Rev07.pdf</i> (English &amp; Bahasa Indonesia, developed by NQA Indonesia Team).</li>
+      <li><b>ISO 9001:2015 (Edisi Kelima):</b> Dokumen terunggah <i>ISO 9001-2015_bahasa.pdf</i> (Cognoscenti Consulting Group – For Training Only).</li>
       <li><b>ICICERT (25 Maret 2026):</b> <a href="https://icicert.com/perbedaan-iso-9001-2026-dan-iso-9001-2015/" target="_blank" rel="noopener">Perbedaan Antara ISO 9001:2015 dan ISO 9001:2026 yang Paling Menonjol</a>.</li>
       <li><b>ZQUALCERT (21 November 2026):</b> <a href="https://zqualcert.com/informasi/iso-9001-2026-4-poin-pembaruan-utama-yang-wajib-diketahui?lang=en" target="_blank" rel="noopener">ISO 9001:2026: 4 Poin Pembaruan Utama yang Wajib Diketahui</a>.</li>
     </ul>
@@ -471,6 +459,97 @@ PDCA.forEach(function(p,i){
   $("#pdcaFlow").appendChild(b);
 });
 $("#pdcaInfo").innerHTML="<b>"+PDCA[0][0]+" ("+PDCA[0][1]+"):</b> "+PDCA[0][2];
+
+/* ---------- Detail Klausul 4-10 + SOP, IK, Form ---------- */
+var CLAUSES=[
+  {
+    id:"Klausul 4", title:"Konteks Organisasi (4.1 – 4.4)", tag:"Plan / Fondasi",
+    desc:"Menentukan isu internal & eksternal yang memengaruhi arah bisnis (termasuk apakah <b>perubahan iklim</b> relevan), siapa saja pihak berkepentingan beserta tuntutannya, batas ruang lingkup SMM (beserta justifikasi jika ada klausul yang dikecualikan), dan memetakan proses bisnis utama serta pendukung.",
+    diff:"<b>Update 2026:</b> Klausul 4.1 mewajibkan penetapan apakah perubahan iklim relevan; Klausul 4.2 menambahkan catatan bahwa pihak berkepentingan dapat memiliki persyaratan terkait perubahan iklim (integrasi Amd 1:2024).",
+    sop:["Manual / Pedoman SMM (Ruang Lingkup & Justifikasi Klausul Tidak Berlaku)","SOP Peninjauan Konteks Organisasi & Pihak Berkepentingan","Peta Bisnis Proses / Turtle Diagram (Input–Proses–Output–PIC–KPI)"],
+    ik:["IK Analisis SWOT / PESTLE (mencakup isu lingkungan/iklim)","IK Pemetaan Interaksi Antar-Proses"],
+    fm:["Form Isu Internal & Eksternal (SWOT / PESTLE Register)","Form Daftar Pihak Berkepentingan & Harapannya","Rekaman Review Konteks Tahunan"]
+  },
+  {
+    id:"Klausul 5", title:"Kepemimpinan (5.1 – 5.3)", tag:"Pusat PDCA",
+    desc:"Manajemen puncak harus terlibat aktif (tidak sekadar tanda tangan), menetapkan Kebijakan Mutu yang selaras dengan visi/strategi, memastikan fokus pada pelanggan, serta membagi peran, tanggung jawab, dan wewenang yang jelas di dalam struktur organisasi.",
+    diff:"<b>Update 2026:</b> Klausul 5.1.1(i) menambahkan kewajiban manajemen puncak mendorong <b>budaya mutu dan perilaku etis</b>, serta 5.1.1(k) mendorong pemikiran berbasis peluang selain risiko.",
+    sop:["Dokumen Kebijakan Mutu (wajib tersedia terdokumentasi & dipublikasikan)","SOP Penetapan Struktur Organisasi & Uraian Tugas","Surat Keputusan (SK) Penunjukan Tim SMM / Penanggung Jawab Proses"],
+    ik:["IK Sosialisasi & Internalisasi Kebijakan Mutu / Budaya Mutu","IK Komunikasi Etika Kerja & Fokus Pelanggan"],
+    fm:["Job Description / Matriks Wewenang (RACI Matrix)","Bukti Sosialisasi Kebijakan Mutu (Daftar Hadir / Tangkapan Layar Portal / Poster)","Pakta Integritas / Kode Etik (opsional pendukung budaya etis)"]
+  },
+  {
+    id:"Klausul 6", title:"Perencanaan (6.1 – 6.3)", tag:"Plan",
+    desc:"Mengubah konteks (Klausul 4) menjadi rencana nyata: mengidentifikasi risiko (cegah hasil buruk) dan peluang (kejar peningkatan), menyusun Sasaran Mutu yang terukur (SMART) beserta rencana aksinya, serta merencanakan setiap perubahan pada SMM secara terkendali.",
+    diff:"<b>Update 2026:</b> Klausul 6.1 dipecah tegas menjadi <b>6.1.2 (tindakan atas risiko)</b> dan <b>6.1.3 (tindakan atas peluang)</b>. Klausul 6.3 diperluas dari 4 butir (a–d) menjadi <b>7 butir (a–g)</b>.",
+    sop:["SOP Manajemen Risiko & Peluang (terpisah antara risiko vs peluang)","SOP Penyusunan & Pemantauan Sasaran Mutu","SOP Manajemen Perubahan (Change Management)"],
+    ik:["IK Penilaian Skoring Risiko (Kemungkinan × Dampak)","IK Penyusunan Rencana Aksi & KPI Sasaran Mutu"],
+    fm:["Risk Register & Opportunity Register (terpisah)","Form Sasaran Mutu & Program Kerja (Target, PIC, Deadline, Sumber Daya)","Form Pengajuan Perubahan (Change Request Form – mencakup 7 poin 6.3)"]
+  },
+  {
+    id:"Klausul 7", title:"Dukungan / Support (7.1 – 7.5)", tag:"Do (Pendukung)",
+    desc:"Menyediakan semua pendukung agar proses berjalan lancar: personel kompeten, infrastruktur (termasuk kerja jarak jauh/TI), lingkungan kerja fisik & psikologis, alat ukur terkalibrasi, pengetahuan organisasi, pelatihan/kesadaran, komunikasi internal/eksternal, dan pengendalian dokumen (SOP/IK/Form).",
+    diff:"<b>Update 2026:</b> 7.1.3 mencatat kerja di lokasi/jarak jauh/kombinasi; 7.1.4 mengaitkan lingkungan proses dengan budaya mutu & etika; 7.3(e) menambah kesadaran personel atas <b>budaya mutu & perilaku etis</b>.",
+    sop:["SOP Rekrutmen, Pelatihan & Kompetensi SDM","SOP Pemeliharaan Infrastruktur & Peralatan TI","SOP Kalibrasi / Verifikasi Alat Ukur","SOP Pengelolaan Pengetahuan Organisasi","SOP Komunikasi Internal & Eksternal","SOP Pengendalian Informasi Terdokumentasi (penomoran, revisi, distribusi, retensi, dokumen eksternal)"],
+    ik:["IK Pemeliharaan Preventif Mesin / Perangkat TI","IK Backup & Pengamanan Dokumen Digital / Retensi Arsip","IK Pengajuan & Revisi Dokumen (SOP/IK/Form)"],
+    fm:["Matriks Kompetensi & Training Plan / Rekaman Evaluasi Efektivitas Pelatihan","Log Pemeliharaan / Tiket Perbaikan Sarana & Jadwal Kalibrasi","Sertifikat Kalibrasi Alat Ukur (wajib bukti)","Matriks Komunikasi (Apa, Kapan, Siapa, Bagaimana)","Daftar Induk Dokumen (Master List) & Form Usulan Perubahan Dokumen (FCD)"]
+  },
+  {
+    id:"Klausul 8", title:"Operasional (8.1 – 8.7)", tag:"Do (Inti Bisnis)",
+    desc:"Mengendalikan seluruh proses inti penyediaan produk/jasa: komunikasi & tinjauan kontrak pelanggan (8.2), desain & pengembangan (8.3), seleksi & evaluasi vendor/pemasok eksternal (8.4), pelaksanaan produksi/layanan & perlindungan properti pelanggan (8.5), pelepasan/serah terima (8.6), hingga penanganan produk/output tidak sesuai (8.7).",
+    diff:"<b>Update 2026:</b> 8.2.1 memperjelas komunikasi tindakan kontingensi termasuk <b>gangguan penyediaan produk/layanan</b>; 8.3.1 & 8.3.3 menambah catatan pendekatan iteratif dalam desain & pengembangan.",
+    sop:["SOP Perencanaan & Pengendalian Operasional","SOP Penjualan, Tinjauan Kontrak & Penanganan Keluhan Pelanggan","SOP Desain & Pengembangan Produk / Layanan (jika berlaku)","SOP Pengadaan, Seleksi & Evaluasi Penyedia Eksternal (Vendor)","SOP Produksi / Penyediaan Layanan & Pengendalian Perubahan Operasional","SOP Pengendalian Output / Layanan Tidak Sesuai (NCR)"],
+    ik:["IK Inspeksi Penerimaan Barang / QC Akhir","IK Identifikasi, Penanganan, Pengemasan & Penyimpanan Produk","IK Perlindungan Properti & Data Pelanggan","IK Pemisahan / Karantina Barang Reject"],
+    fm:["Purchase Order (PO), SPK, Kontrak & Bukti Tinjauan Persyaratan (8.2.3.2)","Checklist Desain: Input, Review, Verifikasi, Validasi (8.3)","Daftar Vendor Terseleksi (AVL) & Form Evaluasi Kinerja Vendor (8.4.1)","Work Order / Log Produksi & Bukti Pelepasan Produk/Jasa / BAST (8.6)","Laporan Ketidaksesuaian Produk/Jasa (NCR) & Otorisasi Konsesi (8.7.2)"]
+  },
+  {
+    id:"Klausul 9", title:"Evaluasi Kinerja (9.1 – 9.3)", tag:"Check",
+    desc:"Memantau apakah sistem benar-benar berjalan efektif: mengukur KPI proses & kepuasan pelanggan (9.1), menjalankan Audit Internal oleh auditor independen (9.2), dan mengadakan Rapat Tinjauan Manajemen (RTM) oleh pimpinan puncak (9.3).",
+    diff:"<b>Update 2026:</b> 9.1.3 dan 9.3.2 memisahkan evaluasi efektivitas tindakan atas <b>risiko</b> dan efektivitas tindakan atas <b>peluang</b> secara terpisah.",
+    sop:["SOP Pemantauan, Pengukuran, Analisis & Kepuasan Pelanggan","SOP Audit Internal","SOP Tinjauan Manajemen (RTM)"],
+    ik:["IK Pengolahan Data & Analisis Tren KPI / Survei Pelanggan","IK Pelaksanaan Wawancara & Penulisan Temuan Audit (mengacu ISO 19011)"],
+    fm:["Laporan Pencapaian KPI & Laporan Survei Kepuasan Pelanggan (9.1.2)","Program Audit Tahunan, Jadwal Audit, Checklist Audit & Laporan Audit Internal (9.2.2)","Undangan, Daftar Hadir, Materi Presentasi & Notulen Rapat Tinjauan Manajemen / RTM (9.3.3)"]
+  },
+  {
+    id:"Klausul 10", title:"Peningkatan (10.1 – 10.2)", tag:"Act",
+    desc:"Menindaklanjuti setiap temuan ketidaksesuaian, keluhan pelanggan, dan hasil audit agar masalah tidak terulang (akar masalah → tindakan korektif), sekaligus menjalankan inovasi dan perbaikan berkelanjutan.",
+    diff:"<b>Update 2026:</b> 10.1 (Umum) dan 10.3 (Peningkatan terus-menerus) versi 2015 digabung menjadi <b>10.1 Continual improvement</b> pada versi 2026. 10.2 tetap Ketidaksesuaian & tindakan perbaikan.",
+    sop:["SOP Ketidaksesuaian & Tindakan Korektif (CAPA / PTKP)","SOP Peningkatan Berkelanjutan & Inovasi"],
+    ik:["IK Analisis Akar Masalah (5-Why, Fishbone / Ishikawa)"],
+    fm:["Form Permintaan Tindakan Korektif & Pencegahan (PTKP / CAR / CAPA) (10.2.2)","Log Status Tindak Lanjut & Bukti Verifikasi Efektivitas Perbaikan","Form Usulan Improvement / Kaizen & Evaluasi Dampaknya"]
+  }
+];
+
+function renderClauses(){
+  var q=$("#clauseSearch").value.trim().toLowerCase();
+  var box=$("#clauseList"); box.innerHTML="";
+  CLAUSES.forEach(function(c,idx){
+    var hay=(c.id+" "+c.title+" "+c.desc+" "+c.diff+" "+c.sop.join(" ")+" "+c.ik.join(" ")+" "+c.fm.join(" ")).toLowerCase();
+    if(q && hay.indexOf(q)<0) return;
+    var det=document.createElement("details");
+    det.className="clause-acc";
+    if(idx===0 || q) det.open=true;
+    var sopLi=c.sop.map(function(x){return "<li>"+x+"</li>"}).join("");
+    var ikLi=c.ik.map(function(x){return "<li>"+x+"</li>"}).join("");
+    var fmLi=c.fm.map(function(x){return "<li>"+x+"</li>"}).join("");
+    det.innerHTML=
+      '<summary><span><b>'+c.id+'</b> — '+c.title+'</span><span class="pill b">'+c.tag+'</span></summary>'+
+      '<div class="c-body">'+
+        '<p class="small">'+c.desc+'</p>'+
+        '<div class="clause-diff">'+c.diff+'</div>'+
+        '<div class="doc-grid">'+
+          '<div class="doc-col"><h4>📄 Level 1–2 · Kebijakan &amp; SOP</h4><ul>'+sopLi+'</ul></div>'+
+          '<div class="doc-col ik"><h4>🛠️ Level 3 · Instruksi Kerja (IK)</h4><ul>'+ikLi+'</ul></div>'+
+          '<div class="doc-col fm"><h4>🗂️ Level 4 · Form &amp; Rekaman</h4><ul>'+fmLi+'</ul></div>'+
+        '</div>'+
+      '</div>';
+    box.appendChild(det);
+  });
+}
+$("#clauseSearch").oninput=renderClauses;
+$("#expandAllBtn").onclick=function(){$$("#clauseList details").forEach(function(d){d.open=true})};
+$("#collapseAllBtn").onclick=function(){$$("#clauseList details").forEach(function(d){d.open=false})};
+renderClauses();
 
 /* ---------- 20 Istilah Inti Klausul 3 ---------- */
 var TERMS=[
