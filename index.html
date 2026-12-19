@@ -1,10 +1,893 @@
+ Gemini
+New chat
+Library
+Images
+Scheduled
+Customize
+More
+New notebook
+Class Study Notebook
+Survei AI Generatif NGB 2026: Asia Tenggara
+PP Nomor 33 Tahun 2026 Pelindungan Data Pribadi
+All notebooks
+Modul ISO 9001
+Pengenalan Paten DJKI
+Dugaan Kecurangan Riset QUB
+Perbaikan Detail Gambar
+Penyesuaian SOP Insiden Global
+Optimasi Template Blogger untuk Blog Teknologi Profesional (cahyasri.web.id) Halo! Sebagai ahli desain web dan kustomisasi platform **B
+Beda MBA dan MSM ITB
+Pengumuman Testing FG70G
+Blog Content Ideas: Tech, AI, IP
+Analisis Log FortiClient
+Pembuatan Stiker WhatsApp
+Ekstrak Link GDrive
+Pengantar LLM Serving
+Akses Folder Bersama
+Solusi Error Exchange
+Meminta Solusi Masalah
+Mengatasi Error DMARC Email Terkirim
+Gaya Padu Padan Kemeja 90an
+Parkiran Grand Sahid Jaya
+Mengenal MCP Server
+Menggunakan Cloudflare Tunnel di WSL
+Hetzner Cloud vs Hostinger VPS
+Ulasan Starbucks Depok untuk Google Maps
+Konfigurasi Send As Email Grup
+Status WA Menyindir Bendahara Koperasi
+Penjelasan Email Kebocoran Data Fleekdrive
+Pembatasan External Sharing M365
+Konfigurasi Gemini untuk Microsoft 365
+Data Realisasi Investasi BKPM
+Perbedaan objectGUID AD dan Device ID Entra ID
+Mengubah Baris Duplikat Menjadi Kolom Excel
+Penanganan Isu Exchange Hybrid
+Conversation with Gemini
+
+Pada chat lainnya kita sudah membuat materi interaktif,
+
+
+buat materi ISO 9001 2015 dan 2026, berdasarkan materi yang diupload dan link berita yang ada. materi tentang ISO 9001, namun diperjelas bagaimana versi 2015, lalu versi 2026 dan perbedaannya, sehingga mempermudah untuk belajar, sertai grafik interaktif, soal, sumber. sesuai format paling akhir mengenai paten.
+
+
+
+https://optimaconsulting.id/artikel/perbedaan-iso-9001-2015-vs-iso-9001-2026-apa-yang-harus-dipahami-organisasi/
+
+
+https://icicert.com/perbedaan-iso-9001-2026-dan-iso-9001-2015/
+
+
+https://zqualcert.com/informasi/iso-9001-2026-4-poin-pembaruan-utama-yang-wajib-diketahui?lang=en
+
+
+
+update juga halaman portal, yang sudah ada beberapa materi kekayaan intelektual
+
+Saya belum dapat mengakses artikel dari Optima Consulting (optimaconsulting.id) karena pembatasan akses dari situs tersebut. Jika Anda tetap ingin poin-poin dari artikel tersebut dimasukkan ke dalam modul, Anda dapat menempelkan isi teksnya di sini agar saya bantu perbarui.
+
+Sementara itu, modul interaktif ISO 9001:2015 vs ISO 9001:2026 di bawah ini telah disusun lengkap berdasarkan kedua dokumen standar yang Anda unggah (ISO 9001-2015_bahasa.pdf dan ISO 9001 2026 Standard_2Bahasa Rev07.pdf)
+ serta dua artikel rujukan yang berhasil diakses (ICICERT dan ZQUALCERT).   
+ISO 9001 2026 Standard_2Bahasa Rev07.pdf+ 1
+1. Modul Interaktif: iso-9001/index.html
+
+Simpan kode berikut ke dalam folder iso-9001/index.html di portal Anda. Modul ini mencakup:
+
+    Tab Pembelajaran Terstruktur: Memisahkan ringkasan ISO 9001:2015, pembaruan ISO 9001:2026, serta Tabel Perbandingan (Diff) Interaktif dengan fitur pencarian dan filter klausul.
+
+    Grafik Interaktif (100% client-side SVG/CSS):
+
+        Timeline Transisi (2015 → Amendemen Amd 1:2024 → Publikasi 16 Sep 2026 → Batas Transisi 30 Sep 2029).
+
+        Bar Chart Pergeseran Fokus Standar (membandingkan bobot/penekanan 2015 vs 2026).
+
+        Diagram Siklus PDCA Interaktif (klik Klausul 4–10 untuk melihat intisari perbedaan 2015 vs 2026).
+
+    Kuis Interaktif: 8 soal pilihan ganda dengan penilaian otomatis, pembahasan langsung, dan tombol ulangi.
+
+    Daftar Sumber: Tercantum di tab Sumber & Referensi.
+
+HTML
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Interaktif ISO 9001:2015 vs ISO 9001:2026</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #dbeafe;
+      --old: #64748b;
+      --old-bg: #f1f5f9;
+      --new: #0f766e;
+      --new-bg: #ccfbf1;
+      --accent: #d97706;
+      --accent-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header & Nav */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      color: #fff;
+      padding: 2rem 1.25rem 2.5rem;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .back-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      background: rgba(255,255,255,0.12);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+    .back-link:hover { background: rgba(255,255,255,0.22); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      color: #f8fafc;
+    }
+    h1 { font-size: clamp(1.6rem, 3.2vw, 2.35rem); line-height: 1.25; margin-bottom: 0.65rem; }
+    .hero-sub { color: #cbd5e1; max-width: 760px; font-size: 1rem; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .kpi {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+    .kpi small { display: block; color: #cbd5e1; font-size: 0.78rem; }
+    .kpi strong { font-size: 1.15rem; color: #fff; }
+
+    /* Tabs */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding: 0.75rem 1.25rem;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Main */
+    main { padding: 1.5rem 1.25rem 3.5rem; }
+    .panel { display: none; animation: fadeIn 0.25s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+    .card h2 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .card h3 { font-size: 1.05rem; margin: 1rem 0 0.45rem; color: var(--text); }
+    .card p { color: var(--muted); margin-bottom: 0.75rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+
+    .pill-old { background: var(--old-bg); color: var(--old); padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .pill-new { background: var(--new-bg); color: var(--new); padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .pill-warn { background: var(--accent-bg); color: var(--accent); padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+
+    ul.clean { padding-left: 1.2rem; color: var(--muted); }
+    ul.clean li { margin-bottom: 0.4rem; }
+
+    /* Interactive Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .tl-node {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tl-node:hover, .tl-node.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .tl-node .year { font-weight: 800; color: var(--primary); font-size: 1.05rem; }
+    .tl-detail {
+      margin-top: 0.9rem;
+      padding: 0.9rem 1rem;
+      border-left: 4px solid var(--primary);
+      background: #eff6ff;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.94rem;
+    }
+
+    /* Bar Chart */
+    .chart-row { margin-bottom: 0.9rem; }
+    .chart-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .bar-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .bar-fill-old { height: 100%; background: #64748b; border-radius: 999px; transition: width 0.5s ease; }
+    .bar-fill-new { height: 100%; background: #0f766e; border-radius: 999px; transition: width 0.5s ease; }
+    .legend { display: flex; gap: 1rem; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.9rem; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.35rem; }
+
+    /* Interactive PDCA */
+    .pdca-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.65rem; margin-top: 0.8rem; }
+    .pdca-box {
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pdca-box strong { display: block; font-size: 0.9rem; }
+    .pdca-box span { font-size: 0.75rem; color: var(--muted); }
+    .pdca-box:hover, .pdca-box.active { background: #ccfbf1; border-color: var(--new); }
+
+    /* Search & Diff Table */
+    .controls { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1rem; }
+    input[type="search"], select {
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: var(--surface);
+      color: var(--text);
+    }
+    input[type="search"] { flex: 1; min-width: 220px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.9rem; }
+    th, td { padding: 0.8rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; text-align: left; }
+    th { background: var(--surface-alt); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+    tr:hover td { background: #f8fafc; }
+
+    /* Quiz */
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background: #fff;
+    }
+    .quiz-q { font-weight: 700; margin-bottom: 0.65rem; }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 0.6rem 0.85rem;
+      border-radius: 9px;
+      margin-bottom: 0.45rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+    .quiz-opt.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+    .quiz-exp {
+      margin-top: 0.55rem;
+      font-size: 0.86rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      background: #f1f5f9;
+      display: none;
+    }
+    .quiz-exp.show { display: block; }
+    .score-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .btn:hover { opacity: 0.92; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 1.5rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <a href="../index.html" class="back-link">← Kembali ke Portal</a>
+        <span class="badge">Edisi Pembelajaran • Sistem Manajemen Mutu</span>
+      </div>
+      <h1>ISO 9001:2015 vs ISO 9001:2026</h1>
+      <p class="hero-sub">
+        Panduan belajar interaktif untuk memahami fondasi edisi 2015, pembaruan teknis edisi keenam 2026, serta perbedaan utama di tiap klausul lengkap dengan grafik interaktif, latihan soal, dan referensi resmi.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <small>Edisi Lama</small>
+          <strong>ISO 9001:2015 (Edisi ke-5)</strong>
+        </div>
+        <div class="kpi">
+          <small>Edisi Baru</small>
+          <strong>ISO 9001:2026 (Edisi ke-6)</strong>
+        </div>
+        <div class="kpi">
+          <small>Publikasi Resmi</small>
+          <strong>September 2026</strong>
+        </div>
+        <div class="kpi">
+          <small>Batas Transisi (ISO/TC 176)</small>
+          <strong>30 September 2029</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs-wrap">
+    <nav class="tabs" aria-label="Navigasi Materi">
+      <button class="tab-btn active" data-tab="ringkasan">Ringkasan & Grafik</button>
+      <button class="tab-btn" data-tab="v2015">Versi 2015</button>
+      <button class="tab-btn" data-tab="v2026">Versi 2026</button>
+      <button class="tab-btn" data-tab="diff">Perbandingan Klausul</button>
+      <button class="tab-btn" data-tab="kuis">Latihan Soal</button>
+      <button class="tab-btn" data-tab="sumber">Sumber</button>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- TAB 1: RINGKASAN & GRAFIK INTERAKTIF -->
+    <section id="ringkasan" class="panel active">
+      <div class="card">
+        <h2>1. Timeline Transisi ISO 9001</h2>
+        <p>Klik setiap tahap untuk melihat ringkasan tonggak sejarah dari edisi 2015 hingga batas akhir transisi edisi 2026.</p>
+        <div class="timeline" id="timeline">
+          <div class="tl-node active" data-info="ISO 9001:2015 (edisi ke-5) memperkenalkan High-Level Structure (HLS) Klausul 1–10, pendekatan berbasis risiko (risk-based thinking), serta menyederhanakan persyaratan manual mutu dan wakil manajemen tunggal.">
+            <div class="year">2015</div>
+            <div>Publikasi Edisi ke-5</div>
+          </div>
+          <div class="tl-node" data-info="ISO 9001:2015/Amd 1:2024 menambahkan kewajiban mempertimbangkan perubahan iklim (climate change) pada Klausul 4.1 dan catatan pada Klausul 4.2 mengenai pihak berkepentingan terkait.">
+            <div class="year">2024</div>
+            <div>Amendemen Amd 1:2024</div>
+          </div>
+          <div class="tl-node" data-info="ISO 9001:2026 (edisi ke-6) terbit resmi pada 16 September 2026, menggantikan edisi 2015 sekaligus mengintegrasikan Amendemen 2024, menambahkan istilah inti di Klausul 3, budaya mutu & perilaku etis, pemisahan risiko dan peluang, serta Lampiran A informatif yang diperluas.">
+            <div class="year">Sep 2026</div>
+            <div>Publikasi Edisi ke-6</div>
+          </div>
+          <div class="tl-node" data-info="Mengacu pada panduan ISO/TC 176 (artikel ZQUALCERT), masa transisi bagi organisasi pemegang sertifikat ISO 9001:2015 berlangsung hingga 30 September 2029 untuk melakukan gap analysis dan audit transisi.">
+            <div class="year">Sep 2029</div>
+            <div>Batas Akhir Transisi</div>
+          </div>
+        </div>
+        <div class="tl-detail" id="tl-detail">
+          ISO 9001:2015 (edisi ke-5) memperkenalkan High-Level Structure (HLS) Klausul 1–10, pendekatan berbasis risiko (risk-based thinking), serta menyederhanakan persyaratan manual mutu dan wakil manajemen tunggal.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Grafik Pergeseran Penekanan (2015 vs 2026)</h2>
+        <p>Visualisasi ilustratif yang menggambarkan area mana saja yang mendapatkan penguatan atau penjabaran lebih eksplisit pada ISO 9001:2026 dibandingkan ISO 9001:2015 (skala relatif 0–100 untuk mempermudah belajar).</p>
+        <div class="legend">
+          <span><i class="dot" style="background:#64748b"></i>ISO 9001:2015</span>
+          <span><i class="dot" style="background:#0f766e"></i>ISO 9001:2026</span>
+        </div>
+        <div id="focus-chart"></div>
+      </div>
+
+      <div class="card">
+        <h2>3. Peta Interaktif Siklus PDCA (Klausul 4–10)</h2>
+        <p>Klik salah satu klausul untuk melihat apakah ada perubahan signifikan antara edisi 2015 dan 2026.</p>
+        <div class="pdca-grid" id="pdca-grid"></div>
+        <div class="tl-detail" id="pdca-detail" style="margin-top:1rem;">
+          Pilih salah satu klausul di atas untuk melihat ringkasan perbedaannya.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VERSI 2015 -->
+    <section id="v2015" class="panel">
+      <div class="card">
+        <span class="pill-old">EDISI KE-5</span>
+        <h2 style="margin-top:0.5rem;">Memahami ISO 9001:2015</h2>
+        <p>ISO 9001:2015 menjadi fondasi modern sistem manajemen mutu (SMM) yang mengadopsi struktur selaras (Klausul 1–10), pendekatan proses dengan siklus PDCA, dan <em>risk-based thinking</em> sebagai pengganti klausul tindakan pencegahan yang terpisah.</p>
+        <div class="grid-2">
+          <div>
+            <h3>7 Prinsip Manajemen Mutu</h3>
+            <ul class="clean">
+              <li>Fokus kepada pelanggan (<em>Customer focus</em>)</li>
+              <li>Kepemimpinan (<em>Leadership</em>)</li>
+              <li>Keterlibatan orang (<em>Engagement of people</em>)</li>
+              <li>Pendekatan proses (<em>Process approach</em>)</li>
+              <li>Peningkatan (<em>Improvement</em>)</li>
+              <li>Pengambilan keputusan berbasis bukti</li>
+              <li>Manajemen hubungan (<em>Relationship management</em>)</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Ciri Khas Utama Edisi 2015</h3>
+            <ul class="clean">
+              <li><strong>Klausul 3:</strong> Langsung merujuk ke ISO 9000:2015 tanpa daftar definisi inti di dalam dokumen.</li>
+              <li><strong>Klausul 6.1:</strong> Risiko dan peluang dibahas bersamaan dalam satu subklausul (6.1.1 dan 6.1.2).</li>
+              <li><strong>Klausul 6.3:</strong> Perencanaan perubahan memuat 4 pertimbangan utama (a–d).</li>
+              <li><strong>Lampiran A:</strong> Klarifikasi struktur, terminologi, dan konsep baru dibandingkan edisi 2008.</li>
+              <li><strong>Lampiran B:</strong> Memuat daftar standar ISO/TC 176 lainnya beserta Tabel B.1.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: VERSI 2026 -->
+    <section id="v2026" class="panel">
+      <div class="card">
+        <span class="pill-new">EDISI KE-6 • 2026-09</span>
+        <h2 style="margin-top:0.5rem;">Memahami ISO 9001:2026</h2>
+        <p>Edisi keenam ini membatalkan dan menggantikan ISO 9001:2015 serta mengintegrasikan Amendemen <strong>ISO 9001:2015/Amd 1:2024</strong>. Kerangka dasar pendekatan proses dan 7 prinsip manajemen mutu tetap dipertahankan, namun diperjelas secara teknis.</p>
+        <div class="grid-3">
+          <div class="card" style="box-shadow:none; background:var(--surface-alt); margin:0;">
+            <h3>1. Istilah Inti di Klausul 3</h3>
+            <p style="font-size:0.88rem;">Kini memuat 20 istilah inti (3.1 Organisasi hingga 3.20 Monitoring) langsung di dalam dokumen. ISO 9000 tetap menjadi acuan normatif utama.</p>
+          </div>
+          <div class="card" style="box-shadow:none; background:var(--surface-alt); margin:0;">
+            <h3>2. Budaya Mutu & Perilaku Etis</h3>
+            <p style="font-size:0.88rem;">Dimasukkan eksplisit pada Kepemimpinan (5.1.1.i), Lingkungan Proses (7.1.4), dan Kesadaran personel (7.3.e), selaras dengan rujukan ISO 10010.</p>
+          </div>
+          <div class="card" style="box-shadow:none; background:var(--surface-alt); margin:0;">
+            <h3>3. Pemisahan Risiko & Peluang</h3>
+            <p style="font-size:0.88rem;">Klausul 6.1 dipecah menjadi 6.1.1 (Penentuan), 6.1.2 (Tindakan atas Risiko), dan 6.1.3 (Tindakan atas Peluang) agar lebih terarah.</p>
+          </div>
+          <div class="card" style="box-shadow:none; background:var(--surface-alt); margin:0;">
+            <h3>4. Penguatan Perubahan (6.3)</h3>
+            <p style="font-size:0.88rem;">Diperluas dari 4 menjadi 7 pertimbangan (a–g), menambah komunikasi perubahan, pemantauan efektivitas, dan tinjauan hasil perubahan.</p>
+          </div>
+          <div class="card" style="box-shadow:none; background:var(--surface-alt); margin:0;">
+            <h3>5. Perubahan Iklim (Amd 1:2024)</h3>
+            <p style="font-size:0.88rem;">Klausul 4.1 mewajibkan penetapan apakah perubahan iklim merupakan isu relevan; Klausul 4.2 menegaskan pihak berkepentingan dapat memiliki persyaratan terkait hal tersebut.</p>
+          </div>
+          <div class="card" style="box-shadow:none; background:var(--surface-alt); margin:0;">
+            <h3>6. Lampiran A Diperluas & B Dihapus</h3>
+            <p style="font-size:0.88rem;">Lampiran A kini memberi klarifikasi per klausul (A.1–A.10.2) tanpa menambah persyaratan baru. Lampiran B dihapus dan referensinya dipindah ke Lampiran A / situs ISO/TC 176.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Perspektif Praktis Transisi (dari Artikel Industri)</h2>
+        <ul class="clean">
+          <li><strong>Digitalisasi & Bukti Elektronik (ICICERT):</strong> Dorongan kuat menuju sistem <em>digital-first</em>, pemanfaatan dashboard pemantauan kinerja, serta audit tanpa kertas (<em>paperless audit</em>) yang sejalan dengan catatan kerja jarak jauh/hibrida di Klausul 7.1.3.</li>
+          <li><strong>Keberlanjutan & ESG (ICICERT):</strong> Kesadaran terhadap dampak lingkungan dan tanggung jawab sosial semakin relevan dalam konteks organisasi dan harapan pemangku kepentingan.</li>
+          <li><strong>Kesiapan Audit Transisi (ZQUALCERT):</strong> Organisasi tidak perlu menyusun ulang SMM dari nol. Fokuskan langkah pada <em>gap analysis</em>, pemisahan antara persyaratan wajib dan panduan informatif di Lampiran A, serta penyesuaian sebelum 30 September 2029.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TAB 4: PERBANDINGAN KLAUSUL -->
+    <section id="diff" class="panel">
+      <div class="card">
+        <h2>Tabel Perbandingan Mendalam (ISO 9001:2015 vs 2026)</h2>
+        <p>Gunakan kolom pencarian atau filter kategori untuk membandingkan perubahan per klausul.</p>
+        <div class="controls">
+          <input type="search" id="diff-search" placeholder="Cari klausul atau kata kunci (mis. iklim, risiko, 6.3, budaya mutu)..." />
+          <select id="diff-filter">
+            <option value="all">Semua Kategori</option>
+            <option value="baru">Baru / Ditambahkan</option>
+            <option value="diperkuat">Diperkuat / Dipecah</option>
+            <option value="struktur">Struktur / Lampiran</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:120px;">Klausul</th>
+                <th style="width:130px;">Status</th>
+                <th>ISO 9001:2015</th>
+                <th>ISO 9001:2026</th>
+              </tr>
+            </thead>
+            <tbody id="diff-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: KUIS INTERAKTIF -->
+    <section id="kuis" class="panel">
+      <div class="card">
+        <h2>Latihan Soal Pemahaman</h2>
+        <p>Uji pemahaman Anda mengenai perbedaan ISO 9001:2015 dan ISO 9001:2026. Jawaban dan pembahasan akan langsung muncul setelah Anda memilih opsi.</p>
+        <div class="score-bar">
+          <div><strong>Skor Anda:</strong> <span id="quiz-score">0</span> / <span id="quiz-total">8</span> (Terjawab: <span id="quiz-answered">0</span>)</div>
+          <button class="btn" id="quiz-reset">Ulangi Kuis</button>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SUMBER -->
+    <section id="sumber" class="panel">
+      <div class="card">
+        <h2>Sumber & Referensi Materi</h2>
+        <ul class="clean">
+          <li><strong>ISO 9001:2026 (Edisi Keenam, 2026-09):</strong> Dokumen terunggah <em>ISO 9001 2026 Standard_2Bahasa Rev07.pdf</em> (English & Bahasa Indonesia, developed by NQA Indonesia Team).</li>
+          <li><strong>ISO 9001:2015 (Edisi Kelima):</strong> Dokumen terunggah <em>ISO 9001-2015_bahasa.pdf</em> (Cognoscenti Consulting Group – For Training Only).</li>
+          <li><strong>ICICERT (25 Maret 2026):</strong> <a href="https://icicert.com/perbedaan-iso-9001-2026-dan-iso-9001-2015/" target="_blank" rel="noopener">Perbedaan Antara ISO 9001:2015 dan ISO 9001:2026 yang Paling Menonjol</a>.</li>
+          <li><strong>ZQUALCERT (21 November 2026):</strong> <a href="https://zqualcert.com/informasi/iso-9001-2026-4-poin-pembaruan-utama-yang-wajib-diketahui?lang=en" target="_blank" rel="noopener">ISO 9001:2026: 4 Poin Pembaruan Utama yang Wajib Diketahui</a>.</li>
+          <li><strong>Optima Consulting:</strong> Tautan <em>optimaconsulting.id</em> yang disertakan pengguna belum dapat diakses otomatis oleh sistem (pembatasan akses situs).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Modul Pembelajaran Interaktif ISO 9001:2015 vs 2026 • Portal Edukasi
+  </footer>
+
+  <script>
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Timeline interaction
+    document.querySelectorAll('.tl-node').forEach(node => {
+      node.addEventListener('click', () => {
+        document.querySelectorAll('.tl-node').forEach(n => n.classList.remove('active'));
+        node.classList.add('active');
+        document.getElementById('tl-detail').textContent = node.dataset.info;
+      });
+    });
+
+    // Focus Bar Chart
+    const focusData = [
+      { label: 'Budaya Mutu & Perilaku Etis (5.1.1, 7.1.4, 7.3)', oldVal: 20, newVal: 90 },
+      { label: 'Pemisahan Risiko & Peluang (6.1.1–6.1.3)', oldVal: 45, newVal: 92 },
+      { label: 'Penguatan Manajemen Perubahan (6.3)', oldVal: 50, newVal: 88 },
+      { label: 'Pertimbangan Perubahan Iklim / ESG (4.1–4.2)', oldVal: 10, newVal: 78 },
+      { label: 'Kejelasan Istilah & Lampiran A Informatif', oldVal: 40, newVal: 95 },
+      { label: 'Kesiapan Digital / Kerja Hibrida (7.1.3 & Industri)', oldVal: 35, newVal: 85 }
+    ];
+    const chartEl = document.getElementById('focus-chart');
+    focusData.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'chart-row';
+      row.innerHTML = `
+        <div class="chart-label"><span>${item.label}</span><span>2015: ${item.oldVal} • 2026: ${item.newVal}</span></div>
+        <div class="bar-track"><div class="bar-fill-old" style="width:${item.oldVal}%"></div></div>
+        <div class="bar-track"><div class="bar-fill-new" style="width:${item.newVal}%"></div></div>
+      `;
+      chartEl.appendChild(row);
+    });
+
+    // PDCA Interactive Map
+    const pdcaItems = [
+      { clause: 'Klausul 4', phase: 'Konteks', text: '2026 mengintegrasikan Amd 1:2024: kewajiban menetapkan apakah perubahan iklim relevan (4.1) dan catatan persyaratan pihak berkepentingan terkait perubahan iklim (4.2).' },
+      { clause: 'Klausul 5', phase: 'Kepemimpinan', text: '5.1.1 menambahkan poin promosi budaya mutu & perilaku etis (i), serta promosi pemikiran berbasis peluang selain risiko (k).' },
+      { clause: 'Klausul 6', phase: 'Plan', text: '6.1 dipisah tegas menjadi 6.1.1 (menentukan), 6.1.2 (risiko), dan 6.1.3 (peluang). 6.3 diperluas menjadi 7 pertimbangan perubahan (a–g).' },
+      { clause: 'Klausul 7', phase: 'Do (Dukungan)', text: '7.1.3 mencatat kerja di lokasi/jarak jauh/hibrida; 7.1.4 mengaitkan lingkungan proses dengan budaya mutu & etika; 7.3 menambah kesadaran budaya mutu & perilaku etis.' },
+      { clause: 'Klausul 8', phase: 'Do (Operasi)', text: '8.2.1 memperjelas komunikasi tindakan kontingensi termasuk gangguan penyediaan produk/layanan; 8.3.1 & 8.3.3 menambah catatan pendekatan iteratif.' },
+      { clause: 'Klausul 9', phase: 'Check', text: '9.1.3 & 9.3.2 memisahkan evaluasi efektivitas tindakan atas risiko dan efektivitas tindakan atas peluang secara tersendiri.' },
+      { clause: 'Klausul 10', phase: 'Act', text: '10.1 (Umum) dan 10.3 (Peningkatan berkelanjutan) pada 2015 disatukan menjadi 10.1 Continual improvement pada 2026; 10.2 tetap Ketidaksesuaian & tindakan perbaikan.' }
+    ];
+    const pdcaGrid = document.getElementById('pdca-grid');
+    pdcaItems.forEach((item, idx) => {
+      const box = document.createElement('div');
+      box.className = 'pdca-box' + (idx === 0 ? ' active' : '');
+      box.innerHTML = `<strong>${item.clause}</strong><span>${item.phase}</span>`;
+      box.addEventListener('click', () => {
+        document.querySelectorAll('.pdca-box').forEach(b => b.classList.remove('active'));
+        box.classList.add('active');
+        document.getElementById('pdca-detail').textContent = item.text;
+      });
+      pdcaGrid.appendChild(box);
+    });
+    document.getElementById('pdca-detail').textContent = pdcaItems[0].text;
+
+    // Diff Table Data
+    const diffData = [
+      { clause: 'Klausul 3', cat: 'baru', badge: 'Baru', oldT: 'Hanya merujuk ke ISO 9000:2015 tanpa daftar istilah di dalam teks.', newT: 'Memuat 20 istilah & definisi inti (3.1–3.20) langsung di Klausul 3; ISO 9000 tetap acuan normatif.' },
+      { clause: '4.1 & 4.2', cat: 'baru', badge: 'Baru (Amd 2024)', oldT: 'Tidak menyebut perubahan iklim secara eksplisit di edisi awal 2015.', newT: 'Wajib menentukan apakah perubahan iklim relevan (4.1) & catatan pihak berkepentingan terkait perubahan iklim (4.2).' },
+      { clause: '5.1.1', cat: 'diperkuat', badge: 'Diperkuat', oldT: 'Fokus kepemimpinan, kebijakan, sumber daya, pendekatan proses, dan risk-based thinking.', newT: 'Menambahkan promosi budaya mutu & perilaku etis (i) serta pemikiran berbasis peluang (k).' },
+      { clause: '6.1', cat: 'diperkuat', badge: 'Dipecah', oldT: 'Risiko dan peluang digabung dalam 6.1.1 & 6.1.2.', newT: 'Dipisah menjadi 6.1.1 (menentukan), 6.1.2 (tindakan atas risiko), dan 6.1.3 (tindakan atas peluang).' },
+      { clause: '6.3', cat: 'diperkuat', badge: 'Diperkuat', oldT: 'Perencanaan perubahan memiliki 4 poin pertimbangan (a–d).', newT: 'Diperluas menjadi 7 poin (a–g): tambah ketersediaan informasi, komunikasi perubahan, pemantauan efektivitas, dan tinjauan hasil.' },
+      { clause: '7.1.3 & 7.1.4', cat: 'diperkuat', badge: 'Diperkuat', oldT: 'Infrastruktur dan lingkungan proses standar tanpa catatan kerja jarak jauh atau budaya mutu.', newT: '7.1.3 mencatat kerja di lokasi/jarak jauh/kombinasi; 7.1.4 menyatakan faktor lingkungan dapat dipengaruhi budaya mutu & perilaku etis.' },
+      { clause: '7.3', cat: 'baru', badge: 'Ditambahkan', oldT: 'Kesadaran atas kebijakan, sasaran, kontribusi, dan implikasi ketidaksesuaian (a–d).', newT: 'Menambahkan poin (e): kesadaran atas budaya mutu organisasi dan perilaku etis.' },
+      { clause: '8.2.1', cat: 'diperkuat', badge: 'Diperjelas', oldT: 'Komunikasi pelanggan mencakup tindakan kontingensi bila relevan.', newT: 'Diperjelas mencakup gangguan pada penyediaan produk atau layanan.' },
+      { clause: '9.1.3 & 9.3.2', cat: 'diperkuat', badge: 'Dipisah', oldT: 'Mengevaluasi efektivitas tindakan untuk risiko dan peluang dalam satu poin.', newT: 'Memisahkan evaluasi efektivitas tindakan atas risiko dan efektivitas tindakan atas peluang.' },
+      { clause: '10.1–10.3', cat: 'struktur', badge: 'Struktur', oldT: '10.1 Umum, 10.2 Ketidaksesuaian & tindakan perbaikan, 10.3 Peningkatan terus-menerus.', newT: '10.1 Continual improvement (menggabungkan 10.1 & 10.3) dan 10.2 Nonconformity and corrective action.' },
+      { clause: 'Lampiran A & B', cat: 'struktur', badge: 'Struktur', oldT: 'Lampiran A ringkas (klarifikasi 2008→2015); Lampiran B berisi daftar standar ISO/TC 176.', newT: 'Lampiran A diperluas (A.1–A.10.2) tanpa menambah syarat baru; Lampiran B dihapus & dipindahkan ke Lampiran A / situs ISO/TC 176.' }
+    ];
+
+    function renderDiff() {
+      const q = document.getElementById('diff-search').value.toLowerCase();
+      const cat = document.getElementById('diff-filter').value;
+      const tbody = document.getElementById('diff-tbody');
+      tbody.innerHTML = '';
+      diffData.filter(row => {
+        const matchCat = cat === 'all' || row.cat === cat;
+        const matchQ = !q || (row.clause + ' ' + row.oldT + ' ' + row.newT).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      }).forEach(row => {
+        const tr = document.createElement('tr');
+        const cls = row.cat === 'baru' ? 'pill-new' : row.cat === 'struktur' ? 'pill-warn' : 'pill-old';
+        tr.innerHTML = `
+          <td><strong>${row.clause}</strong></td>
+          <td><span class="${cls}">${row.badge}</span></td>
+          <td>${row.oldT}</td>
+          <td>${row.newT}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    document.getElementById('diff-search').addEventListener('input', renderDiff);
+    document.getElementById('diff-filter').addEventListener('change', renderDiff);
+    renderDiff();
+
+    // Quiz Data
+    const quizData = [
+      {
+        q: '1. Kapan batas akhir masa transisi sertifikasi dari ISO 9001:2015 ke ISO 9001:2026 menurut panduan ISO/TC 176?',
+        opts: ['31 Desember 2027', '16 September 2028', '30 September 2029', '1 Januari 2030'],
+        ans: 2,
+        exp: 'Berdasarkan rujukan artikel ZQUALCERT, ISO 9001:2026 terbit 16 September 2026 dengan batas akhir masa transisi hingga 30 September 2029.'
+      },
+      {
+        q: '2. Apa perubahan utama pada Klausul 3 di ISO 9001:2026 dibandingkan ISO 9001:2015?',
+        opts: ['Klausul 3 dihapus seluruhnya', 'Mencantumkan 20 istilah dan definisi inti langsung di dalam dokumen', 'Mengganti ISO 9000 dengan ISO 14001', 'Menambahkan syarat wajib memiliki manajer mutu tunggal'],
+        ans: 1,
+        exp: 'Pada ISO 9001:2026, Klausul 3 kini mencantumkan istilah dan definisi inti sistem manajemen ISO (3.1–3.20) sementara ISO 9000 tetap menjadi acuan normatif.'
+      },
+      {
+        q: '3. Amendemen mana yang diintegrasikan langsung ke dalam ISO 9001:2026 pada Klausul 4.1 dan 4.2?',
+        opts: ['ISO 9001:2015/Amd 1:2024 tentang perubahan iklim', 'ISO 9001:2008/Amd 2:2012', 'ISO 27001:2022 Annex A', 'ISO 9004:2018'],
+        ans: 0,
+        exp: 'Kata Pengantar ISO 9001:2026 menyatakan bahwa edisi keenam ini mencakup Amendemen ISO 9001:2015/Amd 1:2024 (pertimbangan perubahan iklim).'
+      },
+      {
+        q: '4. Bagaimana ISO 9001:2026 mengatur Risiko dan Peluang pada Klausul 6.1?',
+        opts: ['Menghapus konsep peluang dari standar', 'Menggabungkan semuanya ke dalam satu paragraf umum', 'Memisahkan 6.1.2 (Tindakan atas risiko) dan 6.1.3 (Tindakan atas peluang)', 'Mewajibkan sertifikasi ISO 31000'],
+        ans: 2,
+        exp: 'ISO 9001:2026 memisahkan risiko dan peluang secara tegas menjadi 6.1.1 (menentukan), 6.1.2 (risiko), dan 6.1.3 (peluang).'
+      },
+      {
+        q: '5. Pada klausul mana saja budaya mutu dan perilaku etis ditekankan secara eksplisit dalam ISO 9001:2026?',
+        opts: ['Hanya di Lampiran B', 'Kepemimpinan (5.1.1), Lingkungan proses (7.1.4), dan Kesadaran (7.3)', 'Hanya pada Audit internal (9.2)', 'Hanya pada Ruang lingkup (4.3)'],
+        ans: 1,
+        exp: 'Budaya mutu dan perilaku etis diperkenalkan pada 5.1.1.i, catatan 7.1.4, dan persyaratan kesadaran personel di 7.3.e.'
+      },
+      {
+        q: '6. Apa yang terjadi pada Lampiran B di ISO 9001:2026?',
+        opts: ['Diubah menjadi persyaratan wajib audit', 'Dihapus, dan referensinya dipindahkan ke Lampiran A serta situs ISO/TC 176', 'Digabung dengan Klausul 10', 'Menjadi panduan khusus sektor otomotif'],
+        ans: 1,
+        exp: 'Kata Pengantar ISO 9001:2026 menjelaskan penghapusan Lampiran B dan pemindahan referensi standar ISO/TC 176 lainnya ke Lampiran A dan situs web ISO/TC 176.'
+      },
+      {
+        q: '7. Apakah Lampiran A pada ISO 9001:2026 menambahkan persyaratan baru yang wajib diaudit sebagai dokumen terpisah?',
+        opts: ['Ya, semua sub-poin A.1–A.10 wajib dibuatkan SOP', 'Tidak, Lampiran A bersifat informatif untuk klarifikasi tanpa menambah persyaratan baru', 'Ya, khusus untuk organisasi manufaktur', 'Ya, khusus perusahaan bersertifikat ganda'],
+        ans: 1,
+        exp: 'Lampiran A bersifat informatif (penjelasan struktur, terminologi, dan maksud klausul) dan tidak menambah, mengurangi, atau mengubah persyaratan.'
+      },
+      {
+        q: '8. Berapa jumlah butir pertimbangan dalam Klausul 6.3 (Perencanaan perubahan) pada ISO 9001:2026?',
+        opts: ['3 butir (a–c)', '4 butir (a–d)', '5 butir (a–e)', '7 butir (a–g)'],
+        ans: 3,
+        exp: 'Klausul 6.3 diperkuat dari 4 butir (a–d) pada versi 2015 menjadi 7 butir (a–g) pada versi 2026.'
+      }
+    ];
+
+    let score = 0;
+    let answered = 0;
+    function renderQuiz() {
+      score = 0;
+      answered = 0;
+      document.getElementById('quiz-score').textContent = score;
+      document.getElementById('quiz-answered').textContent = answered;
+      document.getElementById('quiz-total').textContent = quizData.length;
+      const c = document.getElementById('quiz-container');
+      c.innerHTML = '';
+      quizData.forEach((item, qi) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-item';
+        div.innerHTML = `<div class="quiz-q">${item.q}</div>`;
+        const exp = document.createElement('div');
+        exp.className = 'quiz-exp';
+        exp.textContent = 'Pembahasan: ' + item.exp;
+
+        item.opts.forEach((opt, oi) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-opt';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            if (div.dataset.done) return;
+            div.dataset.done = '1';
+            answered++;
+            if (oi === item.ans) {
+              btn.classList.add('correct');
+              score++;
+            } else {
+              btn.classList.add('wrong');
+              div.querySelectorAll('.quiz-opt')[item.ans].classList.add('correct');
+            }
+            div.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+            exp.classList.add('show');
+            document.getElementById('quiz-score').textContent = score;
+            document.getElementById('quiz-answered').textContent = answered;
+          });
+          div.appendChild(btn);
+        });
+        div.appendChild(exp);
+        c.appendChild(div);
+      });
+    }
+    document.getElementById('quiz-reset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  </script>
+</body>
+</html>
+
+2. Pembaruan Halaman Portal (index.html)
+
+Tambahkan kartu berikut di dalam grid modul pada halaman portal utama Anda (index.html) agar sejajar dengan materi Kekayaan Intelektual yang sudah ada (KI-Lat, Paten, dan Merek):
+HTML
+
+<!-- Kartu Modul ISO 9001:2015 vs 2026 -->
+<a href="iso-9001/index.html" class="module-card" style="display:block; text-decoration:none; color:inherit; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; padding:1.25rem; box-shadow:0 4px 16px rgba(15,23,42,0.05); transition:transform .2s, border-color .2s;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+    <span style="font-size:0.75rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:999px; background:#ccfbf1; color:#0f766e;">SMM • ISO</span>
+    <span style="font-size:0.78rem; color:#64748b;">2015 → 2026</span>
+  </div>
+  <h3 style="margin:0 0 0.4rem; font-size:1.1rem; color:#0f172a;">ISO 9001:2015 vs ISO 9001:2026</h3>
+  <p style="margin:0 0 0.85rem; font-size:0.88rem; color:#475569; line-height:1.5;">
+    Perbandingan edisi ke-5 dan ke-6, grafik interaktif pergeseran fokus &amp; siklus PDCA, tabel diff klausul, serta latihan soal pemahaman.
+  </p>
+  <span style="font-size:0.85rem; font-weight:600; color:#1d4ed8;">Buka Modul →</span>
+</a>
+
+Kalau Anda ingin isi dari artikel optimaconsulting.id ikut digabungkan ke dalam tab perbandingan dan kuis, silakan salin-tempel teks artikelnya ke balasan berikutnya.
+
+ubah mengenai ISO 9001 tadi sesuai format yang saya upload, materi lebih jelas agar mudah dipelajari
+
+File HTML Anda sudah siap:
+HTML icon
+iso-9001
+ HTML 
+HTML icon
+portal
+ HTML 
+
+Kedua file telah disesuaikan dengan desain dan struktur merek.html dan portal.html yang Anda unggah
+:   
+portal.html+ 1
+
+    iso-9001.html (simpan sebagai iso-9001/index.html) — Menggunakan tata letak sidebar tetap dengan indikator progres baca, tombol tema terang/gelap, font IBM Plex Sans/Mono, serta komponen interaktif yang sama seperti merek.html
+    :   
+    merek.html
+
+        Peta Transisi & Diagram 3 Langkah (2015 → Amd 1:2024 → Sep 2026 → Batas Transisi 30 Sep 2029)
+
+        7 Prinsip Manajemen Mutu & Alur Interaktif PDCA (Klausul 4–10)
+
+        Fondasi ISO 9001:2015 & 6 Pembaruan Utama ISO 9001:2026 (termasuk perspektif praktis dari ICICERT dan ZQUALCERT)
+
+        Tabel 20 Istilah Inti Klausul 3 (fitur baru di ISO 9001:2026) dengan pencarian cepat
+
+        Tabel Diff Klausul 2015 vs 2026 dengan filter kategori (Semua, Baru, Diperkuat / Dipecah, Struktur / Lampiran) dan kotak pencarian
+
+        Grafik Batang Pergeseran Penekanan, Checklist Gap Analysis interaktif (8 item), Kuis Cek Paham 12 Soal dengan umpan balik langsung, serta Daftar Sumber Resmi
+
+    portal.html (simpan sebagai index.html di folder utama) — Mempertahankan seluruh struktur dan topik yang sudah ada (01 · KI-Lat, 02 · Paten, 03 · Merek, 04 · Hak Cipta) serta menambahkan 05 · ISO 9001:2015 vs 2026 pada kategori Sistem Manajemen dengan tautan iso-9001/
+    .   
+    portal.html
+
+
+Gemini is AI and can make mistakes.
+Analyzing
+
 <!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portal Materi Interaktif</title>
-<meta name="description" content="Kumpulan materi pembelajaran interaktif tentang Kekayaan Intelektual: KI-Lat, Paten & Paten Sederhana, Merek (Trademark), dan topik lainnya.">
+<meta name="description" content="Kumpulan materi pembelajaran interaktif tentang Kekayaan Intelektual (KI-Lat, Paten, Merek) dan Sistem Manajemen Mutu (ISO 9001:2015 vs 2026).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -87,12 +970,12 @@ footer .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;a
     <div class="hero">
       <div class="kicker">Kumpulan Modul Pembelajaran Interaktif</div>
       <h1>Pilih Topik <span style="color:var(--acc)">Materi</span></h1>
-      <p class="lead">Mulai dari <b>01 · KI-Lat untuk Pemula</b> sebagai pengantar umum Kekayaan Intelektual, lalu lanjutkan ke <b>02 · Paten &amp; Paten Sederhana</b> dan <b>03 · Merek (Trademark)</b>. Tambahkan folder topik baru di sampingnya lalu daftarkan pada array <code>TOPICS</code> di file ini.</p>
+      <p class="lead">Mulai dari <b>01 · KI-Lat untuk Pemula</b> sebagai pengantar umum Kekayaan Intelektual, lanjutkan ke <b>02 · Paten &amp; Paten Sederhana</b> dan <b>03 · Merek (Trademark)</b>, atau pelajari <b>05 · ISO 9001:2015 vs 2026</b> di kategori Sistem Manajemen.</p>
     </div>
 
     <div class="controls">
       <div class="search">
-        <input type="search" id="q" placeholder="Cari topik materi (mis. ki-lat, paten, merek, ...)" aria-label="Cari topik materi">
+        <input type="search" id="q" placeholder="Cari topik materi (mis. ki-lat, paten, merek, iso 9001, ...)" aria-label="Cari topik materi">
       </div>
       <div class="chips" id="catChips" role="group" aria-label="Filter kategori"></div>
     </div>
@@ -159,6 +1042,16 @@ var TOPICS=[
     statusLabel:"Segera hadir",
     meta:"Placeholder topik berikutnya",
     desc:"Slot untuk materi interaktif Hak Cipta lanjutan: hak terkait, pencatatan ciptaan, lisensi, dan penyelesaian sengketa."
+  },
+  {
+    title:"05 · ISO 9001:2015 vs 2026",
+    slug:"iso-9001/",
+    icon:"📋",
+    category:"Sistem Manajemen",
+    status:"ready",
+    statusLabel:"Tersedia",
+    meta:"Edisi ke-5 & ke-6 · 20 Istilah · Kuis 12 Soal",
+    desc:"Perbandingan lengkap ISO 9001:2015 dan ISO 9001:2026 (termasuk Amd 1:2024): peta transisi, PDCA interaktif, 20 istilah inti Klausul 3, diff klausul, grafik fokus, & checklist gap analysis."
   }
 ];
 
@@ -218,3 +1111,6 @@ renderGrid();
 </script>
 </body>
 </html>
+
+portal.html
+Displaying portal.html.
